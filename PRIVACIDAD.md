@@ -5,7 +5,9 @@
 Asómate no recoge ni envía datos a sus autores ni a terceros. No tiene cuentas, anuncios ni estadísticas de uso.
 
 - **Cámaras:** la app se conecta por la red local a las direcciones que escribes. Solo acepta direcciones de red local.
-- **Contraseñas:** se guardan cifradas en tu equipo.
+- **Contraseñas:** las apps de Android y Windows guardan cifradas las claves de tus cámaras.
+- **Clave de la webcam:** el programa de la webcam guarda la suya **sin cifrar** en `ajustes.txt`, porque la necesita para
+  comprobar quién se conecta. La protegen solo los permisos del archivo: no lo compartas ni uses una clave que tengas en otro sitio.
 - **Video:** se muestra en directo y no se graba.
 - **Historial (Android):** los últimos 100 avisos y cortes de conexión (cámara, fecha y hora, sin imágenes) se guardan solo en el
   teléfono. Puedes borrarlos desde la misma pantalla.
@@ -23,7 +25,9 @@ red local. Usa una red wifi con contraseña.
 Asómate does not collect or send any data to its authors or to third parties. It has no accounts, ads or usage statistics.
 
 - **Cameras:** the app connects over the local network to the addresses you type. Only local network addresses are accepted.
-- **Passwords:** they are stored encrypted on your device.
+- **Passwords:** the Android and Windows apps store your camera passwords encrypted.
+- **Webcam password:** the webcam program stores its own password **unencrypted** in `ajustes.txt`, because it needs it to check
+  who is connecting. Only the file permissions protect it: do not share the file or reuse a password from somewhere else.
 - **Video:** it is shown live and is not recorded.
 - **History (Android):** the last 100 alerts and connection losses (camera, date and time, no images) are kept only on the phone.
   You can clear them from the same screen.

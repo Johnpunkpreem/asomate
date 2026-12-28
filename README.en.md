@@ -7,7 +7,7 @@ It is, for example, a good use for an old phone.
 
 - Listens to the camera's alerts inside the local network (ONVIF) and opens the video (RTSP).
 - The video closes by itself when the time is over.
-- The camera password is stored encrypted on the device.
+- The Android and Windows apps store the camera password encrypted.
 - No accounts, ads or servers: see [Privacy](PRIVACIDAD.md#english).
 - In Spanish and English.
 - Several cameras at once, camera search on the network and a warning if one loses its connection.
@@ -36,6 +36,8 @@ Each part uses a different language: the apps are Java (Android) and C# (Windows
   `gradle -p android :app:assembleRelease`
 - **Windows:** `powershell -ExecutionPolicy Bypass -File pc\build.ps1`
 - **Webcam:** needs Rust and a C++ compiler: `cargo build --release --manifest-path webcam/Cargo.toml`
+
+The webcam version stores its own password unencrypted in `ajustes.txt`: do not share that file.
 
 The webcam version uses Megvii's YOLOX-nano model (Apache 2.0 license, in `webcam/modelo/`).
 

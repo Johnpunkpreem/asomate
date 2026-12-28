@@ -4,10 +4,14 @@ El código de Asómate usa la licencia [MIT](LICENSE). Lo que sigue es de otros 
 
 | Parte | Componente | Licencia |
 | --- | --- | --- |
-| Android | AndroidX Media3 (ExoPlayer y RTSP) | Apache 2.0 |
+| Android | AndroidX (Media3 y otras), Guava y Kotlin | Apache 2.0 |
 | Webcam | Modelo YOLOX-nano, de Megvii | Apache 2.0 ([texto](webcam/modelo/LICENSE-YOLOX.txt)) |
-| Webcam | OpenH264, de Cisco | BSD de 2 cláusulas |
+| Webcam | OpenH264, de Cisco, y su adaptación a Rust, de Ralf Biedert | BSD de 2 cláusulas |
 | Webcam | Demás bibliotecas de Rust (lista exacta en `webcam/Cargo.lock`) | MIT, Apache 2.0, BSD, ISC, Zlib, Unicode y similares |
+
+Los textos completos están en [`android/LICENCIAS-TERCEROS.txt`](android/LICENCIAS-TERCEROS.txt) y
+[`webcam/LICENCIAS-TERCEROS.txt`](webcam/LICENCIAS-TERCEROS.txt). Al distribuir un programa ya compilado, hay que incluir con él su
+archivo y [LICENSE](LICENSE). Si cambian las bibliotecas, hay que actualizarlos.
 
 La versión de Windows usa el VLC que ya esté instalado en el equipo; no lo incluye.
 

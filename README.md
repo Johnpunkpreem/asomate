@@ -7,7 +7,7 @@ Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular vie
 
 - Escucha los avisos de la cámara dentro de la red local (ONVIF) y abre el video (RTSP).
 - El video se cierra solo al terminar el tiempo.
-- La clave de la cámara se guarda cifrada en el equipo.
+- Las apps de Android y Windows guardan cifrada la clave de la cámara.
 - Sin cuentas, anuncios ni servidores: ver [Privacidad](PRIVACIDAD.md).
 - En español e inglés.
 - Varias cámaras a la vez, búsqueda de cámaras en la red y aviso si una se queda sin conexión.
@@ -58,7 +58,8 @@ cargo build --release --manifest-path webcam/Cargo.toml
 ```
 
 `asomate-webcam --probar 60` prueba la detección en pantalla. `--iniciar` la ofrece solo a este
-equipo y `--red` a toda la red local. La primera vez crea un usuario y una clave al azar.
+equipo y `--red` a toda la red local. La primera vez crea un usuario y una clave al azar,
+que quedan sin cifrar en `ajustes.txt`: no compartas ese archivo.
 Las apps de Asómate la usan como una cámara genérica. `--video ARCHIVO.mjpeg` usa un video grabado
 en lugar de la webcam; se crea con `ffmpeg -i video.mp4 -an -r 15 -s 1280x720 -c:v mjpeg -q:v 4 video.mjpeg`.
 
