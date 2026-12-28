@@ -26,8 +26,12 @@ public class TapoListener extends NotificationListenerService {
         String text = title.toString().toLowerCase(Locale.ROOT);
         // "Person Detected" en ingles, "Persona detectada" en espanol.
         if (!text.contains("person")) return;
+        CharSequence body = sbn.getNotification().extras.getCharSequence(Notification.EXTRA_TEXT);
+        // Sin ninguna Tapo activa el aviso se deja como esta.
+        Camera camera = new Settings(this).tapoFor(title + " " + body);
+        if (camera == null) return;
 
-        boolean shown = Alert.fromTapo(this);
+        boolean shown = Alert.fromTapo(this, camera.id);
         Log.i(TAG, "Aviso de persona recibido" + (shown ? "" : " (ya atendido por el directo)"));
         // Android descarta avisos nuevos de una app cuando se le acumulan demasiados,
         // asi que se retira el que ya se atendio. El evento sigue en la app Tapo.

@@ -1,20 +1,73 @@
-# Asómate (solo Tapo)
+# Asómate
 
-Primera versión de Asómate, pensada únicamente para cámaras Tapo. Muestra en vivo la cámara cuando detecta a una
-persona. Las versiones siguientes añaden otras cámaras y webcams.
+[English](README.en.md)
 
-- `android/`: app para Android 8.1 o superior, versión 1.6.1 (Java, Media3).
-- `pc/`: programa para Windows, versión 1.0.1 (C#, .NET Framework 4). Necesita VLC de 64 bits.
+Muestra en vivo la cámara de seguridad cuando detecta a una persona. Hay una versión para
+Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular viejo.
 
-Es la versión original (Android 1.6 y PC 1.0) con un arreglo de seguridad: la clave de la cámara ya no se envía si
-quien contesta la pide sin protección.
+- Escucha los avisos de la cámara dentro de la red local (ONVIF) y abre el video (RTSP).
+- El video se cierra solo al terminar el tiempo.
+- La clave de la cámara se guarda cifrada en el equipo.
+- Sin cuentas, anuncios ni servidores: ver [Privacidad](PRIVACIDAD.md).
+- En español e inglés.
+- Varias cámaras a la vez, búsqueda de cámaras en la red y aviso si una se queda sin conexión.
+- En Android, además, historial de avisos.
 
-El arreglo se probó con una cámara simulada. Esta versión corregida no se ha probado con una cámara real.
+Probada con una cámara Tapo C217. También admite cámaras genéricas con ONVIF (en pruebas): busca
+sola el puerto y le pide a la cámara la dirección del video. Si la cámara no distingue personas,
+se puede activar "Avisar con cualquier movimiento". Todavía no se ha probado con una genérica real.
 
-## Compilar
+¿Buscas la primera versión, pensada solo para cámaras Tapo? Está en la etiqueta
+[`solo-tapo-1.6.1`](https://github.com/Johnpunkpreem/asomate/tree/solo-tapo-1.6.1).
 
-- **Android:** `gradle -p android :app:assembleRelease` (SDK de Android, Java de Android Studio y Gradle 9.4.1).
-- **Windows:** `powershell -ExecutionPolicy Bypass -File pc\build.ps1`
+## Carpetas
 
-Licencia [MIT](LICENSE). Android usa AndroidX Media3 (Apache 2.0). Tapo es una marca de TP-Link; este proyecto es
-independiente y no tiene relación con TP-Link.
+Cada parte usa un lenguaje distinto: las apps son Java (Android) y C# (Windows), y la de la webcam es Rust.
+
+| Carpeta | Contenido |
+| --- | --- |
+| `android/` | App para Android 8.1 o superior (Java, Media3) |
+| `pc/` | Programa para Windows (C#, .NET Framework 4) |
+| `webcam/` | Convierte una webcam en cámara de red con detección de personas (Rust; en desarrollo) |
+
+## Compilar para Android
+
+Requiere el SDK de Android, el Java que trae Android Studio y Gradle 9.4.1:
+
+```
+gradle -p android :app:assembleRelease
+```
+
+El instalador queda en `android/app/build/outputs/apk/release/`. Se firma con la clave de
+depuración del equipo donde se compila.
+
+## Compilar para Windows
+
+```
+powershell -ExecutionPolicy Bypass -File pc\build.ps1
+```
+
+El programa queda en `pc\dist\Asomate.exe`. Para ver el video necesita VLC de 64 bits instalado.
+
+## Compilar la versión para webcam
+
+Requiere Rust y un compilador de C++:
+
+```
+cargo build --release --manifest-path webcam/Cargo.toml
+```
+
+`asomate-webcam --probar 60` prueba la detección en pantalla. `--iniciar` la ofrece solo a este
+equipo y `--red` a toda la red local. La primera vez crea un usuario y una clave al azar.
+Las apps de Asómate la usan como una cámara genérica. `--video ARCHIVO.mjpeg` usa un video grabado
+en lugar de la webcam; se crea con `ffmpeg -i video.mp4 -an -r 15 -s 1280x720 -c:v mjpeg -q:v 4 video.mjpeg`.
+
+En Linux, `bash webcam/compilar-linux.sh` compila para PC y Raspberry Pi de 64 bits (Raspberry Pi OS 12
+o posterior), y `sudo sh webcam/instalar.sh` la deja como servicio que arranca con el equipo. Probada en
+Windows con una webcam y en Debian con un video grabado; en una Raspberry Pi real todavía no.
+
+Usa el modelo YOLOX-nano de Megvii (licencia Apache 2.0, en `webcam/modelo/`).
+
+## Licencia
+
+[MIT](LICENSE). Componentes de otros autores: [LICENCIAS.md](LICENCIAS.md).

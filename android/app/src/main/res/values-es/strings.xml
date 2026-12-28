@@ -3,12 +3,23 @@
     <string name="language_name">Español</string>
     <string name="language_auto">Automático (idioma del teléfono)</string>
 
+    <string name="type_tapo">Tapo</string>
+    <string name="type_webcam">Webcam</string>
+    <string name="type_generic">Genérica</string>
+    <string name="add_camera">Agregar cámara</string>
+    <string name="edit_camera">Editar cámara</string>
+    <string name="delete_camera">Eliminar cámara</string>
+    <string name="delete_question">¿Eliminar “%1$s”?</string>
+    <string name="delete_warning">Se borran sus datos y su contraseña de este teléfono. Para dejar de vigilarla sin borrarla, usa su interruptor.</string>
+    <string name="no_cameras">Todavía no hay cámaras.</string>
+    <string name="watch_camera">Vigilar %1$s</string>
+    <string name="name_label">Nombre</string>
     <string name="user_label">Usuario de la cámara</string>
     <string name="password_label">Contraseña de la cámara</string>
     <string name="host_label">Dirección IP de la cámara</string>
     <string name="seconds_label">Segundos de video por aviso</string>
     <string name="high_quality">Alta calidad (puede ir lento)</string>
-    <string name="direct_option">Detección directa (más rápida)</string>
+    <string name="motion_option">Avisar con cualquier movimiento, no solo personas</string>
     <string name="save">Guardar</string>
     <string name="test_now">Probar ahora</string>
     <string name="allow_listen">Permiso: leer avisos</string>
@@ -20,13 +31,9 @@
     <string name="yes">sí</string>
     <string name="no">no</string>
     <string name="missing">FALTA</string>
-    <string name="permissions_status">Leer avisos: %1$s\nMostrarse sobre otras apps: %2$s\nDetección directa: %3$s</string>
+    <string name="permissions_status">Leer avisos: %1$s\nMostrarse sobre otras apps: %2$s</string>
 
     <string name="saved_title">Guardado ✓</string>
-    <string name="saved_summary">Usuario: %1$s\nContraseña: guardada ✓ (oculta)\nCámara: %2$s\nTiempo de video: %3$d segundos\nCalidad: %4$s\nDetección directa: %5$s</string>
-    <string name="quality_high">alta</string>
-    <string name="quality_normal">normal</string>
-    <string name="got_it">Entendido</string>
 
     <string name="check_fields">Revisa el usuario y la dirección IP (debe ser de tu red local)</string>
     <string name="enter_password">Escribe la contraseña de la cámara</string>
@@ -36,12 +43,47 @@
     <string name="video_connecting">Conectando…</string>
     <string name="video_retrying">Sin conexión con la cámara. Reintentando…</string>
 
+    <string name="video_rejected">La cámara rechazó el usuario o la contraseña.\nRevísalos en los ajustes.</string>
+    <string name="video_insecure">La cámara pidió la contraseña sin protección.\nNo se envió.</string>
+
     <string name="channel_name">Detección directa</string>
     <string name="waiting">Esperando personas</string>
     <string name="status_off">apagada</string>
     <string name="status_connecting">conectando…</string>
     <string name="status_connected">conectada</string>
+    <string name="status_motion_only">conectada, pero esta cámara solo ha avisado de movimiento. Si no distingue personas, activa “cualquier movimiento”</string>
     <string name="status_rejected">la cámara rechazó el usuario o la contraseña</string>
     <string name="status_retrying">sin conexión, reintentando</string>
-    <string name="video_insecure">La cámara pidió la contraseña sin protección.\nNo se envió.</string>
+    <string name="tapo_option">Usar también los avisos de la app Tapo</string>
+    <string name="same_address">Ya hay una cámara con esa dirección IP</string>
+    <string name="other_alert">Aviso en %1$s · Ver</string>
+    <string name="other_back">Volver a %1$s</string>
+    <string name="status_paused">apagada (datos guardados)</string>
+    <string name="same_question">¿Sigue siendo “%1$s”?</string>
+    <string name="same_explained">Cambiaste la dirección o el usuario. Si es otra cámara, agrégala aparte y “%1$s” quedará como estaba.</string>
+    <string name="same_yes">Es la misma</string>
+    <string name="same_no">Agregar otra</string>
+    <string name="choose_type">Elige el tipo de la cámara nueva y guarda</string>
+    <string name="view">Ver</string>
+    <string name="view_camera">Ver %1$s</string>
+    <string name="donate">❤️ Donar</string>
+    <string name="github_star">⭐ Dar una estrella en GitHub</string>
+    <string name="lost_channel">Cámara sin conexión</string>
+    <string name="lost_title">%1$s no está vigilando</string>
+    <string name="lost_text">No hay conexión con la cámara. Revisa el wifi y que la cámara esté encendida. Se sigue reintentando sola.</string>
+    <string name="history">Historial</string>
+    <string name="history_person">Persona en %1$s</string>
+    <string name="history_motion">Movimiento en %1$s</string>
+    <string name="history_lost">%1$s se quedó sin conexión</string>
+    <string name="history_back">%1$s volvió a conectarse</string>
+    <string name="history_empty">Todavía no hay avisos.</string>
+    <string name="history_clear">Borrar historial</string>
+    <string name="history_clear_question">¿Borrar todo el historial?</string>
+    <string name="search">Buscar cámaras en mi wifi</string>
+    <string name="searching">Buscando cámaras en tu red… Puede tardar 20 segundos.</string>
+    <string name="search_choose">Elige tu cámara</string>
+    <string name="search_none">No se encontraron cámaras nuevas. Revisa que la cámara esté encendida y en el mismo wifi. En una Tapo, crea antes su “Cuenta de cámara” en la app Tapo.</string>
+    <string name="search_no_wifi">Conéctate primero a tu wifi</string>
+    <string name="link_soon">Disponible muy pronto</string>
+    <string name="no_browser">No hay una app para abrir el enlace</string>
 </resources>

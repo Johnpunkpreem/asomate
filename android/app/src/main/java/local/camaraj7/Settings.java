@@ -2,7 +2,6 @@ package local.camaraj7;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.net.Uri;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.Base64;
@@ -10,6 +9,9 @@ import android.util.Base64;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
@@ -18,29 +20,200 @@ import javax.crypto.spec.GCMParameterSpec;
 
 /**
  * Ajustes guardados solo en el telefono, en el espacio privado de la app.
- * La contrasena se cifra con una llave del almacen de Android (AndroidKeyStore).
+ * Cada camara guarda sus datos por separado, con su numero delante ("c2_host").
+ * Las contrasenas se cifran con una llave del almacen de Android (AndroidKeyStore).
  */
 final class Settings {
     private static final String KEY_ALIAS = "camara";
     private static final String CIPHER = "AES/GCM/NoPadding";
+    /** Todo lo que se guarda de una camara; sirve para borrarla completa. */
+    private static final String[] FIELDS = {"type", "name", "host", "user", "secret", "on", "hq",
+            "motion", "tapo", "cam_host", "cam_port", "cam_low", "cam_high"};
+    /** Lo que guardaban las versiones hasta la 1.8, con una sola camara. */
+    private static final String[] OLD = {"host", "user", "secret", "hq", "direct", "motion",
+            "cam_host", "cam_port", "cam_low", "cam_high"};
+    private static final Object LOCK = new Object();
 
     private final SharedPreferences prefs;
 
     Settings(Context context) {
         prefs = context.getSharedPreferences("camara", Context.MODE_PRIVATE);
+        synchronized (LOCK) {
+            if (!prefs.contains("cams")) migrate(context);
+        }
     }
 
-    String host() { return prefs.getString("host", ""); }
-    String user() { return prefs.getString("user", ""); }
-    boolean hasPassword() { return prefs.contains("secret"); }
-    boolean highQuality() { return prefs.getBoolean("hq", false); }
+    /** Pasa la unica camara de antes a la lista, con su clave cifrada tal como estaba. */
+    private void migrate(Context context) {
+        SharedPreferences.Editor editor = prefs.edit();
+        String ids = "";
+        if (prefs.contains("secret")) {
+            ids = "1";
+            String host = prefs.getString("host", "");
+            int port = host.equals(prefs.getString("cam_host", "")) ? prefs.getInt("cam_port", 0) : 0;
+            String low = prefs.getString("cam_low", null);
+            String where = reveal(low);
+            int type = port == 0 || port == Onvif.TAPO_PORT ? Camera.TAPO
+                    : "8554/video".equals(where) ? Camera.WEBCAM : Camera.GENERIC;
+            editor.putInt("c1_type", type)
+                    .putString("c1_name", context.getString(typeName(type)))
+                    .putString("c1_host", host)
+                    .putString("c1_user", prefs.getString("user", ""))
+                    .putString("c1_secret", prefs.getString("secret", ""))
+                    .putBoolean("c1_on", true)
+                    .putBoolean("c1_hq", prefs.getBoolean("hq", false))
+                    .putBoolean("c1_motion", prefs.getBoolean("motion", false))
+                    .putBoolean("c1_tapo", true);
+            if (port != 0) {
+                editor.putString("c1_cam_host", host).putInt("c1_cam_port", port)
+                        .putString("c1_cam_low", low)
+                        .putString("c1_cam_high", prefs.getString("cam_high", null));
+            }
+        }
+        for (String key : OLD) editor.remove(key);
+        editor.putInt("last_id", ids.isEmpty() ? 0 : 1).putString("cams", ids).commit();
+    }
+
+    static int typeName(int type) {
+        return type == Camera.TAPO ? R.string.type_tapo
+                : type == Camera.WEBCAM ? R.string.type_webcam : R.string.type_generic;
+    }
+
     int seconds() { return prefs.getInt("seconds", 90); }
-    boolean direct() { return prefs.getBoolean("direct", true); }
+
+    void saveSeconds(int seconds) { prefs.edit().putInt("seconds", seconds).apply(); }
+
     /** Codigo del idioma, o vacio para seguir el del telefono. */
     String language() { return prefs.getString("lang", ""); }
 
     void saveLanguage(String code) { prefs.edit().putString("lang", code).apply(); }
 
+    private List<Integer> ids() {
+        List<Integer> ids = new ArrayList<>();
+        for (String id : prefs.getString("cams", "").split(",")) {
+            if (!id.isEmpty()) ids.add(Integer.parseInt(id));
+        }
+        return ids;
+    }
+
+    List<Camera> cameras() {
+        synchronized (LOCK) {
+            List<Camera> all = new ArrayList<>();
+            for (int id : ids()) all.add(read(id));
+            return all;
+        }
+    }
+
+    /** Null si no existe o se elimino. */
+    Camera camera(int id) {
+        synchronized (LOCK) {
+            return ids().contains(id) ? read(id) : null;
+        }
+    }
+
+    private Camera read(int id) {
+        String p = "c" + id + "_";
+        Camera c = new Camera();
+        c.id = id;
+        c.type = prefs.getInt(p + "type", Camera.GENERIC);
+        c.name = prefs.getString(p + "name", "");
+        c.host = prefs.getString(p + "host", "");
+        c.user = prefs.getString(p + "user", "");
+        c.secret = prefs.getString(p + "secret", null);
+        c.enabled = prefs.getBoolean(p + "on", true);
+        // Lo que no se ofrece para un tipo de camara tampoco se aplica.
+        c.highQuality = c.type != Camera.WEBCAM && prefs.getBoolean(p + "hq", false);
+        c.anyMotion = c.type == Camera.GENERIC && prefs.getBoolean(p + "motion", false);
+        c.tapoAlerts = c.type == Camera.TAPO && prefs.getBoolean(p + "tapo", true);
+        if (c.host.equals(prefs.getString(p + "cam_host", ""))) {
+            c.onvifPort = prefs.getInt(p + "cam_port", 0);
+            c.address = prefs.getString(p + (c.highQuality ? "cam_high" : "cam_low"), null);
+        }
+        return c;
+    }
+
+    /** Las que hay que vigilar: activas y con todos los datos. */
+    List<Camera> watched() {
+        List<Camera> ready = new ArrayList<>();
+        for (Camera c : cameras()) if (c.enabled && c.password() != null) ready.add(c);
+        return ready;
+    }
+
+    /** La camara de un aviso de la app Tapo: la que se nombra en el, o la primera. Puede ser null. */
+    Camera tapoFor(String notice) {
+        Camera first = null;
+        for (Camera c : cameras()) {
+            if (!c.enabled || !c.tapoAlerts) continue;
+            if (notice.toLowerCase(Locale.ROOT).contains(c.name.toLowerCase(Locale.ROOT))) return c;
+            if (first == null) first = c;
+        }
+        return first;
+    }
+
+    /** Guarda los datos de una camara; si es nueva le da numero. Sin clave conserva la que tenia. */
+    void save(Camera c, String password) throws GeneralSecurityException, java.io.IOException {
+        String secret = password == null ? c.secret : encrypt(password);
+        synchronized (LOCK) {
+            SharedPreferences.Editor editor = prefs.edit();
+            if (c.id == 0) {
+                // Los numeros no se repiten: un aviso atrasado no puede caer en otra camara.
+                c.id = prefs.getInt("last_id", 0) + 1;
+                List<Integer> ids = ids();
+                ids.add(c.id);
+                editor.putInt("last_id", c.id).putString("cams", join(ids));
+            }
+            String p = "c" + c.id + "_";
+            c.secret = secret;
+            editor.putInt(p + "type", c.type)
+                    .putString(p + "name", c.name)
+                    .putString(p + "host", c.host)
+                    .putString(p + "user", c.user)
+                    .putString(p + "secret", secret)
+                    .putBoolean(p + "on", c.enabled)
+                    .putBoolean(p + "hq", c.highQuality)
+                    .putBoolean(p + "motion", c.anyMotion)
+                    .putBoolean(p + "tapo", c.tapoAlerts)
+                    .apply();
+        }
+    }
+
+    void enable(int id, boolean on) {
+        synchronized (LOCK) {
+            if (ids().contains(id)) prefs.edit().putBoolean("c" + id + "_on", on).apply();
+        }
+    }
+
+    void delete(int id) {
+        synchronized (LOCK) {
+            List<Integer> ids = ids();
+            ids.remove((Integer) id);
+            SharedPreferences.Editor editor = prefs.edit().putString("cams", join(ids));
+            for (String field : FIELDS) editor.remove("c" + id + "_" + field);
+            editor.apply();
+        }
+    }
+
+    private static String join(List<Integer> ids) {
+        return android.text.TextUtils.join(",", ids);
+    }
+
+    /**
+     * Lo que se averiguo de la camara; low y high son null en las Tapo (rutas conocidas).
+     * Se guarda cifrado porque algunas camaras ponen la clave dentro de la direccion.
+     */
+    void saveAddress(int id, String host, int port, Onvif.Stream low, Onvif.Stream high)
+            throws GeneralSecurityException, java.io.IOException {
+        boolean known = low == null || high == null;
+        String lowText = known ? null : encrypt(low.port + "/" + low.path);
+        String highText = known ? null : encrypt(high.port + "/" + high.path);
+        synchronized (LOCK) {
+            // Pudo eliminarse mientras se le preguntaba.
+            if (!ids().contains(id)) return;
+            String p = "c" + id + "_";
+            prefs.edit().putString(p + "cam_host", host).putInt(p + "cam_port", port)
+                    .putString(p + "cam_low", lowText).putString(p + "cam_high", highText).apply();
+        }
+    }
     /** Solo direcciones de red local: la clave nunca puede salir a Internet. */
     static boolean isLocalAddress(String host) {
         String[] parts = host.split("\\.", -1);
@@ -55,38 +228,15 @@ final class Settings {
                 || (n[0] == 172 && n[1] >= 16 && n[1] <= 31);
     }
 
-    /** Si password es null se conserva la que ya estaba guardada. */
-    void save(String host, String user, String password, boolean hq, int seconds,
-            boolean direct)
-            throws GeneralSecurityException, java.io.IOException {
-        SharedPreferences.Editor editor = prefs.edit();
-        if (password != null) editor.putString("secret", encrypt(password));
-        editor.putString("host", host)
-                .putString("user", user)
-                .putBoolean("hq", hq)
-                .putInt("seconds", seconds)
-                .putBoolean("direct", direct)
-                .apply();
-    }
-
-    /** No escribir nunca en el registro ni en pantalla. Null si falta algun dato. */
-    String password() {
-        if (!hasPassword() || user().isEmpty() || !isLocalAddress(host())) return null;
+    /** Descifra, o null si no hay nada o no se puede leer. */
+    static String reveal(String stored) {
+        if (stored == null) return null;
         try {
-            return decrypt(prefs.getString("secret", ""));
+            return decrypt(stored);
         } catch (GeneralSecurityException | java.io.IOException | IllegalArgumentException e) {
             return null;
         }
     }
-
-    /** Contiene la clave: mismas precauciones que password(). */
-    Uri streamUri() {
-        String password = password();
-        if (password == null) return null;
-        return Uri.parse("rtsp://" + Uri.encode(user()) + ":" + Uri.encode(password)
-                + "@" + host() + ":554/" + (highQuality() ? "stream1" : "stream2"));
-    }
-
     private static SecretKey key() throws GeneralSecurityException, java.io.IOException {
         KeyStore store = KeyStore.getInstance("AndroidKeyStore");
         store.load(null);

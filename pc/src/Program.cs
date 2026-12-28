@@ -6,20 +6,30 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Asómate")]
 [assembly: AssemblyProduct("Asómate")]
 [assembly: AssemblyDescription("Muestra la cámara cuando llega alguien")]
-[assembly: AssemblyVersion("1.0.1.0")]
-[assembly: AssemblyFileVersion("1.0.1.0")]
+[assembly: AssemblyVersion("1.5.1.0")]
+[assembly: AssemblyFileVersion("1.5.1.0")]
 
 namespace Asomate
 {
     static class Program
     {
-        const string MutexName = @"Local\Asomate.PC";
-        const string ShowEventName = @"Local\Asomate.PC.mostrar";
+        static string MutexName = @"Local\Asomate.PC";
+        static string ShowEventName = @"Local\Asomate.PC.mostrar";
 
         [STAThread]
         static int Main(string[] args)
         {
             bool trayOnly = false;
+            // Para probar: otra carpeta de datos, sin tocar la app instalada ni el inicio de Windows.
+            int folder = Array.IndexOf(args, "/carpeta");
+            if (folder >= 0 && folder + 1 < args.Length)
+            {
+                Settings.CustomFolder = System.IO.Path.GetFullPath(args[folder + 1]);
+                MutexName += ".prueba";
+                ShowEventName += ".prueba";
+                int network = Array.IndexOf(args, "/red");
+                if (network >= 0 && network + 1 < args.Length) CameraFinder.CustomNetwork = args[network + 1];
+            }
             foreach (string a in args)
             {
                 if (a == "/bandeja") trayOnly = true;
@@ -61,7 +71,8 @@ namespace Asomate
         /// </summary>
         static int Diagnose(string[] args)
         {
-            string host = Settings.Load().Host;
+            Settings settings = Settings.Load();
+            string host = settings.Cameras.Count > 0 ? settings.Cameras[0].Host : "";
             for (int i = 0; i + 1 < args.Length; i++) if (args[i] == "/diagnostico") host = args[i + 1];
             int failures = 0;
             if (Vlc.Load())
@@ -80,8 +91,9 @@ namespace Asomate
             }
             try
             {
-                DateTime clock = new Onvif(host, "", "").CameraClockUtc();
-                Console.WriteLine("Cámara " + host + ": responde, hora UTC " + clock.ToString("u"));
+                Onvif camera = new Onvif(host, "", "");
+                DateTime clock = camera.CameraClockUtc();
+                Console.WriteLine("Cámara " + host + ": responde por ONVIF en el puerto " + camera.FoundPort + ", hora UTC " + clock.ToString("u"));
             }
             catch (Exception e)
             {

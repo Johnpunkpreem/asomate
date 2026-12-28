@@ -7,12 +7,23 @@
     <string name="language_name">English</string>
     <string name="language_auto">Automatic (phone language)</string>
 
+    <string name="type_tapo">Tapo</string>
+    <string name="type_webcam">Webcam</string>
+    <string name="type_generic">Generic</string>
+    <string name="add_camera">Add camera</string>
+    <string name="edit_camera">Edit camera</string>
+    <string name="delete_camera">Delete camera</string>
+    <string name="delete_question">Delete “%1$s”?</string>
+    <string name="delete_warning">Its details and password are erased from this phone. To stop watching it without deleting it, use its switch.</string>
+    <string name="no_cameras">There are no cameras yet.</string>
+    <string name="watch_camera">Watch %1$s</string>
+    <string name="name_label">Name</string>
     <string name="user_label">Camera username</string>
     <string name="password_label">Camera password</string>
     <string name="host_label">Camera IP address</string>
     <string name="seconds_label">Seconds of video per alert</string>
     <string name="high_quality">High quality (may be slow)</string>
-    <string name="direct_option">Direct detection (faster)</string>
+    <string name="motion_option">Alert on any movement, not only people</string>
     <string name="save">Save</string>
     <string name="test_now">Test now</string>
     <string name="allow_listen">Permission: read notifications</string>
@@ -24,13 +35,9 @@
     <string name="yes">yes</string>
     <string name="no">no</string>
     <string name="missing">MISSING</string>
-    <string name="permissions_status">Read notifications: %1$s\nDisplay over other apps: %2$s\nDirect detection: %3$s</string>
+    <string name="permissions_status">Read notifications: %1$s\nDisplay over other apps: %2$s</string>
 
     <string name="saved_title">Saved ✓</string>
-    <string name="saved_summary">Username: %1$s\nPassword: saved ✓ (hidden)\nCamera: %2$s\nVideo time: %3$d seconds\nQuality: %4$s\nDirect detection: %5$s</string>
-    <string name="quality_high">high</string>
-    <string name="quality_normal">normal</string>
-    <string name="got_it">Got it</string>
 
     <string name="check_fields">Check the username and IP address (it must be on your local network)</string>
     <string name="enter_password">Enter the camera password</string>
@@ -40,12 +47,47 @@
     <string name="video_connecting">Connecting…</string>
     <string name="video_retrying">No connection to the camera. Retrying…</string>
 
+    <string name="video_rejected">The camera rejected the username or password.\nCheck them in the settings.</string>
+    <string name="video_insecure">The camera asked for the password unprotected.\nIt was not sent.</string>
+
     <string name="channel_name">Direct detection</string>
     <string name="waiting">Waiting for people</string>
     <string name="status_off">off</string>
     <string name="status_connecting">connecting…</string>
     <string name="status_connected">connected</string>
+    <string name="status_motion_only">connected, but this camera has only reported movement. If it cannot tell people apart, turn on “any movement”</string>
     <string name="status_rejected">the camera rejected the username or password</string>
     <string name="status_retrying">no connection, retrying</string>
-    <string name="video_insecure">The camera asked for the password unprotected.\nIt was not sent.</string>
+    <string name="tapo_option">Also use alerts from the Tapo app</string>
+    <string name="same_address">There is already a camera with that IP address</string>
+    <string name="other_alert">Alert on %1$s · View</string>
+    <string name="other_back">Back to %1$s</string>
+    <string name="status_paused">off (details saved)</string>
+    <string name="same_question">Is this still “%1$s”?</string>
+    <string name="same_explained">You changed the address or the username. If it is a different camera, add it separately and “%1$s” will stay as it was.</string>
+    <string name="same_yes">It is the same</string>
+    <string name="same_no">Add another</string>
+    <string name="choose_type">Choose the type of the new camera and save</string>
+    <string name="view">View</string>
+    <string name="view_camera">View %1$s</string>
+    <string name="donate">❤️ Donate</string>
+    <string name="github_star">⭐ Star it on GitHub</string>
+    <string name="lost_channel">Camera without connection</string>
+    <string name="lost_title">%1$s is not being watched</string>
+    <string name="lost_text">There is no connection to the camera. Check the Wi-Fi and that the camera is on. It keeps retrying by itself.</string>
+    <string name="history">History</string>
+    <string name="history_person">Person on %1$s</string>
+    <string name="history_motion">Movement on %1$s</string>
+    <string name="history_lost">%1$s lost connection</string>
+    <string name="history_back">%1$s is connected again</string>
+    <string name="history_empty">There are no alerts yet.</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_clear_question">Clear the whole history?</string>
+    <string name="search">Find cameras on my Wi-Fi</string>
+    <string name="searching">Looking for cameras on your network… It can take 20 seconds.</string>
+    <string name="search_choose">Choose your camera</string>
+    <string name="search_none">No new cameras were found. Check that the camera is on and on the same Wi-Fi. On a Tapo, first create its “Camera account” in the Tapo app.</string>
+    <string name="search_no_wifi">Connect to your Wi-Fi first</string>
+    <string name="link_soon">Coming soon</string>
+    <string name="no_browser">There is no app to open the link</string>
 </resources>

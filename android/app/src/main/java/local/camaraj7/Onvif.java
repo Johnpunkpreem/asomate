@@ -12,6 +12,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
+import java.net.InetSocketAddress;
+import java.net.Socket;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
@@ -27,7 +29,7 @@ import java.util.TimeZone;
 import java.util.UUID;
 
 /**
- * Cliente ONVIF minimo: solo lo necesario para recibir eventos de la camara.
+ * Cliente ONVIF minimo: encontrar el puerto, pedir las direcciones de video y recibir eventos.
  * La clave nunca viaja tal cual; se envia un resumen (WS-Security PasswordDigest).
  */
 final class Onvif {
@@ -43,16 +45,37 @@ final class Onvif {
         AuthException() { super("no autorizado"); }
     }
 
-    private static final int PORT = 2020;
+    /** Direccion de video dentro de la camara: puerto y ruta (con lo que siga al "?"). */
+    static final class Stream {
+        final int port;
+        final String path;
+        Stream(int port, String path) { this.port = port; this.path = path; }
+    }
+
+    /** Un perfil de video de la camara. */
+    private static final class Profile {
+        String token = "";
+        String source = "";
+        String encoding = "";
+        long pixels;
+    }
+
+    /** Tapo usa 2020 y rutas de video conocidas; no hace falta preguntarle nada mas. */
+    static final int TAPO_PORT = 2020;
+    /** Puertos ONVIF usuales en camaras genericas, del mas comun al menos comun. */
+    private static final int[] PORTS = {TAPO_PORT, 80, 8899, 8000, 8080, 5000, 8999, 6688};
     private static final int MAX_RESPONSE = 256 * 1024;
     private static final String EVENTS =
             "http://www.onvif.org/ver10/events/wsdl/";
+    private static final String MEDIA = "http://www.onvif.org/ver10/media/wsdl";
+    private static final String SCHEMA = "http://www.onvif.org/ver10/schema";
 
     private final String host;
     private final String user;
     private final String password;
     private final SecureRandom random = new SecureRandom();
     private long clockOffset;
+    private URL device;
     private URL subscription;
     private volatile HttpURLConnection current;
     private volatile boolean closed;
@@ -70,21 +93,139 @@ final class Onvif {
         if (c != null) c.disconnect();
     }
 
-    void subscribe(int minutes) throws IOException {
-        URL device = new URL("http", host, PORT, "/onvif/device_service");
-        readClock(device);
-        URL events = device;
+    /**
+     * Busca en que puerto habla ONVIF la camara y toma su hora. Primero prueba el que funciono
+     * la ultima vez (0 si no hay). Sin clave: solo se pregunta la hora.
+     */
+    int connect(int lastPort) throws IOException {
+        int first = lastPort > 0 ? lastPort : TAPO_PORT;
+        IOException failure = null;
+        URL locked = null;
+        for (int i = -1; i < PORTS.length; i++) {
+            int port = i < 0 ? first : PORTS[i];
+            if (i >= 0 && port == first) continue;
+            if (closed) throw new IOException("cerrado");
+            URL url = new URL("http", host, port, "/onvif/device_service");
+            try (Socket probe = new Socket()) {
+                probe.connect(new InetSocketAddress(host, port), i < 0 ? 5_000 : 1_500);
+            } catch (IOException e) {
+                if (failure == null) failure = e;
+                continue;
+            }
+            try {
+                readClock(url);
+                device = url;
+                return port;
+            } catch (AuthException e) {
+                // Puede ser una camara que pide clave hasta para la hora, u otro servicio web.
+                if (locked == null) locked = url;
+            } catch (IOException e) {
+                if (failure == null) failure = e;
+            }
+        }
+        if (locked == null) throw failure;
+        clockOffset = 0;
+        device = locked;
+        return locked.getPort();
+    }
+
+    /** Para buscar camaras: el puerto en que contesta ONVIF, o 0. No envia usuario ni clave. */
+    static int find(String host) {
+        for (int port : PORTS) {
+            try (Socket probe = new Socket()) {
+                probe.connect(new InetSocketAddress(host, port), 400);
+            } catch (IOException e) {
+                continue;
+            }
+            try {
+                new Onvif(host, "", "").readClock(new URL("http", host, port, "/onvif/device_service"));
+                return port;
+            } catch (AuthException e) {
+                // En estos puertos suele haber paginas web con clave que no son camaras.
+                if (port != 80 && port != 8080) return port;
+            } catch (IOException e) {
+                // Otro servicio usa ese puerto.
+            }
+        }
+        return 0;
+    }
+
+    /** Direcciones de video que da la camara: {la mas liviana, la de mejor calidad}. */
+    Stream[] streams() throws IOException {
+        URL media = service("Media");
+        List<Profile> profiles = parseProfiles(call(media, null,
+                "<GetProfiles xmlns=\"" + MEDIA + "\"/>", 8_000));
+        Profile low = null;
+        Profile high = null;
+        for (Profile p : profiles) {
+            // Con varios lentes o canales se usa el primero.
+            if (!p.source.equals(profiles.get(0).source)) continue;
+            if (p.pixels == 0 || "JPEG".equalsIgnoreCase(p.encoding)) continue;
+            if (low == null || p.pixels < low.pixels) low = p;
+            if (high == null || p.pixels > high.pixels) high = p;
+        }
+        if (low == null) {
+            if (profiles.isEmpty()) throw new IOException("sin perfiles de video");
+            low = high = profiles.get(0);
+        }
+        Stream best = streamOf(media, high);
+        return new Stream[] {low == high ? best : streamOf(media, low), best};
+    }
+
+    private Stream streamOf(URL media, Profile profile) throws IOException {
+        String reply = call(media, null, "<GetStreamUri xmlns=\"" + MEDIA + "\"><StreamSetup>"
+                + "<Stream xmlns=\"" + SCHEMA + "\">RTP-Unicast</Stream>"
+                + "<Transport xmlns=\"" + SCHEMA + "\"><Protocol>RTSP</Protocol></Transport>"
+                + "</StreamSetup><ProfileToken>" + escape(profile.token)
+                + "</ProfileToken></GetStreamUri>", 8_000);
+        return parseStream(textOf(reply, null, "Uri"));
+    }
+
+    /** Solo se aceptan el puerto y la ruta: ni otra direccion IP ni un usuario ajeno. */
+    static Stream parseStream(String address) throws IOException {
+        String url = address == null ? "" : address.trim();
+        if (!url.regionMatches(true, 0, "rtsp://", 0, 7) || url.length() > 1_000) {
+            throw new IOException("direccion de video no aceptada");
+        }
+        for (int i = 0; i < url.length(); i++) {
+            if (url.charAt(i) <= 32 || url.charAt(i) >= 127) {
+                throw new IOException("direccion de video no aceptada");
+            }
+        }
+        int slash = url.indexOf('/', 7);
+        String server = slash < 0 ? url.substring(7) : url.substring(7, slash);
+        server = server.substring(server.lastIndexOf('@') + 1);
+        int colon = server.lastIndexOf(':');
+        int port = 554;
+        if (colon >= 0) {
+            try {
+                port = Integer.parseInt(server.substring(colon + 1));
+            } catch (NumberFormatException e) {
+                port = 0;
+            }
+        }
+        if (port < 1 || port > 65_535) throw new IOException("puerto de video no aceptado");
+        return new Stream(port, slash < 0 ? "" : url.substring(slash + 1));
+    }
+
+    /** Direccion de un servicio de la camara. Algunas ignoran la categoria y mandan todos. */
+    private URL service(String category) throws IOException {
         String caps = call(device, null,
                 "<GetCapabilities xmlns=\"http://www.onvif.org/ver10/device/wsdl\">"
-                        + "<Category>Events</Category></GetCapabilities>", 8_000);
-        String address = textOf(caps, "XAddr");
-        if (address != null) events = sameHost(address);
+                        + "<Category>" + category + "</Category></GetCapabilities>", 8_000);
+        String address = textOf(caps, category, "XAddr");
+        return address == null || address.trim().isEmpty() ? device : sameHost(address);
+    }
+
+    /** Antes hay que llamar a connect(). */
+    void subscribe(int minutes) throws IOException {
+        URL events = service("Events");
 
         String reply = call(events, EVENTS + "EventPortType/CreatePullPointSubscriptionRequest",
                 "<CreatePullPointSubscription xmlns=\"http://www.onvif.org/ver10/events/wsdl\">"
                         + "<InitialTerminationTime>PT" + minutes + "M</InitialTerminationTime>"
                         + "</CreatePullPointSubscription>", 8_000);
-        String where = textOf(reply, "Address");
+        String where = textOf(reply, "SubscriptionReference", "Address");
         if (where == null) throw new IOException("sin direccion de suscripcion");
         subscription = sameHost(where);
     }
@@ -120,9 +261,11 @@ final class Onvif {
     }
 
     /** La firma incluye la hora, asi que hay que usar la hora de la camara. */
-    private void readClock(URL device) throws IOException {
-        String xml = send(device, null, "",
+    private void readClock(URL url) throws IOException {
+        String xml = send(url, null, "",
                 "<GetSystemDateAndTime xmlns=\"http://www.onvif.org/ver10/device/wsdl\"/>", 8_000);
+        // En el puerto 80 puede contestar una pagina web cualquiera.
+        if (!xml.contains("GetSystemDateAndTimeResponse")) throw new IOException("no es ONVIF");
         Calendar utc = Calendar.getInstance(TimeZone.getTimeZone("UTC"), Locale.US);
         utc.clear();
         int year = 0, month = 0, day = 0, hour = 0, minute = 0, second = 0;
@@ -266,11 +409,55 @@ final class Onvif {
         return events;
     }
 
-    private static String textOf(String xml, String tag) throws IOException {
+    private static List<Profile> parseProfiles(String xml) throws IOException {
+        List<Profile> profiles = new ArrayList<>();
+        Profile current = null;
+        // El sonido tambien tiene "Encoding": solo interesa lo que esta dentro del video.
+        boolean inEncoder = false;
+        boolean inSource = false;
+        long width = 0;
         try {
             XmlPullParser p = parser(xml);
             for (int e = p.next(); e != XmlPullParser.END_DOCUMENT; e = p.next()) {
-                if (e == XmlPullParser.START_TAG && tag.equals(p.getName())) return p.nextText();
+                String tag = p.getName();
+                if (e == XmlPullParser.START_TAG && "Profiles".equals(tag)) {
+                    current = new Profile();
+                    current.token = String.valueOf(p.getAttributeValue(null, "token"));
+                    profiles.add(current);
+                } else if (current == null || tag == null) {
+                    continue;
+                } else if ("VideoEncoderConfiguration".equals(tag)) {
+                    inEncoder = e == XmlPullParser.START_TAG;
+                } else if ("VideoSourceConfiguration".equals(tag)) {
+                    inSource = e == XmlPullParser.START_TAG;
+                } else if (e != XmlPullParser.START_TAG) {
+                    continue;
+                } else if (inSource && "SourceToken".equals(tag)) {
+                    current.source = p.nextText().trim();
+                } else if (inEncoder && "Encoding".equals(tag)) {
+                    current.encoding = p.nextText().trim();
+                } else if (inEncoder && "Width".equals(tag)) {
+                    width = Integer.parseInt(p.nextText().trim());
+                } else if (inEncoder && "Height".equals(tag)) {
+                    current.pixels = width * Integer.parseInt(p.nextText().trim());
+                }
+            }
+        } catch (XmlPullParserException | NumberFormatException e) {
+            throw new IOException("respuesta ilegible");
+        }
+        return profiles;
+    }
+
+    /** Texto de la primera etiqueta "tag"; si "inside" no es null, solo dentro de esa otra. */
+    private static String textOf(String xml, String inside, String tag) throws IOException {
+        boolean in = inside == null;
+        try {
+            XmlPullParser p = parser(xml);
+            for (int e = p.next(); e != XmlPullParser.END_DOCUMENT; e = p.next()) {
+                if (inside != null && inside.equals(p.getName())) in = e == XmlPullParser.START_TAG;
+                else if (in && e == XmlPullParser.START_TAG && tag.equals(p.getName())) {
+                    return p.nextText();
+                }
             }
             return null;
         } catch (XmlPullParserException e) {

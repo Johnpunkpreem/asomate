@@ -12,8 +12,8 @@ android {
         applicationId = "local.camaraj7"
         minSdk = 27
         targetSdk = 30
-        versionCode = 9
-        versionName = "1.6.1"
+        versionCode = 17
+        versionName = "1.13"
     }
 
     buildTypes {

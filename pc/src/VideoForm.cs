@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Globalization;
 using System.Linq;
@@ -23,6 +23,10 @@ namespace Asomate
 
         readonly Panel surface = new Panel();
         readonly Label status = new Label();
+        /// <summary>Aviso de otra camara mientras se ve esta; un clic pasa a ella.</summary>
+        readonly Label other = new Label();
+        Camera camera;
+        Camera waiting;
         readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
         IntPtr player = IntPtr.Zero;
         RtspRelay relay;
@@ -36,7 +40,7 @@ namespace Asomate
         Point pressAt;
         Point startLocation;
 
-        public Settings Settings;
+        public Settings Settings { get; private set; }
 
         /// <summary>El usuario dejo el video en otro lugar o con otro tamano.</summary>
         public event Action<Rectangle> BoundsChosen;
@@ -56,7 +60,19 @@ namespace Asomate
             surface.BackColor = Color.Black;
             Controls.Add(surface);
 
+            other.Dock = DockStyle.Top;
+            other.Visible = false;
+            other.TextAlign = ContentAlignment.MiddleCenter;
+            other.BackColor = Color.FromArgb(0xFF, 0xA7, 0x26);
+            other.ForeColor = Color.Black;
+            other.Font = new Font("Segoe UI", 11f, FontStyle.Bold);
+            other.Height = other.Font.Height + 16;
+            other.Cursor = Cursors.Hand;
+            other.Click += delegate { if (waiting != null) SwitchTo(waiting); };
+            Controls.Add(other);
+
             status.AutoSize = true;
+            status.TextAlign = ContentAlignment.MiddleCenter;
             status.ForeColor = Color.White;
             status.BackColor = Color.Black;
             status.Font = new Font("Segoe UI", 16f);
@@ -70,7 +86,7 @@ namespace Asomate
                 c.MouseUp += OnRelease;
                 c.Cursor = Cursors.SizeAll;
             }
-            Resize += delegate { CenterStatus(); };
+            Resize += delegate { CenterStatus(); FitOther(); };
 
             timer.Interval = 250;
             timer.Tick += delegate { Tick(); };
@@ -89,9 +105,31 @@ namespace Asomate
             }
         }
 
-        /// <summary>Llego un aviso: se muestra el video o, si ya esta a la vista, se alarga.</summary>
-        public void ShowAlert()
+        /// <summary>
+        /// Llego un aviso: se muestra el video o, si ya esta a la vista, se alarga.
+        /// Si se esta viendo otra camara no se interrumpe: se ofrece pasar a la nueva.
+        /// </summary>
+        public void ShowAlert(Camera alert)
         {
+            if (Visible && camera != null && camera.Id != alert.Id && pictureShown)
+            {
+                waiting = alert;
+                FitOther();
+                other.Visible = true;
+                return;
+            }
+            ShowCamera(alert);
+        }
+
+        /// <summary>La muestra ya, aunque se este viendo otra.</summary>
+        public void ShowCamera(Camera wanted)
+        {
+            if (Visible && camera != null && camera.Id != wanted.Id)
+            {
+                SwitchTo(wanted);
+                return;
+            }
+            camera = wanted;
             deadline = Detector.Now + Settings.Seconds * 1000L;
             Power.KeepDisplayOn(true);
             if (!Visible)
@@ -102,6 +140,43 @@ namespace Asomate
                 timer.Start();
             }
             if (player == IntPtr.Zero && retryAt < 0) Connect();
+        }
+
+        void SwitchTo(Camera next)
+        {
+            Log.Write("Video: se pasa a la camara " + next.Id);
+            camera = next;
+            ForgetWaiting();
+            deadline = Detector.Now + Settings.Seconds * 1000L;
+            Connect();
+        }
+
+        /// <summary>Acorta un nombre largo para que "Ver" siempre quepa en una linea.</summary>
+        void FitOther()
+        {
+            if (waiting == null) return;
+            string name = waiting.DisplayName, text = Texts.Format("other_alert", name);
+            int room = ClientSize.Width - 2 * Grip - 12;
+            while (name.Length > 1 && TextRenderer.MeasureText(text, other.Font).Width > room)
+            {
+                name = name.Substring(0, name.Length - 1);
+                text = Texts.Format("other_alert", name.TrimEnd() + "…");
+            }
+            other.Text = text;
+        }
+
+        void ForgetWaiting()
+        {
+            waiting = null;
+            other.Visible = false;
+        }
+
+        /// <summary>Ajustes nuevos. Si se elimino la camara que se esta viendo, se cierra.</summary>
+        public void Use(Settings settings)
+        {
+            Settings = settings;
+            if (waiting != null && (waiting = settings.Find(waiting.Id)) == null) ForgetWaiting();
+            if (camera != null && (camera = settings.Find(camera.Id)) == null) HideVideo();
         }
 
         /// <summary>Cambiaron los ajustes de posicion: si se esta viendo, se mueve ya.</summary>
@@ -116,6 +191,7 @@ namespace Asomate
             timer.Stop();
             ReleasePlayer();
             retryAt = -1;
+            ForgetWaiting();
             pressed = false;
             dragging = false;
             Hide();
@@ -262,6 +338,11 @@ namespace Asomate
             long now = Detector.Now;
             if (now >= deadline && !pressed)
             {
+                if (waiting != null)
+                {
+                    SwitchTo(waiting);
+                    return;
+                }
                 Log.Write("Tiempo cumplido");
                 HideVideo();
                 return;
@@ -303,7 +384,7 @@ namespace Asomate
             }
             try
             {
-                relay = Settings.OpenVideo();
+                relay = camera.OpenVideo();
             }
             catch (Exception e)
             {
@@ -353,6 +434,7 @@ namespace Asomate
 
         void CenterStatus()
         {
+            status.MaximumSize = new Size(ClientSize.Width - 2 * Grip, 0);
             status.Location = new Point(Math.Max(0, (ClientSize.Width - status.Width) / 2),
                 Math.Max(0, (ClientSize.Height - status.Height) / 2));
         }

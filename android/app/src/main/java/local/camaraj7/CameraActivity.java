@@ -15,6 +15,7 @@ import android.view.Gravity;
 import android.view.SurfaceView;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
@@ -33,6 +34,7 @@ import androidx.media3.exoplayer.rtsp.RtspMediaSource;
 public class CameraActivity extends Activity {
     private static final String TAG = "CamaraJ7";
     private static final long RETRY_MS = 2_000;
+    private static final String EXTRA_ID = "camara";
 
     /** La pantalla de video abierta y visible, o null. */
     private static volatile CameraActivity visible;
@@ -42,6 +44,16 @@ public class CameraActivity extends Activity {
     private final Runnable connect = this::connect;
 
     private Settings settings;
+    /** La que se esta viendo. Null si ya no existe. */
+    private Camera camera;
+    private int cameraId;
+    private TextView name;
+    private Button other;
+    /** Hay imagen en pantalla, y si no la hay, si ya fallo algun intento. */
+    private boolean showing;
+    private boolean failed;
+    /** La pregunta en curso a una camara de la que no se sabe la direccion del video. */
+    private Onvif asking;
     private FrameLayout root;
     private SurfaceView video;
     private TextView status;
@@ -50,14 +62,15 @@ public class CameraActivity extends Activity {
     private long deadline;
     private boolean started;
 
-    static void show(Context context) {
+    static void show(Context context, int id) {
         // Si el video ya esta a la vista basta con alargarlo, sin volver a abrir la pantalla.
         CameraActivity current = visible;
         if (current != null) {
-            current.handler.post(current::onAlert);
+            current.handler.post(() -> current.onAlert(id));
             return;
         }
         context.startActivity(new Intent(context, CameraActivity.class)
+                .putExtra(EXTRA_ID, id)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP));
     }
 
@@ -72,6 +85,7 @@ public class CameraActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         settings = new Settings(this);
+        cameraId = getIntent().getIntExtra(EXTRA_ID, 0);
         // Impide que otras apps graben o capturen el video.
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
 
@@ -87,6 +101,22 @@ public class CameraActivity extends Activity {
         View touch = new View(this);
         touch.setOnClickListener(v -> finish());
         root.addView(touch, new FrameLayout.LayoutParams(-1, -1));
+        int gap = (int) (16 * getResources().getDisplayMetrics().density);
+        name = new TextView(this);
+        name.setTextColor(Color.WHITE);
+        name.setTextSize(18);
+        name.setShadowLayer(6, 0, 0, Color.BLACK);
+        name.setPadding(gap, gap, gap, gap);
+        root.addView(name, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.START));
+        other = new Button(this);
+        other.setAllCaps(false);
+        other.setTextSize(18);
+        FormActivity.paint(other, FormActivity.ORANGE);
+        other.setVisibility(View.GONE);
+        FrameLayout.LayoutParams corner =
+                new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
+        corner.setMargins(gap, gap, gap, gap);
+        root.addView(other, corner);
         setContentView(root);
         // Al encender desde el bloqueo la pantalla puede empezar en vertical y girar despues:
         // el video se ajusta de nuevo cada vez que cambia el espacio disponible.
@@ -101,13 +131,42 @@ public class CameraActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        onAlert();
+        onAlert(intent.getIntExtra(EXTRA_ID, 0));
     }
 
-    private void onAlert() {
+    /** Si avisa otra camara no se cambia lo que se esta viendo: se ofrece un boton. */
+    private void onAlert(int id) {
         if (isFinishing() || isDestroyed()) return;
+        boolean busy = started && timeLeft() > 0 && (showing || !failed);
         restartTimer();
-        if (started && player == null) connect();
+        if (id == cameraId) {
+            if (started && player == null && asking == null) connect();
+        } else if (busy) {
+            offer(id, R.string.other_alert);
+        } else {
+            watch(id);
+        }
+    }
+
+    private void offer(int id, int text) {
+        Camera next = settings.camera(id);
+        if (next == null) return;
+        other.setText(getString(text, next.name));
+        other.setOnClickListener(v -> {
+            int before = cameraId;
+            restartTimer();
+            watch(id);
+            offer(before, R.string.other_back);
+        });
+        other.setVisibility(View.VISIBLE);
+    }
+
+    private void watch(int id) {
+        cameraId = id;
+        failed = false;
+        videoSize = VideoSize.UNKNOWN;
+        other.setVisibility(View.GONE);
+        if (started) connect();
     }
 
     @Override
@@ -173,6 +232,8 @@ public class CameraActivity extends Activity {
         Log.i(TAG, "Tiempo cumplido");
         releasePlayer();
         status.setText("");
+        name.setText("");
+        other.setVisibility(View.GONE);
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setBacklight(false);
         if (!started) finish();
@@ -181,7 +242,13 @@ public class CameraActivity extends Activity {
     private void connect() {
         releasePlayer();
         if (!started || timeLeft() <= 0) return;
-        Uri stream = settings.streamUri();
+        camera = settings.camera(cameraId);
+        name.setText(camera == null ? "" : camera.name);
+        if (camera != null && camera.needsAddress() && camera.password() != null) {
+            askAddress(camera);
+            return;
+        }
+        Uri stream = camera == null ? null : camera.streamUri();
         if (stream == null) {
             status.setText(R.string.not_configured);
             return;
@@ -196,7 +263,8 @@ public class CameraActivity extends Activity {
         player.addListener(new Player.Listener() {
             @Override
             public void onRenderedFirstFrame() {
-                Log.i(TAG, "Video en pantalla");
+                Log.i(TAG, "Video en pantalla, camara " + camera.id);
+                showing = true;
                 status.setText("");
             }
 
@@ -221,11 +289,44 @@ public class CameraActivity extends Activity {
         player.setVideoSurfaceView(video);
         player.setMediaSource(new RtspMediaSource.Factory()
                 .setForceUseRtpTcp(true)
-                .setSocketFactory(new SafeSockets(settings.host(),
+                .setSocketFactory(new SafeSockets(camera.host,
                         () -> handler.post(() -> onInsecure(current))))
                 .createMediaSource(MediaItem.fromUri(stream)));
         player.setPlayWhenReady(true);
         player.prepare();
+    }
+
+    /** Con la vigilancia apagada nadie averiguo aun la direccion del video: se pregunta aqui. */
+    private void askAddress(Camera from) {
+        status.setText(R.string.video_connecting);
+        Onvif onvif = new Onvif(from.host, from.user, from.password());
+        asking = onvif;
+        new Thread(() -> {
+            int problem = 0;
+            try {
+                int port = onvif.connect(0);
+                Onvif.Stream[] streams = port == Onvif.TAPO_PORT
+                        ? new Onvif.Stream[] {null, null} : onvif.streams();
+                settings.saveAddress(from.id, from.host, port, streams[0], streams[1]);
+            } catch (Onvif.AuthException e) {
+                problem = R.string.video_rejected;
+            } catch (java.io.IOException | java.security.GeneralSecurityException
+                     | RuntimeException e) {
+                Log.w(TAG, "Sin direccion de video: " + e.getClass().getSimpleName());
+                problem = R.string.video_retrying;
+            }
+            int result = problem;
+            handler.post(() -> {
+                if (asking != onvif) return;
+                asking = null;
+                if (result == 0) connect();
+                // Con la clave mala no se insiste: la camara podria bloquear el acceso.
+                else if (result == R.string.video_rejected) {
+                    failed = true;
+                    status.setText(result);
+                } else retry(result);
+            });
+        }, "direccion").start();
     }
 
     /** Ajusta el video a la pantalla sin deformarlo. */
@@ -252,10 +353,14 @@ public class CameraActivity extends Activity {
     }
 
     private void retry() {
-        retry(R.string.video_retrying);
+        // Sin poder entrar no se sabe donde esta el video: decir "sin conexion" confundiria.
+        retry(DirectService.status(cameraId) == R.string.status_rejected
+                ? R.string.video_rejected : R.string.video_retrying);
     }
 
     private void retry(int text) {
+        showing = false;
+        failed = true;
         status.setText(text);
         handler.removeCallbacks(connect);
         handler.postDelayed(connect, RETRY_MS);
@@ -263,6 +368,11 @@ public class CameraActivity extends Activity {
 
     private void releasePlayer() {
         handler.removeCallbacks(connect);
+        showing = false;
+        Onvif onvif = asking;
+        asking = null;
+        // Cerrar la red no se permite en el hilo principal.
+        if (onvif != null) new Thread(onvif::close).start();
         if (player != null) {
             player.release();
             player = null;

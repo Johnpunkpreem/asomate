@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -14,11 +15,9 @@ namespace Asomate
     {
         static readonly byte[] Entropy = Encoding.UTF8.GetBytes("Asomate.PC.camara");
 
-        public string Host = "";
-        public string User = "";
-        public string Secret = "";
+        public List<Camera> Cameras = new List<Camera>();
+        int lastId;
         public string Language = "";
-        public bool HighQuality = true;
         /// <summary>br, bl, tr, tl, center, full o saved (donde la dejo el usuario).</summary>
         public string Position = "br";
         /// <summary>Nombre del monitor (Screen.DeviceName); vacio = el principal.</summary>
@@ -28,27 +27,48 @@ namespace Asomate
         public bool StartWithWindows = true;
         public int Seconds = 90;
 
+        /// <summary>Otra carpeta de datos (/carpeta), para probar sin tocar los ajustes de siempre.</summary>
+        public static string CustomFolder;
+
         public static string Folder
         {
             get
             {
-                return Path.Combine(Environment.GetFolderPath(
+                return CustomFolder ?? Path.Combine(Environment.GetFolderPath(
                     Environment.SpecialFolder.ApplicationData), "Asomate");
             }
         }
 
         static string FilePath { get { return Path.Combine(Folder, "ajustes.xml"); } }
 
-        public bool HasPassword { get { return Secret.Length > 0; } }
+        /// <summary>Hay al menos una camara con todos sus datos.</summary>
+        public bool IsComplete { get { return Cameras.Exists(c => c.IsComplete); } }
 
-        public bool IsComplete
+        /// <summary>Null si no existe o se elimino.</summary>
+        public Camera Find(int id)
         {
-            get { return HasPassword && User.Length > 0 && IsLocalAddress(Host); }
+            return Cameras.Find(c => c.Id == id);
         }
 
+        /// <summary>Cambia la camara con ese numero o, si es nueva, le da uno y la agrega.</summary>
+        public void Put(Camera camera)
+        {
+            int index = Cameras.FindIndex(c => c.Id == camera.Id);
+            if (index >= 0)
+            {
+                Cameras[index] = camera;
+                return;
+            }
+            camera.Id = ++lastId;
+            Cameras.Add(camera);
+        }
+
+        /// <summary>Las camaras no se modifican: se reemplazan, asi que basta con copiar la lista.</summary>
         public Settings Copy()
         {
-            return (Settings)MemberwiseClone();
+            Settings copy = (Settings)MemberwiseClone();
+            copy.Cameras = new List<Camera>(Cameras);
+            return copy;
         }
 
         public static Settings Load()
@@ -58,11 +78,20 @@ namespace Asomate
             {
                 if (!File.Exists(FilePath)) return s;
                 XElement x = XElement.Load(FilePath);
-                s.Host = Text(x, "host", s.Host);
-                s.User = Text(x, "user", s.User);
-                s.Secret = Text(x, "secret", s.Secret);
+                XElement cameras = x.Element("cameras");
+                if (cameras != null)
+                {
+                    foreach (XElement c in cameras.Elements("camera")) s.Cameras.Add(Camera.Read(c));
+                    int.TryParse(Text(x, "lastid", "0"), out s.lastId);
+                }
+                else
+                {
+                    // Hasta la 1.2 habia una sola camara. Se deja una copia por si hay que volver.
+                    File.Copy(FilePath, FilePath + ".1.2", true);
+                    Camera only = Camera.Read(x);
+                    if (only.IsComplete) s.Put(only);
+                }
                 s.Language = Text(x, "language", s.Language);
-                s.HighQuality = Text(x, "hq", "true") == "true";
                 // La version anterior solo tenia "pantalla completa: si o no".
                 string old = Text(x, "fullscreen", "false") == "true" ? "full" : s.Position;
                 s.Position = Text(x, "position", old);
@@ -79,7 +108,7 @@ namespace Asomate
             return s;
         }
 
-        static string Text(XElement x, string name, string fallback)
+        public static string Text(XElement x, string name, string fallback)
         {
             XElement e = x.Element(name);
             return e == null ? fallback : e.Value;
@@ -88,12 +117,12 @@ namespace Asomate
         public void Save()
         {
             Directory.CreateDirectory(Folder);
+            XElement cameras = new XElement("cameras");
+            foreach (Camera c in Cameras) cameras.Add(c.Write());
             XElement x = new XElement("asomate",
-                new XElement("host", Host),
-                new XElement("user", User),
-                new XElement("secret", Secret),
+                cameras,
+                new XElement("lastid", lastId),
                 new XElement("language", Language),
-                new XElement("hq", HighQuality ? "true" : "false"),
                 new XElement("position", Position),
                 new XElement("monitor", Monitor),
                 new XElement("bounds", SavedBounds),
@@ -106,35 +135,19 @@ namespace Asomate
             else File.Move(temp, FilePath);
         }
 
-        public void SetPassword(string password)
+        public static string Protect(string text)
         {
-            byte[] plain = Encoding.UTF8.GetBytes(password);
-            Secret = Convert.ToBase64String(
+            byte[] plain = Encoding.UTF8.GetBytes(text);
+            string stored = Convert.ToBase64String(
                 ProtectedData.Protect(plain, Entropy, DataProtectionScope.CurrentUser));
             Array.Clear(plain, 0, plain.Length);
+            return stored;
         }
 
-        /// <summary>No escribir nunca en el registro ni en pantalla. Null si falta algun dato.</summary>
-        public string Password()
+        public static string Unprotect(string stored)
         {
-            if (!IsComplete) return null;
-            try
-            {
-                return Encoding.UTF8.GetString(ProtectedData.Unprotect(
-                    Convert.FromBase64String(Secret), Entropy, DataProtectionScope.CurrentUser));
-            }
-            catch (Exception)
-            {
-                return null;
-            }
-        }
-
-        /// <summary>Abre el paso hacia el video de la camara. Null si falta algun dato.</summary>
-        public RtspRelay OpenVideo()
-        {
-            string password = Password();
-            if (password == null) return null;
-            return new RtspRelay(Host, 554, User, password, HighQuality ? "stream1" : "stream2");
+            return Encoding.UTF8.GetString(ProtectedData.Unprotect(
+                Convert.FromBase64String(stored), Entropy, DataProtectionScope.CurrentUser));
         }
 
         /// <summary>Solo direcciones de red local: la clave nunca puede salir a Internet.</summary>

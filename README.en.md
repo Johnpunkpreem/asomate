@@ -1,0 +1,44 @@
+# Asómate
+
+[Español](README.md)
+
+Shows your security camera live when it detects a person. There is a version for Android and one for Windows.
+It is, for example, a good use for an old phone.
+
+- Listens to the camera's alerts inside the local network (ONVIF) and opens the video (RTSP).
+- The video closes by itself when the time is over.
+- The camera password is stored encrypted on the device.
+- No accounts, ads or servers: see [Privacy](PRIVACIDAD.md#english).
+- In Spanish and English.
+- Several cameras at once, camera search on the network and a warning if one loses its connection.
+- On Android, also an alert history.
+
+Tested with a Tapo C217 camera. Generic ONVIF cameras are also supported (experimental): the app finds the port and asks the
+camera for its video address. If the camera cannot tell people apart, turn on "Alert on any movement". It has not been tested
+with a real generic camera yet.
+
+Looking for the first version, made only for Tapo cameras? It is in the
+[`solo-tapo-1.6.1`](https://github.com/Johnpunkpreem/asomate/tree/solo-tapo-1.6.1) tag (in Spanish).
+
+## Folders
+
+Each part uses a different language: the apps are Java (Android) and C# (Windows), and the webcam part is Rust.
+
+| Folder | Contents |
+| --- | --- |
+| `android/` | App for Android 8.1 or later (Java, Media3) |
+| `pc/` | Program for Windows (C#, .NET Framework 4); needs 64-bit VLC to show the video |
+| `webcam/` | Turns a webcam into a network camera with person detection (Rust; in development) |
+
+## Building
+
+- **Android:** needs the Android SDK, the Java bundled with Android Studio and Gradle 9.4.1:
+  `gradle -p android :app:assembleRelease`
+- **Windows:** `powershell -ExecutionPolicy Bypass -File pc\build.ps1`
+- **Webcam:** needs Rust and a C++ compiler: `cargo build --release --manifest-path webcam/Cargo.toml`
+
+The webcam version uses Megvii's YOLOX-nano model (Apache 2.0 license, in `webcam/modelo/`).
+
+## License
+
+[MIT](LICENSE). Third-party components: [LICENCIAS.md](LICENCIAS.md) (in Spanish).
