@@ -1,0 +1,25 @@
+# Notas personales: nunca se suben
+/privado/
+CLAUDE.md
+.claude/
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+
+# Claves de firma
+*.jks
+*.keystore
+
+# Programas compilados (se publican aparte, como descargas)
+*.apk
+*.aab
+/pc/dist/
+
+# Rust
+/webcam/target/
+/webcam/dist/
+/webcam/dist-linux/

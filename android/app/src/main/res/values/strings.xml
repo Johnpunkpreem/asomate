@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ingles: se usa tambien cuando el idioma del telefono no esta disponible. -->
+<resources>
+    <string name="app_name" translatable="false">Asómate</string>
+    <!-- En los dos idiomas a proposito, para encontrarlo aunque no se entienda el actual. -->
+    <string name="language_title" translatable="false">Idioma / Language</string>
+    <string name="language_name">English</string>
+    <string name="language_auto">Automatic (phone language)</string>
+
+    <string name="user_label">Camera username</string>
+    <string name="password_label">Camera password</string>
+    <string name="host_label">Camera IP address</string>
+    <string name="seconds_label">Seconds of video per alert</string>
+    <string name="high_quality">High quality (may be slow)</string>
+    <string name="direct_option">Direct detection (faster)</string>
+    <string name="save">Save</string>
+    <string name="test_now">Test now</string>
+    <string name="allow_listen">Permission: read notifications</string>
+    <string name="allow_overlay">Permission: display over other apps</string>
+    <string name="password_saved_hint">Saved (type to change it)</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+
+    <string name="yes">yes</string>
+    <string name="no">no</string>
+    <string name="missing">MISSING</string>
+    <string name="permissions_status">Read notifications: %1$s\nDisplay over other apps: %2$s\nDirect detection: %3$s</string>
+
+    <string name="saved_title">Saved ✓</string>
+    <string name="saved_summary">Username: %1$s\nPassword: saved ✓ (hidden)\nCamera: %2$s\nVideo time: %3$d seconds\nQuality: %4$s\nDirect detection: %5$s</string>
+    <string name="quality_high">high</string>
+    <string name="quality_normal">normal</string>
+    <string name="got_it">Got it</string>
+
+    <string name="check_fields">Check the username and IP address (it must be on your local network)</string>
+    <string name="enter_password">Enter the camera password</string>
+    <string name="encrypt_failed">The password could not be encrypted; nothing was saved</string>
+
+    <string name="not_configured">The camera is not set up yet</string>
+    <string name="video_connecting">Connecting…</string>
+    <string name="video_retrying">No connection to the camera. Retrying…</string>
+
+    <string name="channel_name">Direct detection</string>
+    <string name="waiting">Waiting for people</string>
+    <string name="status_off">off</string>
+    <string name="status_connecting">connecting…</string>
+    <string name="status_connected">connected</string>
+    <string name="status_rejected">the camera rejected the username or password</string>
+    <string name="status_retrying">no connection, retrying</string>
+    <string name="video_insecure">The camera asked for the password unprotected.\nIt was not sent.</string>
+</resources>

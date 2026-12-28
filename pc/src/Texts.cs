@@ -1,0 +1,99 @@
+using System.Collections.Generic;
+using System.Globalization;
+
+namespace Asomate
+{
+    /// <summary>
+    /// Textos en cada idioma. Para agregar otro: una columna mas en cada linea
+    /// y su codigo en Codes y Names.
+    /// </summary>
+    static class Texts
+    {
+        /// <summary>El primero, vacio, sigue el idioma de Windows.</summary>
+        public static readonly string[] Codes = { "", "es", "en" };
+        public static readonly string[] Names = { null, "Español", "English" };
+        static readonly string[] Columns = { "es", "en" };
+
+        static int column;
+
+        static readonly Dictionary<string, string[]> All = new Dictionary<string, string[]>
+        {
+            { "app_name", new[] { "Asómate", "Asómate" } },
+            { "language_title", new[] { "Idioma / Language", "Idioma / Language" } },
+            { "language_auto", new[] { "Automático (idioma de Windows)", "Automatic (Windows language)" } },
+            { "user_label", new[] { "Usuario de la cámara", "Camera username" } },
+            { "password_label", new[] { "Contraseña de la cámara", "Camera password" } },
+            { "password_saved_hint", new[] { "Guardada (escribe para cambiarla)", "Saved (type to change it)" } },
+            { "show_password", new[] { "Mostrar lo que escribo", "Show what I type" } },
+            { "host_label", new[] { "Dirección IP de la cámara", "Camera IP address" } },
+            { "seconds_label", new[] { "Segundos de video por aviso", "Seconds of video per alert" } },
+            { "high_quality", new[] { "Alta calidad", "High quality" } },
+            { "position_label", new[] { "Dónde aparece el video", "Where the video appears" } },
+            { "pos_br", new[] { "Esquina inferior derecha", "Bottom right corner" } },
+            { "pos_bl", new[] { "Esquina inferior izquierda", "Bottom left corner" } },
+            { "pos_tr", new[] { "Esquina superior derecha", "Top right corner" } },
+            { "pos_tl", new[] { "Esquina superior izquierda", "Top left corner" } },
+            { "pos_center", new[] { "Centro", "Center" } },
+            { "pos_full", new[] { "Pantalla completa", "Full screen" } },
+            { "pos_saved", new[] { "Donde la dejé", "Where I left it" } },
+            { "position_hint", new[] { "Arrastra el video para moverlo y sus bordes para cambiar el tamaño. Un clic lo cierra.", "Drag the video to move it and its edges to resize it. One click closes it." } },
+            { "monitor_label", new[] { "Monitor", "Monitor" } },
+            { "monitor_name", new[] { "Monitor {0}", "Monitor {0}" } },
+            { "monitor_primary", new[] { "Monitor {0} (principal)", "Monitor {0} (main)" } },
+            { "start_windows", new[] { "Iniciar con Windows", "Start with Windows" } },
+            { "save", new[] { "Guardar", "Save" } },
+            { "test_now", new[] { "Probar ahora", "Test now" } },
+            { "direct_status", new[] { "Detección directa: {0}", "Direct detection: {0}" } },
+            { "player_ok", new[] { "Reproductor de video: VLC {0} ✓", "Video player: VLC {0} ✓" } },
+            { "player_missing", new[] { "Reproductor de video: FALTA. Instala VLC (gratis):", "Video player: MISSING. Install VLC (free):" } },
+            { "saved_title", new[] { "Guardado ✓", "Saved ✓" } },
+            { "saved_summary", new[] {
+                "Usuario: {0}\nContraseña: guardada ✓ (oculta)\nCámara: {1}\nTiempo de video: {2} segundos\nCalidad: {3}\nDónde aparece: {4}\nIniciar con Windows: {5}",
+                "Username: {0}\nPassword: saved ✓ (hidden)\nCamera: {1}\nVideo time: {2} seconds\nQuality: {3}\nWhere it appears: {4}\nStart with Windows: {5}" } },
+            { "quality_high", new[] { "alta", "high" } },
+            { "quality_normal", new[] { "normal", "normal" } },
+            { "yes", new[] { "sí", "yes" } },
+            { "no", new[] { "no", "no" } },
+            { "check_fields", new[] { "Revisa el usuario y la dirección IP (debe ser de tu red local)", "Check the username and IP address (it must be on your local network)" } },
+            { "enter_password", new[] { "Escribe la contraseña de la cámara", "Enter the camera password" } },
+            { "encrypt_failed", new[] { "No se pudo cifrar la contraseña; no se guardó nada", "The password could not be encrypted; nothing was saved" } },
+            { "save_failed", new[] { "No se pudieron guardar los ajustes", "The settings could not be saved" } },
+            { "not_configured", new[] { "Falta configurar la cámara", "The camera is not set up yet" } },
+            { "vlc_missing", new[] { "Falta instalar VLC", "VLC is not installed" } },
+            { "video_connecting", new[] { "Conectando…", "Connecting…" } },
+            { "video_retrying", new[] { "Sin conexión con la cámara. Reintentando…", "No connection to the camera. Retrying…" } },
+            { "video_insecure", new[] { "La cámara pidió la contraseña sin protección.\nNo se envió.", "The camera asked for the password unprotected.\nIt was not sent." } },
+            { "menu_show", new[] { "Ver la cámara ahora", "View the camera now" } },
+            { "menu_settings", new[] { "Ajustes…", "Settings…" } },
+            { "menu_exit", new[] { "Salir", "Exit" } },
+            { "tray_tip", new[] { "Asómate: {0}", "Asómate: {0}" } },
+            { "status_off", new[] { "apagada", "off" } },
+            { "status_connecting", new[] { "conectando…", "connecting…" } },
+            { "status_connected", new[] { "conectada", "connected" } },
+            { "status_rejected", new[] { "la cámara rechazó el usuario o la contraseña", "the camera rejected the username or password" } },
+            { "status_retrying", new[] { "sin conexión, reintentando", "no connection, retrying" } },
+        };
+
+        /// <summary>Codigo elegido, o vacio para seguir el idioma de Windows (si no hay, ingles).</summary>
+        public static void Use(string code)
+        {
+            if (string.IsNullOrEmpty(code)) code = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+            column = System.Array.IndexOf(Columns, code);
+            if (column < 0) column = 1;
+        }
+
+        public static string Get(string key)
+        {
+            string[] values;
+            return All.TryGetValue(key, out values) ? values[column] : key;
+        }
+
+        public static string Format(string key, params object[] args)
+        {
+            return string.Format(Get(key), args);
+        }
+
+        /// <summary>Nombre del idioma actual en ese idioma, para el boton.</summary>
+        public static string CurrentName { get { return Names[column + 1]; } }
+    }
+}
