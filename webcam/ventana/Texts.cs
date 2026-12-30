@@ -3,13 +3,18 @@ using System.Globalization;
 
 namespace AsomateWebcam
 {
-    /// <summary>Textos en cada idioma. Para agregar otro: una columna mas y su codigo en Codes y Names.</summary>
+    /// <summary>
+    /// Textos en espanol e ingles; los demas idiomas estan en Translations. Para agregar otro:
+    /// sus textos alli, y su codigo y su nombre en Codes y Names.
+    /// </summary>
     static class Texts
     {
         /// <summary>El primero, vacio, sigue el idioma de Windows.</summary>
-        public static readonly string[] Codes = { "", "es", "en" };
-        public static readonly string[] Names = { null, "Español", "English" };
+        public static readonly string[] Codes = { "", "es", "en", "pt", "fr", "it", "de" };
+        public static readonly string[] Names = { null, "Español", "English", "Português", "Français", "Italiano", "Deutsch" };
         static int column;
+        /// <summary>Los textos de un idioma que no es espanol ni ingles, o null.</summary>
+        static Dictionary<string, string> other;
 
         static readonly Dictionary<string, string[]> All = new Dictionary<string, string[]>
         {
@@ -65,11 +70,14 @@ namespace AsomateWebcam
         public static void Use(string code)
         {
             if (string.IsNullOrEmpty(code)) code = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+            Translations.All.TryGetValue(code, out other);
             column = code == "es" ? 0 : 1;
         }
 
         public static string Get(string key)
         {
+            string text;
+            if (other != null && other.TryGetValue(key, out text)) return text;
             string[] values;
             return All.TryGetValue(key, out values) ? values[column] : key;
         }

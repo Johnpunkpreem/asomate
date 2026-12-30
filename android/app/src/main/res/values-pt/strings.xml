@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Portugues de Brasil. Los menus de Tapo se citan en ingles. -->
+<resources>
+    <string name="tagline">Ver minhas câmeras</string>
+    <string name="language_name">Português</string>
+    <string name="language_auto">Automático (idioma do telefone)</string>
+
+    <string name="type_tapo">Tapo</string>
+    <string name="type_webcam">Webcam</string>
+    <string name="type_generic">Genérica</string>
+    <string name="add_camera">Adicionar câmera</string>
+    <string name="edit_camera">Editar câmera</string>
+    <string name="delete_camera">Excluir câmera</string>
+    <string name="delete_question">Excluir “%1$s”?</string>
+    <string name="delete_warning">Os dados e a senha dela serão apagados deste telefone. Para deixar de vigiá-la sem excluir, use o interruptor.</string>
+    <string name="no_cameras">Ainda não há câmeras.</string>
+    <string name="watch_camera">Vigiar %1$s</string>
+    <string name="name_label">Nome</string>
+    <string name="user_label">Usuário da câmera</string>
+    <string name="password_label">Senha da câmera</string>
+    <string name="host_label">Endereço IP da câmera</string>
+    <string name="seconds_label">Segundos de vídeo por aviso</string>
+    <string name="high_quality">Alta qualidade (pode ficar lento)</string>
+    <string name="motion_option">Avisar com qualquer movimento, não só pessoas</string>
+    <string name="save">Salvar</string>
+    <string name="test_now">Testar agora</string>
+    <string name="allow_listen">Permissão: ler notificações</string>
+    <string name="allow_overlay">Permissão: aparecer sobre outros apps</string>
+    <string name="password_saved_hint">Salva (digite para mudar)</string>
+    <string name="show_password">Mostrar senha</string>
+    <string name="hide_password">Ocultar senha</string>
+
+    <string name="yes">sim</string>
+    <string name="no">não</string>
+    <string name="missing">FALTA</string>
+    <string name="permissions_status">Ler notificações: %1$s\nAparecer sobre outros apps: %2$s</string>
+
+    <string name="saved_title">Salvo ✓</string>
+
+    <string name="check_fields">Verifique o usuário e o endereço IP (deve ser da sua rede local)</string>
+    <string name="enter_password">Digite a senha da câmera</string>
+    <string name="encrypt_failed">Não foi possível criptografar a senha; nada foi salvo</string>
+
+    <string name="not_configured">A câmera ainda não está configurada</string>
+    <string name="video_connecting">Conectando…</string>
+    <string name="video_retrying">Sem conexão com a câmera. Tentando de novo…</string>
+
+    <string name="video_rejected">A câmera recusou o usuário ou a senha.\nVerifique-os nas configurações.</string>
+    <string name="video_insecure">A câmera pediu a senha sem proteção.\nEla não foi enviada.</string>
+
+    <string name="channel_name">Detecção direta</string>
+    <string name="waiting">Esperando pessoas</string>
+    <string name="status_off">desligada</string>
+    <string name="status_connecting">conectando…</string>
+    <string name="status_connected">conectada</string>
+    <string name="status_motion_only">conectada, mas esta câmera só avisou de movimento. Se ela não distingue pessoas, ative “qualquer movimento”</string>
+    <string name="status_rejected">a câmera recusou o usuário ou a senha</string>
+    <string name="status_retrying">sem conexão, tentando de novo</string>
+    <string name="tapo_option">Usar também os avisos do app Tapo</string>
+    <string name="same_address">Já existe uma câmera com esse endereço IP</string>
+    <string name="view_all">Ver todas ao mesmo tempo</string>
+    <string name="view_first">Ver as primeiras %1$d</string>
+    <string name="status_paused">desligada (dados salvos)</string>
+    <string name="same_question">Ainda é “%1$s”?</string>
+    <string name="same_explained">Você mudou o endereço ou o usuário. Se for outra câmera, adicione-a à parte e “%1$s” ficará como estava.</string>
+    <string name="same_yes">É a mesma</string>
+    <string name="same_no">Adicionar outra</string>
+    <string name="choose_type">Escolha o tipo da nova câmera e salve</string>
+    <string name="view">Ver</string>
+    <string name="view_camera">Ver %1$s</string>
+    <string name="donate">❤️ Doar</string>
+    <string name="github_star">⭐ Dar uma estrela no GitHub</string>
+    <string name="lost_channel">Câmera sem conexão</string>
+    <string name="lost_title">%1$s não está vigiando</string>
+    <string name="lost_text">Não há conexão com a câmera. Verifique o Wi-Fi e se a câmera está ligada. O app continua tentando sozinho.</string>
+    <string name="history">Histórico</string>
+    <string name="history_person">Pessoa em %1$s</string>
+    <string name="history_motion">Movimento em %1$s</string>
+    <string name="history_lost">%1$s ficou sem conexão</string>
+    <string name="history_back">%1$s voltou a se conectar</string>
+    <string name="history_empty">Ainda não há avisos.</string>
+    <string name="history_clear">Apagar histórico</string>
+    <string name="history_clear_question">Apagar todo o histórico?</string>
+    <string name="search">Buscar câmeras no meu Wi-Fi</string>
+    <string name="searching">Buscando câmeras na sua rede… Pode levar 20 segundos.</string>
+    <string name="search_choose">Escolha sua câmera</string>
+    <string name="search_none">Nenhuma câmera nova foi encontrada. Verifique se a câmera está ligada e no mesmo Wi-Fi. Em uma Tapo, crie antes a conta da câmera (“Camera Account”) no app Tapo.</string>
+    <string name="search_no_wifi">Conecte-se primeiro ao seu Wi-Fi</string>
+    <string name="scan">Escanear o QR da webcam</string>
+    <string name="scan_help">No PC, abra o Asómate Webcam e clique em “Conectar um celular ou um PC”. Aponte aqui para esse código.</string>
+    <string name="scan_other">Esse código não é do Asómate Webcam</string>
+    <string name="scan_no_permission">Sem a permissão da câmera não é possível escanear. Digite os dados que o Asómate Webcam mostra.</string>
+    <string name="scan_by_hand">Não consigo escanear</string>
+    <string name="scan_again">Escanear o código QR</string>
+    <string name="add_question">Qual câmera você vai adicionar?</string>
+    <string name="add_webcam">Webcam de um PC (com código QR)</string>
+    <string name="add_tapo">Câmera Tapo</string>
+    <string name="add_other">Outra câmera de rede</string>
+    <string name="webcam_by_hand">Mudar os dados à mão</string>
+    <string name="webcam_user">A webcam usa outro usuário</string>
+    <string name="account_help">Como consigo o usuário e a senha?</string>
+    <string name="help_tapo">Não são os da sua conta Tapo ou TP-Link. Eles são criados para cada câmera:\n\n1. Abra o app Tapo e toque na sua câmera.\n2. Toque no ícone de configurações, no canto superior direito.\n3. Entre nas configurações avançadas e na conta da câmera (Advanced Settings → Camera Account).\n4. Aceite o aviso e crie um usuário e uma senha de 6 a 32 caracteres.\n5. Digite aqui esses mesmos dados.\n\nO endereço IP está nessas configurações, nas informações do dispositivo (Device Info); ou use “Buscar câmeras no meu Wi-Fi”.\n\nAs Tapo com bateria normalmente não funcionam com o Asómate.</string>
+    <string name="help_other">Depende da marca. Tente nesta ordem:\n\n1. No app ou na página da câmera, procure uma seção chamada ONVIF, RTSP, “Conta do dispositivo” ou “Usuários”. Ative-a e crie um usuário ali.\n2. Se não houver, tente o usuário e a senha que você escolheu ao instalar a câmera.\n3. Veja a etiqueta da câmera ou o manual. Se ela vier com uma senha de fábrica, mude-a antes de usar.\n\nCostumam ser diferentes dos da sua conta no app do fabricante. Se a câmera não tem ONVIF, não funciona com o Asómate.</string>
+    <string name="scan_no_camera">Não foi possível abrir a câmera do telefone</string>
+    <string name="scan_question">Conectar “%1$s”?</string>
+    <string name="scan_update_question">Atualizar “%1$s”?</string>
+    <string name="scan_explained">Endereço: %1$s\nEste telefone mostrará o vídeo quando ela vir uma pessoa.</string>
+    <string name="scan_connect">Conectar</string>
+    <string name="link_soon">Disponível em breve</string>
+    <string name="no_browser">Não há um app para abrir o link</string>
+</resources>

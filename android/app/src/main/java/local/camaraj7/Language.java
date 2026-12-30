@@ -11,9 +11,10 @@ import java.util.Locale;
  */
 final class Language {
     /** El primero, vacio, sigue el idioma del telefono. */
-    static final String[] CODES = {"", "es", "en"};
+    static final String[] CODES = {"", "es", "en", "pt", "fr", "it", "de"};
     /** Cada idioma en su propio nombre; el del automatico esta en los textos. */
-    static final String[] NAMES = {null, "Español", "English"};
+    static final String[] NAMES = {null, "Español", "English", "Português", "Français", "Italiano",
+            "Deutsch"};
 
     private Language() { }
 

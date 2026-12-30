@@ -24,8 +24,8 @@ public class TapoListener extends NotificationListenerService {
         CharSequence title = sbn.getNotification().extras.getCharSequence(Notification.EXTRA_TITLE);
         if (title == null) return;
         String text = title.toString().toLowerCase(Locale.ROOT);
-        // "Person Detected" en ingles, "Persona detectada" en espanol.
-        if (!text.contains("person")) return;
+        // "Person Detected" en ingles, "Persona detectada" en espanol; en portugues seria "pessoa" (sin comprobar).
+        if (!text.contains("person") && !text.contains("pessoa")) return;
         CharSequence body = sbn.getNotification().extras.getCharSequence(Notification.EXTRA_TEXT);
         // Sin ninguna Tapo activa el aviso se deja como esta.
         Camera camera = new Settings(this).tapoFor(title + " " + body);

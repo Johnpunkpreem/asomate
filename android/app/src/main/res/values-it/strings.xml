@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Los menus de Tapo se citan en ingles. -->
+<resources>
+    <string name="tagline">Guarda le mie telecamere</string>
+    <string name="language_name">Italiano</string>
+    <string name="language_auto">Automatico (lingua del telefono)</string>
+
+    <string name="type_tapo">Tapo</string>
+    <string name="type_webcam">Webcam</string>
+    <string name="type_generic">Generica</string>
+    <string name="add_camera">Aggiungi telecamera</string>
+    <string name="edit_camera">Modifica telecamera</string>
+    <string name="delete_camera">Elimina telecamera</string>
+    <string name="delete_question">Eliminare “%1$s”?</string>
+    <string name="delete_warning">I suoi dati e la password verranno cancellati da questo telefono. Per non sorvegliarla più senza eliminarla, usa il suo interruttore.</string>
+    <string name="no_cameras">Non ci sono ancora telecamere.</string>
+    <string name="watch_camera">Sorveglia %1$s</string>
+    <string name="name_label">Nome</string>
+    <string name="user_label">Nome utente della telecamera</string>
+    <string name="password_label">Password della telecamera</string>
+    <string name="host_label">Indirizzo IP della telecamera</string>
+    <string name="seconds_label">Secondi di video per avviso</string>
+    <string name="high_quality">Alta qualità (può rallentare)</string>
+    <string name="motion_option">Avvisa per qualsiasi movimento, non solo per le persone</string>
+    <string name="save">Salva</string>
+    <string name="test_now">Prova ora</string>
+    <string name="allow_listen">Permesso: leggere le notifiche</string>
+    <string name="allow_overlay">Permesso: mostrarsi sopra altre app</string>
+    <string name="password_saved_hint">Salvata (scrivi per cambiarla)</string>
+    <string name="show_password">Mostra password</string>
+    <string name="hide_password">Nascondi password</string>
+
+    <string name="yes">sì</string>
+    <string name="no">no</string>
+    <string name="missing">MANCA</string>
+    <string name="permissions_status">Leggere le notifiche: %1$s\nMostrarsi sopra altre app: %2$s</string>
+
+    <string name="saved_title">Salvato ✓</string>
+
+    <string name="check_fields">Controlla il nome utente e l’indirizzo IP (deve essere nella tua rete locale)</string>
+    <string name="enter_password">Inserisci la password della telecamera</string>
+    <string name="encrypt_failed">Impossibile cifrare la password; non è stato salvato nulla</string>
+
+    <string name="not_configured">La telecamera non è ancora configurata</string>
+    <string name="video_connecting">Connessione…</string>
+    <string name="video_retrying">Nessuna connessione con la telecamera. Nuovo tentativo…</string>
+
+    <string name="video_rejected">La telecamera ha rifiutato il nome utente o la password.\nControllali nelle impostazioni.</string>
+    <string name="video_insecure">La telecamera ha chiesto la password senza protezione.\nNon è stata inviata.</string>
+
+    <string name="channel_name">Rilevamento diretto</string>
+    <string name="waiting">In attesa di persone</string>
+    <string name="status_off">spenta</string>
+    <string name="status_connecting">connessione…</string>
+    <string name="status_connected">connessa</string>
+    <string name="status_motion_only">connessa, ma questa telecamera ha segnalato solo movimenti. Se non distingue le persone, attiva “qualsiasi movimento”</string>
+    <string name="status_rejected">la telecamera ha rifiutato il nome utente o la password</string>
+    <string name="status_retrying">nessuna connessione, nuovo tentativo</string>
+    <string name="tapo_option">Usa anche gli avvisi dell’app Tapo</string>
+    <string name="same_address">C’è già una telecamera con questo indirizzo IP</string>
+    <string name="view_all">Guarda tutte insieme</string>
+    <string name="view_first">Guarda le prime %1$d</string>
+    <string name="status_paused">spenta (dati salvati)</string>
+    <string name="same_question">È ancora “%1$s”?</string>
+    <string name="same_explained">Hai cambiato l’indirizzo o il nome utente. Se è un’altra telecamera, aggiungila a parte e “%1$s” resterà com’era.</string>
+    <string name="same_yes">È la stessa</string>
+    <string name="same_no">Aggiungi un’altra</string>
+    <string name="choose_type">Scegli il tipo della nuova telecamera e salva</string>
+    <string name="view">Guarda</string>
+    <string name="view_camera">Guarda %1$s</string>
+    <string name="donate">❤️ Dona</string>
+    <string name="github_star">⭐ Metti una stella su GitHub</string>
+    <string name="lost_channel">Telecamera senza connessione</string>
+    <string name="lost_title">%1$s non sta sorvegliando</string>
+    <string name="lost_text">Nessuna connessione con la telecamera. Controlla il Wi-Fi e che la telecamera sia accesa. L’app continua a riprovare da sola.</string>
+    <string name="history">Cronologia</string>
+    <string name="history_person">Persona su %1$s</string>
+    <string name="history_motion">Movimento su %1$s</string>
+    <string name="history_lost">%1$s ha perso la connessione</string>
+    <string name="history_back">%1$s è di nuovo connessa</string>
+    <string name="history_empty">Non ci sono ancora avvisi.</string>
+    <string name="history_clear">Cancella cronologia</string>
+    <string name="history_clear_question">Cancellare tutta la cronologia?</string>
+    <string name="search">Cerca telecamere nel mio Wi-Fi</string>
+    <string name="searching">Ricerca di telecamere nella tua rete… Può richiedere 20 secondi.</string>
+    <string name="search_choose">Scegli la tua telecamera</string>
+    <string name="search_none">Nessuna nuova telecamera trovata. Controlla che la telecamera sia accesa e sullo stesso Wi-Fi. Per una Tapo, crea prima il suo account telecamera (“Camera Account”) nell’app Tapo.</string>
+    <string name="search_no_wifi">Prima connettiti al tuo Wi-Fi</string>
+    <string name="scan">Scansiona il QR della webcam</string>
+    <string name="scan_help">Sul PC, apri Asómate Webcam e premi “Collega un telefono o un PC”. Inquadra qui quel codice.</string>
+    <string name="scan_other">Questo codice non è di Asómate Webcam</string>
+    <string name="scan_no_permission">Senza il permesso della fotocamera non si può scansionare. Scrivi i dati mostrati da Asómate Webcam.</string>
+    <string name="scan_by_hand">Non riesco a scansionare</string>
+    <string name="scan_again">Scansiona il codice QR</string>
+    <string name="add_question">Quale telecamera vuoi aggiungere?</string>
+    <string name="add_webcam">Webcam di un PC (con codice QR)</string>
+    <string name="add_tapo">Telecamera Tapo</string>
+    <string name="add_other">Altra telecamera di rete</string>
+    <string name="webcam_by_hand">Modifica i dati a mano</string>
+    <string name="webcam_user">La webcam usa un altro nome utente</string>
+    <string name="account_help">Come ottengo il nome utente e la password?</string>
+    <string name="help_tapo">Non sono quelli del tuo account Tapo o TP-Link. Si creano per ogni telecamera:\n\n1. Apri l’app Tapo e tocca la tua telecamera.\n2. Tocca l’icona delle impostazioni, in alto a destra.\n3. Vai nelle impostazioni avanzate e poi nell’account della telecamera (Advanced Settings → Camera Account).\n4. Accetta l’avviso e crea un nome utente e una password da 6 a 32 caratteri.\n5. Scrivi qui gli stessi dati.\n\nL’indirizzo IP è in quelle impostazioni, nelle informazioni sul dispositivo (Device Info); oppure usa “Cerca telecamere nel mio Wi-Fi”.\n\nLe Tapo a batteria di solito non funzionano con Asómate.</string>
+    <string name="help_other">Dipende dalla marca. Prova in quest’ordine:\n\n1. Nell’app o nella pagina web della telecamera, cerca una sezione chiamata ONVIF, RTSP, “Account del dispositivo” o “Utenti”. Attivala e crea lì un utente.\n2. Se non c’è, prova il nome utente e la password scelti quando hai installato la telecamera.\n3. Guarda l’etichetta della telecamera o il manuale. Se ha una password di fabbrica, cambiala prima di usarla.\n\nDi solito sono diversi da quelli del tuo account nell’app del produttore. Se la telecamera non ha ONVIF, non funziona con Asómate.</string>
+    <string name="scan_no_camera">Impossibile aprire la fotocamera del telefono</string>
+    <string name="scan_question">Connettere “%1$s”?</string>
+    <string name="scan_update_question">Aggiornare “%1$s”?</string>
+    <string name="scan_explained">Indirizzo: %1$s\nQuesto telefono mostrerà il video quando vedrà una persona.</string>
+    <string name="scan_connect">Connetti</string>
+    <string name="link_soon">Disponibile a breve</string>
+    <string name="no_browser">Non c’è un’app per aprire il link</string>
+</resources>

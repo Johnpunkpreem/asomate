@@ -14,7 +14,7 @@ It is, for example, a good use for an old phone.
 - On the PC, hold the click and drag to move the video; drag its edges to resize it. Its place is remembered.
 - The Android and Windows apps store the camera password encrypted.
 - No accounts, ads or servers: see [Privacy](PRIVACIDAD.md#english).
-- In Spanish and English.
+- In Spanish, English, Portuguese, French, Italian and German. The guides and the Linux version are not in all of them.
 - Several cameras at once: the picture splits into tiles, one per camera. The phone shows up to 4. Windows shows up to 8 in two windows of 4, and a button makes them full screen.
 - Camera search on the network and a warning if one loses its connection.
 - On Android, also an alert history.
