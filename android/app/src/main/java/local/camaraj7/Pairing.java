@@ -37,14 +37,15 @@ final class Pairing {
 
     /**
      * La webcam ya guardada a la que corresponde, o null si es nueva. La clave es distinta en cada
-     * PC, asi que sirve para reconocerla aunque haya cambiado de direccion.
+     * PC, asi que sirve para reconocerla aunque haya cambiado de direccion. "editing" es la que se
+     * estaba editando, por si cambiaron las dos cosas; 0 si no hay ninguna.
      */
-    Camera saved(Settings settings) {
+    Camera saved(Settings settings, int editing) {
         Camera sameHost = null;
         for (Camera c : settings.cameras()) {
             if (c.type == Camera.WEBCAM && password.equals(c.password())) return c;
             if (c.host.equals(host)) sameHost = c;
         }
-        return sameHost;
+        return sameHost != null ? sameHost : settings.camera(editing);
     }
 }

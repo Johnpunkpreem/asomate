@@ -3,7 +3,6 @@ package local.camaraj7;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
@@ -39,18 +38,21 @@ public class MainActivity extends FormActivity {
     private TextView permissions;
     private final Button[] presetButtons = new Button[PRESETS.length];
     private AlertDialog languages;
+    private AlertDialog adding;
     private final Runnable refresh = this::refreshStatus;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        TextView tagline = new TextView(this);
+        tagline.setText(R.string.tagline);
+        tagline.setTextSize(18);
+        tagline.setTypeface(null, android.graphics.Typeface.BOLD);
+        form.addView(tagline);
         list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         form.addView(list);
-        button(R.string.add_camera, v -> EditActivity.open(this, 0));
-        if (getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) {
-            button(R.string.scan, v -> startActivity(new Intent(this, ScanActivity.class)));
-        }
+        button(R.string.add_camera, v -> chooseType());
         button(R.string.history, v -> startActivity(new Intent(this, HistoryActivity.class)));
 
         View gap = new View(this);
@@ -72,6 +74,26 @@ public class MainActivity extends FormActivity {
         form.addView(end, new LinearLayout.LayoutParams(1, dp(16)));
         button(R.string.donate, v -> openLink(DONATE_URL));
         button(R.string.github_star, v -> openLink(GITHUB_URL));
+    }
+
+    /** La webcam se agrega con su QR; las demas, escribiendo sus datos. */
+    private void chooseType() {
+        if (adding != null) adding.dismiss();
+        int[] types = {Camera.WEBCAM, Camera.TAPO, Camera.GENERIC};
+        String[] names = {getString(R.string.add_webcam), getString(R.string.add_tapo),
+                getString(R.string.add_other)};
+        adding = new AlertDialog.Builder(this)
+                .setTitle(R.string.add_question)
+                .setItems(names, (dialog, which) -> {
+                    if (types[which] == Camera.WEBCAM && ScanActivity.possible(this)) {
+                        ScanActivity.open(this, 0);
+                    } else {
+                        EditActivity.add(this, types[which]);
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
+        adding.show();
     }
 
     private void openLink(String url) {
@@ -212,6 +234,7 @@ public class MainActivity extends FormActivity {
     @Override
     protected void onDestroy() {
         if (languages != null) languages.dismiss();
+        if (adding != null) adding.dismiss();
         super.onDestroy();
     }
 

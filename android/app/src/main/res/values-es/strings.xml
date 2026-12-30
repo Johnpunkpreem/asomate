@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="tagline">Ver mis cámaras</string>
     <string name="language_name">Español</string>
     <string name="language_auto">Automático (idioma del teléfono)</string>
 
@@ -85,9 +86,20 @@
     <string name="search_none">No se encontraron cámaras nuevas. Revisa que la cámara esté encendida y en el mismo wifi. En una Tapo, crea antes su “Cuenta de cámara” en la app Tapo.</string>
     <string name="search_no_wifi">Conéctate primero a tu wifi</string>
     <string name="scan">Escanear QR de la webcam</string>
-    <string name="scan_help">En la PC, abre Asómate Webcam y pulsa “Conectar un celular”. Apunta aquí a ese código.</string>
+    <string name="scan_help">En la PC, abre Asómate Webcam y pulsa “Conectar un celular o una PC”. Apunta aquí a ese código.</string>
     <string name="scan_other">Ese código no es de Asómate Webcam</string>
-    <string name="scan_no_permission">Sin permiso de cámara no se puede escanear. También puedes agregar la webcam a mano.</string>
+    <string name="scan_no_permission">Sin permiso de cámara no se puede escanear. Escribe los datos que muestra Asómate Webcam.</string>
+    <string name="scan_by_hand">No puedo escanear</string>
+    <string name="scan_again">Escanear el código QR</string>
+    <string name="add_question">¿Qué cámara vas a agregar?</string>
+    <string name="add_webcam">Webcam de una PC (con código QR)</string>
+    <string name="add_tapo">Cámara Tapo</string>
+    <string name="add_other">Otra cámara de red</string>
+    <string name="webcam_by_hand">Cambiar los datos a mano</string>
+    <string name="webcam_user">La webcam usa otro usuario</string>
+    <string name="account_help">¿Cómo consigo el usuario y la contraseña?</string>
+    <string name="help_tapo">No son los de tu cuenta de Tapo o TP-Link. Se crean para cada cámara:\n\n1. Abre la app Tapo y toca tu cámara.\n2. Toca el icono de ajustes, arriba a la derecha.\n3. Entra en Configuración avanzada → Cuenta de cámara (Advanced Settings → Camera Account).\n4. Acepta el aviso y crea un usuario y una contraseña de 6 a 32 caracteres.\n5. Escribe aquí esos mismos datos.\n\nLa dirección IP está en esos ajustes, en la información del dispositivo (Device Info); o usa “Buscar cámaras en mi wifi”.\n\nLas Tapo de batería normalmente no sirven con Asómate.</string>
+    <string name="help_other">Cambia según la marca. Prueba en este orden:\n\n1. Busca en la app o en la página de la cámara un apartado llamado ONVIF, RTSP, “Cuenta de dispositivo” o “Usuarios”. Actívalo y crea ahí un usuario.\n2. Si no lo hay, prueba el usuario y la contraseña que elegiste al instalar la cámara.\n3. Mira la etiqueta de la cámara o su manual. Si trae una contraseña de fábrica, cámbiala antes de usarla.\n\nSuelen ser distintos de los de tu cuenta en la app del fabricante. Si la cámara no tiene ONVIF, no sirve con Asómate.</string>
     <string name="scan_no_camera">No se pudo abrir la cámara del teléfono</string>
     <string name="scan_question">¿Conectar “%1$s”?</string>
     <string name="scan_update_question">¿Actualizar “%1$s”?</string>

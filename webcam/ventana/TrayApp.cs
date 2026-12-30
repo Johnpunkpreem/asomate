@@ -14,7 +14,7 @@ namespace AsomateWebcam
     /// </summary>
     sealed class TrayApp : ApplicationContext
     {
-        public static readonly Icon AppIcon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        public static readonly Icon AppIcon = new Icon(typeof(TrayApp).Assembly.GetManifestResourceStream("icono.ico"));
 
         readonly NotifyIcon tray = new NotifyIcon();
         readonly ToolStripMenuItem openItem = new ToolStripMenuItem();
@@ -56,7 +56,8 @@ namespace AsomateWebcam
             // Crea la ventana ya, para poder recibir avisos de otros hilos.
             IntPtr unused = form.Handle;
 
-            tray.Icon = AppIcon;
+            // El dibujo pequeno es mas simple: el grande, encogido, seria una mancha.
+            tray.Icon = new Icon(AppIcon, SystemInformation.SmallIconSize);
             ContextMenuStrip menu = new ContextMenuStrip();
             menu.Items.AddRange(new ToolStripItem[] { openItem, activeItem, new ToolStripSeparator(), exitItem });
             openItem.Font = new Font(openItem.Font, FontStyle.Bold);
@@ -309,8 +310,14 @@ namespace AsomateWebcam
                 Settings.SharedHost = address;
                 Settings.Save();
             }
-            engine.Send("qr asomate://webcam?v=1&h=" + address + "&u=" + Settings.User
-                + "&p=" + Settings.Password() + "&n=" + Uri.EscapeDataString(Settings.Name));
+            engine.Send("qr " + Link());
+        }
+
+        /// <summary>Lo que lleva el QR. Contiene la clave: no escribirlo en el registro.</summary>
+        public string Link()
+        {
+            return "asomate://webcam?v=1&h=" + address + "&u=" + Settings.User
+                + "&p=" + Settings.Password() + "&n=" + Uri.EscapeDataString(Settings.Name);
         }
 
         public void ChangeLanguage(string code)
@@ -354,6 +361,7 @@ namespace AsomateWebcam
         public void Exit()
         {
             Log.Write("Salida");
+            form.ForgetLink();
             tick.Stop();
             showWait.Unregister(null);
             StopEngine();

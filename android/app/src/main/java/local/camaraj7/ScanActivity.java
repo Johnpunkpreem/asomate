@@ -2,6 +2,8 @@ package local.camaraj7;
 
 import android.Manifest;
 import android.app.AlertDialog;
+import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.ImageFormat;
@@ -13,7 +15,9 @@ import android.view.Gravity;
 import android.view.Surface;
 import android.view.TextureView;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -33,6 +37,10 @@ import java.util.List;
 @SuppressWarnings("deprecation")
 public class ScanActivity extends FormActivity implements TextureView.SurfaceTextureListener {
     private static final int ASK_CAMERA = 1;
+    private static final String EXTRA_ID = "camara";
+
+    /** La webcam que se vuelve a conectar, o 0 si es para agregar una. */
+    private int id;
 
     private TextureView preview;
     private android.hardware.Camera camera;
@@ -47,9 +55,18 @@ public class ScanActivity extends FormActivity implements TextureView.SurfaceTex
     private AlertDialog question;
     private String lastWrong = "";
 
+    static boolean possible(Context context) {
+        return context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY);
+    }
+
+    static void open(Context context, int id) {
+        context.startActivity(new Intent(context, ScanActivity.class).putExtra(EXTRA_ID, id));
+    }
+
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        id = getIntent().getIntExtra(EXTRA_ID, 0);
         setTitle(R.string.scan);
         if (getActionBar() != null) getActionBar().setDisplayHomeAsUpEnabled(true);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -62,14 +79,30 @@ public class ScanActivity extends FormActivity implements TextureView.SurfaceTex
         help.setText(R.string.scan_help);
         help.setTextSize(16);
         help.setTextColor(Color.WHITE);
-        help.setBackgroundColor(0xB0000000);
-        help.setPadding(dp(16), dp(12), dp(16), dp(12));
-        all.addView(help, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
+        help.setPadding(dp(16), dp(12), dp(16), 0);
+        Button byHand = new Button(this, null, android.R.attr.borderlessButtonStyle);
+        byHand.setText(R.string.scan_by_hand);
+        byHand.setAllCaps(false);
+        byHand.setTextColor(ORANGE);
+        byHand.setOnClickListener(v -> writeByHand());
+        LinearLayout bottom = new LinearLayout(this);
+        bottom.setOrientation(LinearLayout.VERTICAL);
+        bottom.setBackgroundColor(0xB0000000);
+        bottom.addView(help);
+        bottom.addView(byHand, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT));
+        all.addView(bottom, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
         setContentView(all);
         if (state == null && !allowed()) {
             requestPermissions(new String[] {Manifest.permission.CAMERA}, ASK_CAMERA);
         }
+    }
+
+    /** Pide lo minimo: la direccion y la clave que muestra Asomate Webcam. */
+    private void writeByHand() {
+        EditActivity.byHand(this, id);
+        finish();
     }
 
     private boolean allowed() {
@@ -83,7 +116,7 @@ public class ScanActivity extends FormActivity implements TextureView.SurfaceTex
             return;
         }
         Toast.makeText(this, R.string.scan_no_permission, Toast.LENGTH_LONG).show();
-        finish();
+        writeByHand();
     }
 
     @Override
@@ -246,8 +279,8 @@ public class ScanActivity extends FormActivity implements TextureView.SurfaceTex
             lastWrong = text;
             return;
         }
-        Camera old = pairing.saved(settings);
-        if (old != null && old.type != Camera.WEBCAM) {
+        Camera old = pairing.saved(settings, id);
+        if (old != null && (old.type != Camera.WEBCAM || taken(pairing.host, old.id))) {
             if (!text.equals(lastWrong)) toast(R.string.same_address);
             lastWrong = text;
             return;
@@ -268,6 +301,12 @@ public class ScanActivity extends FormActivity implements TextureView.SurfaceTex
                 .create();
         question.show();
         question.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+    }
+
+    /** Si esa direccion ya es de otra camara guardada. */
+    private boolean taken(String host, int except) {
+        for (Camera c : settings.cameras()) if (c.id != except && c.host.equals(host)) return true;
+        return false;
     }
 
     private void save(Pairing pairing, Camera old, String name) {

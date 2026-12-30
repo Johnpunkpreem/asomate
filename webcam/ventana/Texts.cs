@@ -14,6 +14,7 @@ namespace AsomateWebcam
         static readonly Dictionary<string, string[]> All = new Dictionary<string, string[]>
         {
             { "app_name", new[] { "Asómate Webcam", "Asómate Webcam" } },
+            { "tagline", new[] { "Esta PC es la cámara", "This PC is the camera" } },
             { "language_auto", new[] { "Automático (idioma de Windows)", "Automatic (Windows language)" } },
             { "camera_label", new[] { "Webcam", "Webcam" } },
             { "no_cameras", new[] { "No se encontró ninguna webcam", "No webcam was found" } },
@@ -23,12 +24,15 @@ namespace AsomateWebcam
             { "name_label", new[] { "Nombre que verás en el celular", "Name shown on the phone" } },
             { "startup", new[] { "Iniciar con Windows", "Start with Windows" } },
             { "awake", new[] { "No dejar que la PC se suspenda mientras vigila", "Keep the PC from sleeping while watching" } },
-            { "pair", new[] { "Conectar un celular", "Connect a phone" } },
+            { "pair", new[] { "Conectar un celular o una PC", "Connect a phone or a PC" } },
             { "pair_hide", new[] { "Ocultar el código", "Hide the code" } },
             { "steps", new[] {
-                "1. Conecta el celular al wifi de esta casa.\n2. Abre Asómate y toca “Escanear QR de la webcam”.\n3. Apunta a este código.",
-                "1. Connect the phone to this home’s Wi-Fi.\n2. Open Asómate and tap “Scan the webcam QR”.\n3. Point it at this code." } },
+                "1. Conecta el celular al wifi de esta casa.\n2. Abre Asómate, toca “Agregar cámara” y elige “Webcam de una PC”.\n3. Apunta a este código.",
+                "1. Connect the phone to this home’s Wi-Fi.\n2. Open Asómate, tap “Add camera” and choose “Webcam on a PC”.\n3. Point it at this code." } },
             { "manual", new[] { "A mano:\r\nDirección: {0}\r\nUsuario: {1}\r\nContraseña: {2}", "By hand:\r\nAddress: {0}\r\nUsername: {1}\r\nPassword: {2}" } },
+            { "copy_link", new[] { "Copiar para Asómate de PC", "Copy for Asómate on a PC" } },
+            { "copied", new[] { "Copiado ✓ Pégalo en Asómate", "Copied ✓ Paste it in Asómate" } },
+            { "copy_failed", new[] { "Otro programa está usando el portapapeles. Inténtalo de nuevo.", "Another program is using the clipboard. Try again." } },
             { "qr_private", new[] { "No compartas este código: permite ver tu cámara dentro de tu red.", "Do not share this code: it gives access to your camera inside your network." } },
             { "new_key", new[] { "Cambiar la clave", "Change the password" } },
             { "new_key_question", new[] {

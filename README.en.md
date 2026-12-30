@@ -13,10 +13,24 @@ It is, for example, a good use for an old phone.
 - Several cameras at once, camera search on the network and a warning if one loses its connection.
 - On Android, also an alert history.
 
+## Which one do I need?
+
+| | App | What it is for | Where it goes |
+| --- | --- | --- | --- |
+| <img src="iconos/asomate.png" width="56" alt="Orange character peeking out"> | **Asómate** | Watch my cameras | Phone with Android 8.1 or later, or Windows PC |
+| <img src="iconos/asomate-webcam.png" width="56" alt="Blue webcam peeking out"> | **Asómate Webcam** | Turn a PC and its webcam into a camera | Windows PC; on Linux, without a window |
+
+The orange one watches and the blue one is the camera. If you already have a security camera, you only need the orange one.
+
 ## No security camera? Asómate Webcam
 
 The cheapest option: a Windows PC and a webcam act as the camera, and an old phone shows the video when someone arrives.
 Step by step: [Asómate Webcam guide](webcam/GUIA.md#english).
+
+## Adding a camera
+
+The webcam is added with a QR code, with nothing to type. A Tapo or any other camera needs its username and password:
+[how to get them](GUIA-CAMARAS.md#english).
 
 ## Tested cameras
 

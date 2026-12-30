@@ -13,10 +13,24 @@ Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular vie
 - Varias cámaras a la vez, búsqueda de cámaras en la red y aviso si una se queda sin conexión.
 - En Android, además, historial de avisos.
 
+## ¿Cuál necesito?
+
+| | App | Para qué sirve | Dónde se instala |
+| --- | --- | --- | --- |
+| <img src="iconos/asomate.png" width="56" alt="Personaje naranja que se asoma"> | **Asómate** | Ver mis cámaras | Celular Android 8.1 o superior, o PC con Windows |
+| <img src="iconos/asomate-webcam.png" width="56" alt="Webcam azul que se asoma"> | **Asómate Webcam** | Convertir una PC y su webcam en cámara | PC con Windows; en Linux, sin ventana |
+
+La naranja mira y la azul es la cámara. Si ya tienes una cámara de vigilancia, solo necesitas la naranja.
+
 ## Sin cámara de vigilancia: Asómate Webcam
 
 Es la opción más barata: una PC con Windows y una webcam hacen de cámara, y un celular viejo muestra el video cuando
 llega alguien. Instrucciones paso a paso: [Guía de Asómate Webcam](webcam/GUIA.md).
+
+## Agregar una cámara
+
+La webcam se agrega con un código QR, sin escribir nada. Para una Tapo u otra cámara hacen falta su usuario y su contraseña:
+[cómo conseguirlos](GUIA-CAMARAS.md).
 
 ## Cámaras probadas
 
@@ -36,6 +50,7 @@ Cada parte usa un lenguaje distinto: las apps son Java (Android) y C# (Windows),
 | `android/` | App para Android 8.1 o superior (Java, Media3) |
 | `pc/` | Programa para Windows (C#, .NET Framework 4) |
 | `webcam/` | Convierte una webcam en cámara de red con detección de personas (Rust) |
+| `iconos/` | Los iconos y el guion que los dibuja |
 | `webcam/ventana/` | Asómate Webcam para Windows: la ventana y el código QR (C#); lleva dentro el programa de Rust |
 
 ## Compilar para Android

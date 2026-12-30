@@ -7,6 +7,7 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.text.InputType;
+import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -65,7 +66,21 @@ abstract class FormActivity extends Activity {
         edit.setInputType(inputType);
         edit.setText(value);
         form.addView(edit);
+        edit.setTag(title);
         return edit;
+    }
+
+    /** Boton sin fondo, para lo que casi nunca hace falta. */
+    Button link(int label, View.OnClickListener action) {
+        Button b = new Button(this, null, android.R.attr.borderlessButtonStyle);
+        b.setText(label);
+        b.setAllCaps(false);
+        b.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        b.setTextColor(getColor(android.R.color.holo_blue_dark));
+        b.setPadding(0, 0, 0, 0);
+        b.setOnClickListener(action);
+        form.addView(b);
+        return b;
     }
 
     CheckBox check(int label, boolean checked) {

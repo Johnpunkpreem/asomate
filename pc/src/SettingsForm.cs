@@ -95,6 +95,9 @@ namespace Asomate
         readonly Label hostLabel = new Label();
         readonly TextBox host = new TextBox();
         readonly Button search = new LowButton();
+        readonly Button paste = new LowButton();
+        readonly LinkLabel accountHelp = new LinkLabel();
+        readonly Label tagline = new Label();
         bool searching;
         readonly Label secondsLabel = new Label();
         readonly NumericUpDown seconds = new NumericUpDown();
@@ -154,6 +157,9 @@ namespace Asomate
             layout.Controls.Add(languageRow);
 
             layout = left;
+            AddLabel(tagline);
+            tagline.Font = new Font("Segoe UI", 13f, FontStyle.Bold);
+            tagline.Margin = new Padding(3, 0, 3, 0);
             AddLabel(cameraLabel);
             FlowLayoutPanel cameraRow = Row();
             cameras.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -167,6 +173,12 @@ namespace Asomate
             delete.Click += delegate { DeleteCamera(); };
             cameraRow.Controls.Add(delete);
             layout.Controls.Add(cameraRow);
+            paste.Size = new Size(380, 30);
+            paste.FlatStyle = FlatStyle.Flat;
+            paste.FlatAppearance.BorderSize = 0;
+            paste.BackColor = Orange;
+            paste.Click += delegate { PasteWebcam(); };
+            layout.Controls.Add(paste);
             watch.AutoSize = true;
             watch.Margin = new Padding(3, 8, 3, 0);
             watch.Click += delegate { SwitchWatch(); };
@@ -179,6 +191,11 @@ namespace Asomate
             showPassword.AutoSize = true;
             showPassword.CheckedChanged += delegate { password.UseSystemPasswordChar = !showPassword.Checked; };
             layout.Controls.Add(showPassword);
+            accountHelp.AutoSize = true;
+            accountHelp.MaximumSize = new Size(380, 0);
+            accountHelp.Margin = new Padding(3, 4, 3, 0);
+            accountHelp.LinkClicked += delegate { MessageBox.Show(this, Texts.Get("account_text"), Texts.Get("account_help")); };
+            layout.Controls.Add(accountHelp);
             AddLabel(hostLabel);
             FlowLayoutPanel hostRow = Row();
             host.Width = 280;
@@ -383,6 +400,63 @@ namespace Asomate
             RefreshStatus();
         }
 
+        /// <summary>Agrega o actualiza la webcam con lo que copio Asomate Webcam, sin escribir nada.</summary>
+        void PasteWebcam()
+        {
+            Pairing link = null;
+            try
+            {
+                link = Pairing.Parse(Clipboard.GetText());
+            }
+            catch (ExternalException)
+            {
+                // Otro programa tiene ocupado el portapapeles.
+            }
+            if (link == null)
+            {
+                MessageBox.Show(this, Texts.Get("paste_none"), Texts.Get("app_name"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (HasChanges() && MessageBox.Show(this, Texts.Get("discard_question"), Texts.Get("app_name"),
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            Camera old = link.Saved(app.Current);
+            if (app.Current.Cameras.Exists(c => c.Host == link.Host && (old == null || c.Id != old.Id)))
+            {
+                Warn("same_address");
+                return;
+            }
+            string shown = old != null ? old.DisplayName : link.Name;
+            if (MessageBox.Show(this, Texts.Format(old == null ? "paste_new" : "paste_update", shown, link.Host),
+                    Texts.Get("app_name"), MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK) return;
+            Settings next = app.Current.Copy();
+            Camera camera = old == null ? new Camera() : old.Copy();
+            if (old == null) camera.Name = link.Name;
+            camera.Host = link.Host;
+            camera.User = link.User;
+            camera.Enabled = true;
+            try
+            {
+                camera.SetPassword(link.Password);
+                next.Put(camera);
+            }
+            catch (Exception)
+            {
+                Warn("encrypt_failed");
+                return;
+            }
+            if (!app.Save(next))
+            {
+                Warn("save_failed");
+                return;
+            }
+            // Llevaba la clave: ya no hace falta que siga ahi.
+            try { Clipboard.Clear(); }
+            catch (ExternalException) { }
+            ShowCamera(camera);
+            // La mejor prueba de que quedo bien es verla.
+            app.ShowVideo(camera.Id);
+        }
+
         void DeleteCamera()
         {
             if (MessageBox.Show(this, Texts.Format("delete_question", editing.DisplayName), Texts.Get("app_name"),
@@ -526,10 +600,13 @@ namespace Asomate
         void ApplyTexts()
         {
             Text = Texts.Get("app_name");
+            tagline.Text = Texts.Get("tagline");
             languageIcon.Text = "\U0001F310";
             tips.SetToolTip(language, Texts.Get("language_title"));
             cameraLabel.Text = Texts.Get("camera_label");
             delete.Text = Texts.Get("delete_camera");
+            paste.Text = Texts.Get("paste");
+            accountHelp.Text = Texts.Get("account_help");
             nameLabel.Text = Texts.Get("name_label");
             watch.Text = Texts.Get("watch_camera");
             donate.Text = Texts.Get("donate");

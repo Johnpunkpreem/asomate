@@ -24,11 +24,25 @@ import java.util.List;
 /** Agregar una camara o cambiar sus datos. Las demas camaras no se tocan. */
 public class EditActivity extends FormActivity {
     private static final String EXTRA_ID = "camara";
+    private static final String EXTRA_TYPE = "tipo";
+    private static final String EXTRA_BY_HAND = "a_mano";
+    /** El que pone Asomate Webcam, salvo que alguien lo cambie en la version sin ventana. */
+    private static final String WEBCAM_USER = "asomate";
     private static final int[] TYPES = {Camera.TAPO, Camera.WEBCAM, Camera.GENERIC};
 
     /** 0 mientras es nueva y no se ha guardado. */
     private int id;
     private RadioGroup types;
+    /** El tipo se elige antes de llegar aqui, salvo si una guardada resulta ser otra camara. */
+    private boolean askType;
+    /** En una webcam, si se ven la direccion y la clave; y si ademas se ve el usuario. */
+    private boolean byHand;
+    private boolean askUser;
+    private View scan;
+    private View showByHand;
+    private View showUser;
+    private View help;
+    private View passwordRow;
     private EditText name;
     private EditText host;
     private EditText user;
@@ -43,9 +57,18 @@ public class EditActivity extends FormActivity {
     private View search;
     private CameraFinder finder;
 
-    /** Con id 0 se agrega una nueva. */
     static void open(Context context, int id) {
         context.startActivity(new Intent(context, EditActivity.class).putExtra(EXTRA_ID, id));
+    }
+
+    static void add(Context context, int type) {
+        context.startActivity(new Intent(context, EditActivity.class).putExtra(EXTRA_TYPE, type));
+    }
+
+    /** Una webcam sin escanear su codigo; con id 0 se agrega una nueva. */
+    static void byHand(Context context, int id) {
+        context.startActivity(new Intent(context, EditActivity.class).putExtra(EXTRA_ID, id)
+                .putExtra(EXTRA_TYPE, Camera.WEBCAM).putExtra(EXTRA_BY_HAND, true));
     }
 
     @Override
@@ -56,6 +79,14 @@ public class EditActivity extends FormActivity {
         if (camera == null) {
             finish();
             return;
+        }
+        if (id == 0) camera.type = getIntent().getIntExtra(EXTRA_TYPE, Camera.TAPO);
+        byHand = id == 0 || getIntent().getBooleanExtra(EXTRA_BY_HAND, false);
+        askUser = !camera.user.isEmpty() && !camera.user.equals(WEBCAM_USER);
+        if (state != null) {
+            askType = state.getBoolean("askType");
+            byHand = state.getBoolean("byHand");
+            askUser = state.getBoolean("askUser");
         }
         if (getActionBar() != null) getActionBar().setDisplayHomeAsUpEnabled(true);
 
@@ -74,6 +105,15 @@ public class EditActivity extends FormActivity {
 
         name = field(R.string.name_label, camera.name, InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        // Al volver, los datos de esta pantalla ya no serian los guardados: se cierra.
+        scan = button(R.string.scan_again, v -> {
+            ScanActivity.open(this, id);
+            finish();
+        });
+        showByHand = link(R.string.webcam_by_hand, v -> {
+            byHand = true;
+            showOptions();
+        });
         host = field(R.string.host_label, camera.host, PLAIN);
         search = button(R.string.search, v -> searchCameras());
         user = field(R.string.user_label, camera.user, PLAIN);
@@ -82,6 +122,11 @@ public class EditActivity extends FormActivity {
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         updatePasswordHint(camera.hasPassword());
         addEye();
+        showUser = link(R.string.webcam_user, v -> {
+            askUser = true;
+            showOptions();
+        });
+        help = link(R.string.account_help, v -> showHelp());
         highQuality = check(R.string.high_quality, camera.highQuality);
         tapoAlerts = check(R.string.tapo_option, id == 0 || camera.type != Camera.TAPO
                 || camera.tapoAlerts);
@@ -108,14 +153,23 @@ public class EditActivity extends FormActivity {
         tapoAlerts.setVisibility(type == Camera.TAPO ? View.VISIBLE : View.GONE);
         anyMotion.setVisibility(type == Camera.GENERIC ? View.VISIBLE : View.GONE);
         name.setHint(Settings.typeName(type));
-        user.setHint(type == Camera.WEBCAM ? "asomate" : "");
+        boolean webcam = type == Camera.WEBCAM;
+        user.setHint(webcam ? WEBCAM_USER : "");
+        show(host, !webcam || byHand);
+        show(user, !webcam || (byHand && askUser));
+        show(password, !webcam || byHand);
+        passwordRow.setVisibility(!webcam || byHand ? View.VISIBLE : View.GONE);
+        scan.setVisibility(webcam && ScanActivity.possible(this) ? View.VISIBLE : View.GONE);
+        showByHand.setVisibility(webcam && !byHand ? View.VISIBLE : View.GONE);
+        showUser.setVisibility(webcam && byHand && !askUser ? View.VISIBLE : View.GONE);
+        help.setVisibility(webcam ? View.GONE : View.VISIBLE);
         delete.setVisibility(id == 0 ? View.GONE : View.VISIBLE);
         setTitle(id == 0 ? R.string.add_camera : R.string.edit_camera);
         // El tipo solo se elige al agregar: una camara guardada no se convierte en otra.
-        types.setVisibility(id == 0 ? View.VISIBLE : View.GONE);
+        types.setVisibility(id == 0 && askType ? View.VISIBLE : View.GONE);
         search.setVisibility(id == 0 ? View.VISIBLE : View.GONE);
         if (getActionBar() != null) {
-            getActionBar().setSubtitle(id == 0 ? null : getString(Settings.typeName(type)));
+            getActionBar().setSubtitle(Settings.typeName(type));
         }
     }
 
@@ -124,6 +178,9 @@ public class EditActivity extends FormActivity {
         super.onSaveInstanceState(state);
         // "Probar ahora" pudo guardarla ya: al girar la pantalla no debe crearse otra.
         state.putInt(EXTRA_ID, id);
+        state.putBoolean("askType", askType);
+        state.putBoolean("byHand", byHand);
+        state.putBoolean("askUser", askUser);
     }
 
     /**
@@ -184,7 +241,25 @@ public class EditActivity extends FormActivity {
         eye.setOnClickListener(v -> showPassword(!passwordVisible));
         row.addView(eye, new LinearLayout.LayoutParams(dp(48), dp(48)));
         form.addView(row);
+        passwordRow = row;
         showPassword(false);
+    }
+
+    /** Muestra u oculta un campo junto con su titulo. */
+    private void show(EditText edit, boolean visible) {
+        int state = visible ? View.VISIBLE : View.GONE;
+        edit.setVisibility(state);
+        ((View) edit.getTag()).setVisibility(state);
+    }
+
+    /** Como conseguir el usuario y la clave, que muchos confunden con los de su cuenta. */
+    private void showHelp() {
+        confirm = new AlertDialog.Builder(this)
+                .setTitle(R.string.account_help)
+                .setMessage(type() == Camera.TAPO ? R.string.help_tapo : R.string.help_other)
+                .setPositiveButton(android.R.string.ok, null)
+                .create();
+        showConfirm();
     }
 
     private void showPassword(boolean visible) {
@@ -209,6 +284,7 @@ public class EditActivity extends FormActivity {
         Camera camera = old == null ? new Camera() : old;
         String h = host.getText().toString().trim();
         String u = user.getText().toString().trim();
+        if (u.isEmpty() && type() == Camera.WEBCAM) u = WEBCAM_USER;
         if (u.isEmpty() || !Settings.isLocalAddress(h)) {
             toast(R.string.check_fields);
             return;
@@ -223,10 +299,11 @@ public class EditActivity extends FormActivity {
             store(camera, h, u, done);
             return;
         }
+        String account = u;
         confirm = new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.same_question, old.name))
                 .setMessage(getString(R.string.same_explained, old.name))
-                .setPositiveButton(R.string.same_yes, (d, w) -> store(camera, h, u, done))
+                .setPositiveButton(R.string.same_yes, (d, w) -> store(camera, h, account, done))
                 .setNegativeButton(R.string.same_no, (d, w) -> becomeNew(old))
                 .setNeutralButton(android.R.string.cancel, null)
                 .create();
@@ -236,6 +313,8 @@ public class EditActivity extends FormActivity {
     /** Lo escrito pasa a ser una camara nueva; la guardada queda como estaba. */
     private void becomeNew(Camera old) {
         id = 0;
+        askType = true;
+        byHand = true;
         if (name.getText().toString().trim().equals(old.name)) name.setText("");
         updatePasswordHint(false);
         showOptions();
@@ -267,6 +346,8 @@ public class EditActivity extends FormActivity {
             return;
         }
         id = camera.id;
+        askType = false;
+        user.setText(camera.user);
         name.setText(camera.name);
         password.setText("");
         showPassword(false);
@@ -321,7 +402,7 @@ public class EditActivity extends FormActivity {
         host.setText(found.host);
         if (found.port == Onvif.TAPO_PORT) types.check(Camera.TAPO + 1);
         else if (type() == Camera.TAPO) types.check(Camera.GENERIC + 1);
-        user.requestFocus();
+        (type() == Camera.WEBCAM ? password : user).requestFocus();
     }
 
     private void confirmDelete() {

@@ -6,8 +6,8 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Asómate Webcam")]
 [assembly: AssemblyProduct("Asómate Webcam")]
 [assembly: AssemblyDescription("Convierte la webcam en cámara de vigilancia")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
+[assembly: AssemblyFileVersion("1.1.1.0")]
 
 namespace AsomateWebcam
 {

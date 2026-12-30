@@ -23,7 +23,7 @@ $codigo = Join-Path $PSScriptRoot 'ventana'
 $fuentes = Get-ChildItem $codigo -Filter *.cs | ForEach-Object FullName
 $programa = Join-Path $Destino 'AsomateWebcam.exe'
 & $csc /nologo /target:winexe /platform:x64 /optimize+ /utf8output /codepage:65001 `
-    "/out:$programa" "/win32icon:$(Join-Path $PSScriptRoot '..\pc\src\asomate.ico')" `
+    "/out:$programa" "/win32icon:$codigo\asomate-webcam.ico" "/resource:$codigo\asomate-webcam.ico,icono.ico" `
     "/win32manifest:$codigo\app.manifest" "/resource:$temp\motor.gz,motor.gz" "/resource:$temp\motor.sha256,motor.sha256" `
     /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Security.dll `
     /r:System.Xml.Linq.dll /r:System.Xml.dll /r:System.Core.dll $fuentes

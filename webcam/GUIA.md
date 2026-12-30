@@ -5,6 +5,8 @@
 Convierte una PC con Windows y una webcam en una cámara de vigilancia. Cuando ve a una persona, tu celular
 enciende la pantalla y muestra el video en vivo. Sin cuentas, sin mensualidades y sin Internet.
 
+La webcam **azul** (Asómate Webcam) va en la PC que hace de cámara; el personaje **naranja** (Asómate), donde quieras ver el video.
+
 ## Qué necesitas
 
 - Una PC con Windows 10 u 11 de 64 bits, encendida mientras quieras vigilar.
@@ -18,10 +20,19 @@ enciende la pantalla y muestra el video en vivo. Sin cuentas, sin mensualidades 
 2. Elige tu webcam y comprueba la imagen. Camina delante: debe aparecer “Persona detectada”.
 3. Pulsa **Activar vigilancia**. Windows pide permiso de administrador una sola vez, para que el celular pueda conectarse.
 4. **En el celular**, instala `Asomate.apk` y concede “mostrarse sobre otras apps”.
-5. En la PC pulsa **Conectar un celular**; en el celular, **Escanear QR de la webcam**. Apunta al código y toca **Conectar**.
+5. En la PC pulsa **Conectar un celular o una PC**. En el celular toca **Agregar cámara** → **Webcam de una PC**, apunta al
+   código y toca **Conectar**. No hay que escribir usuario ni contraseña.
 
 Debes ver el video en el celular, y en la PC “1 aparato conectado ✓”. Puedes repetir el paso 5 con más celulares.
 Al cerrar la ventana sigue vigilando junto al reloj; para cerrarla del todo, clic derecho en su icono y **Salir**.
+
+## Ver la webcam desde Asómate de PC
+
+1. En Asómate Webcam pulsa **Conectar un celular o una PC** y luego **Copiar para Asómate de PC**.
+2. En los ajustes de Asómate pulsa **Pegar conexión de Asómate Webcam** y acepta.
+
+Lo copiado lleva la clave de la webcam: se borra solo a los 3 minutos y no queda en el historial del portapapeles de Windows.
+Si Asómate está en otra PC, tendrás que escribir allí los datos que aparecen junto al código.
 
 ## Consejos
 
@@ -37,7 +48,8 @@ Al cerrar la ventana sigue vigilando junto al reloj; para cerrarla del todo, cli
 | El celular dice “sin conexión” | Comprueba que esté en el mismo wifi, que no sea la red de invitados y que la PC esté encendida. |
 | “Cambió la dirección de esta PC” | Vuelve a escanear el código. Para que no pase, reserva la dirección de la PC en tu router. |
 | “Otro programa ya usa los puertos” | Hay otra Asómate Webcam abierta en esta PC. Cierra una. |
-| Perdiste un celular conectado | **Conectar un celular** → **Cambiar la clave**, y vuelve a escanear con los demás. |
+| Perdiste un celular conectado | **Conectar un celular o una PC** → **Cambiar la clave**, y vuelve a escanear con los demás. |
+| No puedes escanear | En el escáner toca **No puedo escanear** y escribe la dirección y la contraseña que aparecen junto al código. |
 
 ## Lo que no hace
 
@@ -60,14 +72,20 @@ the live video. No accounts, no fees and no Internet.
 2. Choose your webcam and check the picture. Walk in front of it: “Person detected” should appear.
 3. Press **Start watching**. Windows asks for administrator permission once, so the phone can connect.
 4. **On the phone**, install `Asomate.apk` and allow “display over other apps”.
-5. On the PC press **Connect a phone**; on the phone, **Scan the webcam QR**. Point it at the code and tap **Connect**.
+5. On the PC press **Connect a phone or a PC**. On the phone tap **Add camera** → **Webcam on a PC**, point it at the code and
+   tap **Connect**. There is no username or password to type.
+
+**From Asómate on a PC:** press **Connect a phone or a PC** → **Copy for Asómate on a PC**, then in Asómate press **Paste connection
+from Asómate Webcam**. What was copied contains the password: it is erased after 3 minutes. If Asómate is on another PC, type
+there the details shown next to the code.
 
 Closing the window keeps it watching next to the clock; right-click its icon and choose **Exit** to stop it.
 
 - **No picture:** close other programs using the webcam and check the cable.
 - **Phone says “no connection”:** same Wi-Fi, not the guest network, PC on.
 - **“This PC’s address changed”:** scan again, or reserve the PC’s address in your router.
-- **Lost phone:** **Connect a phone** → **Change the password**, then scan again with the others.
+- **Cannot scan:** tap **I can’t scan** and type the address and password shown next to the code.
+- **Lost phone:** **Connect a phone or a PC** → **Change the password**, then scan again with the others.
 
 It does not record, does not work away from home, and the video is not encrypted inside your network. Most webcams cannot
 see in the dark. It does not replace an alarm or a professional security system.

@@ -17,7 +17,7 @@ namespace Asomate
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
         const string RunName = "Asomate";
 
-        public static readonly Icon AppIcon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+        public static readonly Icon AppIcon = new Icon(typeof(TrayApp).Assembly.GetManifestResourceStream("icono.ico"));
 
         readonly NotifyIcon tray = new NotifyIcon();
         readonly ToolStripMenuItem showItem = new ToolStripMenuItem();
@@ -41,7 +41,8 @@ namespace Asomate
             // Crea la ventana ya, para poder recibir avisos de otros hilos.
             IntPtr unused = video.Handle;
 
-            tray.Icon = AppIcon;
+            // El dibujo pequeno es mas simple: el grande, encogido, seria una mancha.
+            tray.Icon = new Icon(AppIcon, SystemInformation.SmallIconSize);
             ContextMenuStrip menu = new ContextMenuStrip();
             menu.Items.Add(showItem);
             menu.Items.Add(watchItem);

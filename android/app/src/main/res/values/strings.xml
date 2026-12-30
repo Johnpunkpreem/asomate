@@ -2,6 +2,7 @@
 <!-- Ingles: se usa tambien cuando el idioma del telefono no esta disponible. -->
 <resources>
     <string name="app_name" translatable="false">Asómate</string>
+    <string name="tagline">Watch my cameras</string>
     <!-- En los dos idiomas a proposito, para encontrarlo aunque no se entienda el actual. -->
     <string name="language_title" translatable="false">Idioma / Language</string>
     <string name="language_name">English</string>
@@ -89,9 +90,20 @@
     <string name="search_none">No new cameras were found. Check that the camera is on and on the same Wi-Fi. On a Tapo, first create its “Camera account” in the Tapo app.</string>
     <string name="search_no_wifi">Connect to your Wi-Fi first</string>
     <string name="scan">Scan the webcam QR</string>
-    <string name="scan_help">On the PC, open Asómate Webcam and press “Connect a phone”. Point here at that code.</string>
+    <string name="scan_help">On the PC, open Asómate Webcam and press “Connect a phone or a PC”. Point here at that code.</string>
     <string name="scan_other">That code is not from Asómate Webcam</string>
-    <string name="scan_no_permission">Without camera permission it cannot scan. You can also add the webcam by hand.</string>
+    <string name="scan_no_permission">Without camera permission it cannot scan. Type the details shown by Asómate Webcam.</string>
+    <string name="scan_by_hand">I can’t scan</string>
+    <string name="scan_again">Scan the QR code</string>
+    <string name="add_question">Which camera are you adding?</string>
+    <string name="add_webcam">Webcam on a PC (with a QR code)</string>
+    <string name="add_tapo">Tapo camera</string>
+    <string name="add_other">Another network camera</string>
+    <string name="webcam_by_hand">Change the details by hand</string>
+    <string name="webcam_user">The webcam uses another username</string>
+    <string name="account_help">How do I get the username and password?</string>
+    <string name="help_tapo">They are not those of your Tapo or TP-Link account. You create them for each camera:\n\n1. Open the Tapo app and tap your camera.\n2. Tap the settings icon at the top right.\n3. Go to Advanced Settings → Camera Account.\n4. Accept the notice and create a username and a password of 6 to 32 characters.\n5. Type those same details here.\n\nThe IP address is in those settings, under Device Info; or use “Find cameras on my Wi-Fi”.\n\nBattery-powered Tapo cameras usually do not work with Asómate.</string>
+    <string name="help_other">It depends on the brand. Try in this order:\n\n1. In the camera’s app or web page, look for a section called ONVIF, RTSP, “Device account” or “Users”. Turn it on and create a user there.\n2. If there is none, try the username and password you chose when you set up the camera.\n3. Check the camera’s label or manual. If it has a factory password, change it before using it.\n\nThey are usually different from your account in the maker’s app. If the camera has no ONVIF, it does not work with Asómate.</string>
     <string name="scan_no_camera">The phone’s camera could not be opened</string>
     <string name="scan_question">Connect “%1$s”?</string>
     <string name="scan_update_question">Update “%1$s”?</string>

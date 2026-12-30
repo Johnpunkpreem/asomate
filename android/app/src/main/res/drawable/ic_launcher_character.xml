@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- El mismo personaje del icono para PC (iconos/crear-iconos.ps1). El borde llega hasta los lados: cada telefono recorta a su forma. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.68"
+        android:scaleY="0.68"
+        android:translateX="21.36"
+        android:translateY="21.36">
+        <path
+            android:fillColor="#FFFFF3E0"
+            android:pathData="M11,77 V48 A37,37 0 0,1 85,48 V77 Z"
+            android:strokeColor="#FF3E2723"
+            android:strokeWidth="6" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M20,41 A14,14 0 1,1 48,41 A14,14 0 1,1 20,41 Z M48,41 A14,14 0 1,1 76,41 A14,14 0 1,1 48,41 Z"
+            android:strokeColor="#FF3E2723"
+            android:strokeWidth="5" />
+        <path
+            android:fillColor="#FF3E2723"
+            android:pathData="M28,42 A8,8 0 1,1 44,42 A8,8 0 1,1 28,42 Z M56,42 A8,8 0 1,1 72,42 A8,8 0 1,1 56,42 Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M36,38.5 A3,3 0 1,1 42,38.5 A3,3 0 1,1 36,38.5 Z M64,38.5 A3,3 0 1,1 70,38.5 A3,3 0 1,1 64,38.5 Z" />
+        <path
+            android:fillColor="#FFFFAB91"
+            android:pathData="M17.5,60 A4.5,4.5 0 1,1 26.5,60 A4.5,4.5 0 1,1 17.5,60 Z M69.5,60 A4.5,4.5 0 1,1 78.5,60 A4.5,4.5 0 1,1 69.5,60 Z" />
+        <path
+            android:pathData="M39,62 C43,70 53,70 57,62"
+            android:strokeColor="#FF3E2723"
+            android:strokeLineCap="round"
+            android:strokeWidth="4.5" />
+        <path
+            android:fillColor="#FFE65100"
+            android:pathData="M-40,77 H136 V136 H-40 Z" />
+        <path
+            android:pathData="M-40,77 H136"
+            android:strokeColor="#FF3E2723"
+            android:strokeWidth="6" />
+        <path
+            android:fillColor="#FFFFF3E0"
+            android:pathData="M21,68 H25 A8,8 0 0,1 33,76 V77 A8,8 0 0,1 25,85 H21 A8,8 0 0,1 13,77 V76 A8,8 0 0,1 21,68 Z M71,68 H75 A8,8 0 0,1 83,76 V77 A8,8 0 0,1 75,85 H71 A8,8 0 0,1 63,77 V76 A8,8 0 0,1 71,68 Z"
+            android:strokeColor="#FF3E2723"
+            android:strokeWidth="5" />
+    </group>
+</vector>

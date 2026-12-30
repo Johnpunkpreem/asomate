@@ -11,12 +11,15 @@ namespace AsomateWebcam
     {
         static readonly Color Gray = Color.FromArgb(0xD6, 0xD7, 0xD7);
         static readonly Color Orange = Color.FromArgb(0xFF, 0xA7, 0x26);
+        /// <summary>El color de esta app; Asomate, la de ver camaras, es la naranja.</summary>
+        static readonly Color Blue = Color.FromArgb(0x15, 0x65, 0xC0);
         static readonly Color Green = Color.FromArgb(0x2E, 0x7D, 0x32);
         const int LeftWidth = 480, RightWidth = 330;
         /// <summary>El codigo lleva la clave: no se queda a la vista para siempre.</summary>
         const int CodeSeconds = 180;
 
         readonly TrayApp app;
+        readonly Label tagline = new Label();
         readonly PictureBox picture = new PictureBox();
         readonly Label person = new Label();
         readonly Label cameraLabel = new Label();
@@ -35,6 +38,10 @@ namespace AsomateWebcam
         /// <summary>El codigo y sus pasos ocupan el sitio de la imagen: asi cabe en pantallas bajas.</summary>
         readonly FlowLayoutPanel pairing = Row();
         readonly TextBox manual = new TextBox();
+        readonly Button copy = new Button();
+        /// <summary>Lo ultimo que se copio, para borrarlo del portapapeles pasado un rato.</summary>
+        string copied;
+        readonly Timer copiedTimer = new Timer();
         readonly Label warning = new Label();
         readonly LinkLabel newKey = new LinkLabel();
         readonly Timer codeTimer = new Timer();
@@ -62,6 +69,11 @@ namespace AsomateWebcam
             TableLayoutPanel left = Column(columns), right = Column(columns);
             right.Margin = new Padding(24, 0, 0, 0);
 
+            tagline.AutoSize = true;
+            tagline.Font = new Font("Segoe UI", 13f, FontStyle.Bold);
+            tagline.ForeColor = Blue;
+            tagline.Margin = new Padding(3, 0, 3, 6);
+            left.Controls.Add(tagline);
             picture.Size = new Size(LeftWidth, 270);
             picture.BackColor = Color.FromArgb(0x21, 0x21, 0x21);
             picture.SizeMode = PictureBoxSizeMode.Zoom;
@@ -129,6 +141,12 @@ namespace AsomateWebcam
             manual.Margin = new Padding(6, 12, 3, 0);
             manual.Size = new Size(wordsWidth, 100);
             words.Controls.Add(manual);
+            Tint(copy, Gray);
+            copy.Size = new Size(RightWidth, 34);
+            copy.Click += delegate { CopyLink(); };
+            right.Controls.Add(copy);
+            copiedTimer.Interval = CodeSeconds * 1000;
+            copiedTimer.Tick += delegate { ForgetLink(); };
             warning.AutoSize = true;
             warning.MaximumSize = new Size(RightWidth, 0);
             warning.ForeColor = SystemColors.GrayText;
@@ -192,11 +210,12 @@ namespace AsomateWebcam
             b.FlatStyle = FlatStyle.Flat;
             b.FlatAppearance.BorderSize = 0;
             b.BackColor = color;
+            b.ForeColor = color == Blue ? Color.White : SystemColors.ControlText;
         }
 
         static void BigButton(Control parent, Button b)
         {
-            Tint(b, Orange);
+            Tint(b, Blue);
             b.Size = new Size(RightWidth, 42);
             b.Margin = new Padding(3, 12, 3, 6);
             parent.Controls.Add(b);
@@ -256,6 +275,7 @@ namespace AsomateWebcam
         public void ApplyTexts()
         {
             Text = Texts.Get("app_name");
+            tagline.Text = Texts.Get("tagline");
             cameraLabel.Text = Texts.Get("camera_label");
             refresh.Text = Texts.Get("refresh");
             startup.Text = Texts.Get("startup");
@@ -263,6 +283,7 @@ namespace AsomateWebcam
             nameLabel.Text = Texts.Get("name_label");
             person.Text = Texts.Get("person");
             steps.Text = Texts.Get("steps");
+            copy.Text = Texts.Get("copy_link");
             warning.Text = Texts.Get("qr_private");
             newKey.Text = Texts.Get("new_key");
             HideCode();
@@ -290,7 +311,7 @@ namespace AsomateWebcam
         void ShowActive()
         {
             active.Text = Texts.Get(app.Settings.Active ? "deactivate" : "activate");
-            active.BackColor = app.Settings.Active ? Gray : Orange;
+            Tint(active, app.Settings.Active ? Gray : Blue);
         }
 
         public void ShowStatus(string text, bool good)
@@ -300,7 +321,7 @@ namespace AsomateWebcam
             ShowActive();
             // Solo se conecta un celular cuando ya hay algo que ver.
             pair.Enabled = app.Settings.Active && app.Address != null;
-            pair.BackColor = pair.Enabled && !showing ? Orange : Gray;
+            Tint(pair, pair.Enabled && !showing ? Blue : Gray);
             if (!pair.Enabled && showing) HideCode();
         }
 
@@ -362,8 +383,51 @@ namespace AsomateWebcam
         {
             showing = on;
             picture.Visible = !on;
-            foreach (Control c in new Control[] { pairing, warning, newKey }) c.Visible = on;
+            foreach (Control c in new Control[] { pairing, copy, warning, newKey }) c.Visible = on;
             pair.Text = Texts.Get(on ? "pair_hide" : "pair");
+            copy.Text = Texts.Get("copy_link");
+        }
+
+        /// <summary>Para Asomate de PC, que no puede escanear. Lleva la clave: no debe quedar en el historial ni en la nube.</summary>
+        void CopyLink()
+        {
+            string link = app.Link();
+            DataObject data = new DataObject();
+            data.SetText(link);
+            // Estos nombres son los que mira el historial del portapapeles de Windows.
+            foreach (string name in new[] { "CanIncludeInClipboardHistory", "CanUploadToCloudClipboard" })
+                data.SetData(name, new System.IO.MemoryStream(new byte[4]));
+            data.SetData("ExcludeClipboardContentFromMonitorProcessing", new System.IO.MemoryStream(new byte[4]));
+            try
+            {
+                Clipboard.SetDataObject(data, true, 5, 100);
+            }
+            catch (ExternalException)
+            {
+                MessageBox.Show(this, Texts.Get("copy_failed"), Texts.Get("app_name"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            copied = link;
+            copiedTimer.Stop();
+            copiedTimer.Start();
+            copy.Text = Texts.Get("copied");
+        }
+
+        /// <summary>Borra lo copiado, si nadie copio otra cosa despues.</summary>
+        public void ForgetLink()
+        {
+            copiedTimer.Stop();
+            if (copied == null) return;
+            try
+            {
+                if (Clipboard.GetText() == copied) Clipboard.Clear();
+            }
+            catch (ExternalException)
+            {
+                // Lo tiene ocupado otro programa.
+            }
+            copied = null;
+            copy.Text = Texts.Get("copy_link");
         }
 
         void ChangeKey()

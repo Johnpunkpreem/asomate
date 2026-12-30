@@ -19,11 +19,22 @@ namespace Asomate
         static readonly Dictionary<string, string[]> All = new Dictionary<string, string[]>
         {
             { "app_name", new[] { "Asómate", "Asómate" } },
+            { "tagline", new[] { "Ver mis cámaras", "Watch my cameras" } },
             { "language_title", new[] { "Idioma / Language", "Idioma / Language" } },
             { "language_auto", new[] { "Automático (idioma de Windows)", "Automatic (Windows language)" } },
             { "camera_label", new[] { "Cámara", "Camera" } },
             { "camera_name", new[] { "Cámara {0}", "Camera {0}" } },
             { "add_camera", new[] { "Agregar cámara…", "Add camera…" } },
+            { "paste", new[] { "Pegar conexión de Asómate Webcam", "Paste connection from Asómate Webcam" } },
+            { "paste_none", new[] {
+                "No hay ninguna conexión copiada.\n\nEn Asómate Webcam pulsa “Conectar un celular o una PC” y luego “Copiar para Asómate de PC”. Después vuelve aquí y pega. Lo copiado se borra a los 3 minutos.",
+                "No connection has been copied.\n\nIn Asómate Webcam press “Connect a phone or a PC” and then “Copy for Asómate on a PC”. Then come back here and paste. What was copied is erased after 3 minutes." } },
+            { "paste_new", new[] { "¿Conectar “{0}”?\n\nDirección: {1}\nEsta PC mostrará el video cuando vea a una persona.", "Connect “{0}”?\n\nAddress: {1}\nThis PC will show the video when it sees a person." } },
+            { "paste_update", new[] { "¿Actualizar “{0}”?\n\nDirección: {1}\nSe cambian su dirección y su contraseña.", "Update “{0}”?\n\nAddress: {1}\nIts address and password will change." } },
+            { "account_help", new[] { "¿Cómo consigo el usuario y la contraseña?", "How do I get the username and password?" } },
+            { "account_text", new[] {
+                "WEBCAM DE UNA PC\nNo hace falta escribirlos: usa “Pegar conexión de Asómate Webcam”.\n\nTAPO\nNo son los de tu cuenta de Tapo o TP-Link. En la app Tapo, toca tu cámara, luego el icono de ajustes y entra en Configuración avanzada → Cuenta de cámara (Advanced Settings → Camera Account). Crea ahí un usuario y una contraseña de 6 a 32 caracteres, y escríbelos aquí. La dirección IP está en la información del dispositivo (Device Info). Las Tapo de batería normalmente no sirven.\n\nOTRAS CÁMARAS\nBusca en su app o en su página un apartado llamado ONVIF, RTSP, “Cuenta de dispositivo” o “Usuarios”. Si no lo hay, prueba los datos que elegiste al instalarla, o mira su etiqueta o su manual. Si trae una contraseña de fábrica, cámbiala antes. Sin ONVIF no sirve con Asómate.",
+                "WEBCAM ON A PC\nNo need to type them: use “Paste connection from Asómate Webcam”.\n\nTAPO\nThey are not those of your Tapo or TP-Link account. In the Tapo app, tap your camera, then the settings icon, and go to Advanced Settings → Camera Account. Create a username and a password of 6 to 32 characters there, and type them here. The IP address is under Device Info. Battery-powered Tapo cameras usually do not work.\n\nOTHER CAMERAS\nIn the camera’s app or web page, look for a section called ONVIF, RTSP, “Device account” or “Users”. If there is none, try the details you chose when you set it up, or check its label or manual. If it has a factory password, change it first. Without ONVIF it does not work with Asómate." } },
             { "delete_camera", new[] { "Eliminar", "Delete" } },
             { "delete_question", new[] { "¿Eliminar “{0}”? Se borran sus datos y su contraseña de esta PC.", "Delete “{0}”? Its details and password are erased from this PC." } },
             { "discard_question", new[] { "Hay cambios sin guardar en esta cámara. ¿Descartarlos?", "This camera has unsaved changes. Discard them?" } },
