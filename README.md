@@ -18,9 +18,11 @@ Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular vie
 | | App | Para qué sirve | Dónde se instala |
 | --- | --- | --- | --- |
 | <img src="iconos/asomate.png" width="56" alt="Personaje naranja que se asoma"> | **Asómate** | Ver mis cámaras | Celular Android 8.1 o superior, o PC con Windows |
-| <img src="iconos/asomate-webcam.png" width="56" alt="Webcam azul que se asoma"> | **Asómate Webcam** | Convertir una PC y su webcam en cámara | PC con Windows; en Linux, sin ventana |
+| <img src="iconos/asomate-webcam.png" width="56" alt="Webcam azul que se asoma"> | **Asómate Webcam** | Convertir una PC y su webcam en cámara | PC con Windows |
+| <img src="iconos/asomate-webcam-linux.png" width="56" alt="Webcam azul sobre una placa verde con código"> | **Asómate Webcam para Linux** | Lo mismo, sin ventana: se maneja con órdenes | PC con Linux o Raspberry Pi de 64 bits |
 
-La naranja mira y la azul es la cámara. Si ya tienes una cámara de vigilancia, solo necesitas la naranja.
+La naranja mira y las azules son la cámara. Si ya tienes una cámara de vigilancia, solo necesitas la naranja.
+La de Linux se probó con un video grabado; todavía no en una Raspberry Pi real. [Cómo se instala](#compilar-la-versión-para-webcam).
 
 ## Sin cámara de vigilancia: Asómate Webcam
 
@@ -97,6 +99,8 @@ o posterior), y `sudo sh webcam/instalar.sh` la deja como servicio que arranca c
 Windows con una webcam y en Debian con un video grabado; en una Raspberry Pi real todavía no.
 
 Usa el modelo YOLOX-nano de Megvii (licencia Apache 2.0, en `webcam/modelo/`).
+
+Raspberry Pi es una marca de Raspberry Pi Ltd. Este proyecto no tiene relación con esa empresa.
 
 ## Licencia
 

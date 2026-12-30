@@ -18,9 +18,11 @@ It is, for example, a good use for an old phone.
 | | App | What it is for | Where it goes |
 | --- | --- | --- | --- |
 | <img src="iconos/asomate.png" width="56" alt="Orange character peeking out"> | **Asómate** | Watch my cameras | Phone with Android 8.1 or later, or Windows PC |
-| <img src="iconos/asomate-webcam.png" width="56" alt="Blue webcam peeking out"> | **Asómate Webcam** | Turn a PC and its webcam into a camera | Windows PC; on Linux, without a window |
+| <img src="iconos/asomate-webcam.png" width="56" alt="Blue webcam peeking out"> | **Asómate Webcam** | Turn a PC and its webcam into a camera | Windows PC |
+| <img src="iconos/asomate-webcam-linux.png" width="56" alt="Blue webcam on a green board with code"> | **Asómate Webcam for Linux** | The same, without a window: it is run with commands | Linux PC or 64-bit Raspberry Pi |
 
-The orange one watches and the blue one is the camera. If you already have a security camera, you only need the orange one.
+The orange one watches and the blue ones are the camera. If you already have a security camera, you only need the orange one.
+The Linux one was tested with a recorded video, not yet on a real Raspberry Pi.
 
 ## No security camera? Asómate Webcam
 

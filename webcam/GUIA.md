@@ -7,6 +7,10 @@ enciende la pantalla y muestra el video en vivo. Sin cuentas, sin mensualidades 
 
 La webcam **azul** (Asómate Webcam) va en la PC que hace de cámara; el personaje **naranja** (Asómate), donde quieras ver el video.
 
+<img src="../iconos/asomate-webcam-linux.png" width="56" alt="Webcam azul sobre una placa verde con código">
+
+¿Tienes Linux o una Raspberry Pi? Esta guía es la de Windows; la versión con órdenes está en el [README](../README.md#compilar-la-versión-para-webcam).
+
 ## Qué necesitas
 
 - Una PC con Windows 10 u 11 de 64 bits, encendida mientras quieras vigilar.

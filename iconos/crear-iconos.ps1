@@ -78,7 +78,7 @@ function Add-Asomate($g, [bool]$small) {
     Add-Hands $g '#FFF3E0' $line
 }
 
-function Add-Webcam($g, [bool]$small) {
+function Add-Webcam($g, [bool]$small, [bool]$alone = $false) {
     $line = '#0D2A4A'
     Add-Shape $g (New-Round 37 56 22 24 1) '#FFFFFF' $line 5
     if ($small) {
@@ -95,9 +95,38 @@ function Add-Webcam($g, [bool]$small) {
     Add-Dot $g 75 30 3.5 '#F44336'
     foreach ($x in 25, 71) { Add-Dot $g $x 46 4.5 '#FFAB91' }
     Add-Smile $g 49.5 $line
+    if ($alone) { return }
     Add-Ledge $g '#0D47A1' $line
     Add-Hands $g '#FFFFFF' $line
 }
+# La misma webcam sobre una placa electronica con codigo: la version sin ventana, para Linux y Raspberry Pi.
+# Solo es una imagen para las guias; ese programa no tiene icono. Sin la frambuesa, que es una marca.
+function Add-Linux($g) {
+    $line = '#0D2A4A'
+    $before = $g.Save()
+    $g.TranslateTransform(8.2, 0)
+    $g.ScaleTransform(0.83, 0.83)
+    Add-Webcam $g $false $true
+    $g.Restore($before)
+    $board = New-Object Drawing.SolidBrush (Get-Color '#2E7D32')
+    $g.FillRectangle($board, 0, 64, 96, 32)
+    $g.DrawLine((New-Object Drawing.Pen (Get-Color $line), 5), 0, 64, 96, 64)
+    $gold = New-Object Drawing.Pen (Get-Color '#FFD54F'), 2.4
+    $gold.StartCap = $gold.EndCap = 'Round'
+    foreach ($y in 77, 82, 87) { $g.DrawLine($gold, 27, $y, 69, $y) }
+    foreach ($x in 9, 87) { Add-Dot $g $x 86 2.6 '#FFD54F' }
+    Add-Shape $g (New-Round 31 70.5 34 22 3) '#1B1B1B' $line 2.5
+    $code = New-Object Drawing.Pen (Get-Color '#69F0AE'), 3.6
+    $code.StartCap = $code.EndCap = 'Round'
+    $code.LineJoin = 'Round'
+    $prompt = New-Object Drawing.Drawing2D.GraphicsPath
+    $prompt.AddLine(38, 76.5, 44, 81.5)
+    $prompt.AddLine(44, 81.5, 38, 86.5)
+    $g.DrawPath($code, $prompt)
+    $g.DrawLine($code, 49, 87, 57, 87)
+    foreach ($x in 9, 70) { Add-Shape $g (New-Round $x 56 17 15 7) '#FFFFFF' $line 4.2 }
+}
+
 function New-Png([string]$who, [int]$size) {
     $bmp = New-Object Drawing.Bitmap $size, $size
     $g = [Drawing.Graphics]::FromImage($bmp)
@@ -112,7 +141,9 @@ function New-Png([string]$who, [int]$size) {
     $a.PixelOffsetMode = 'HighQuality'
     $a.Clear((Get-Color $(if ($who -eq 'asomate') { '#FFA726' } else { '#2196F3' })))
     $a.ScaleTransform($size / 96, $size / 96)
-    if ($who -eq 'asomate') { Add-Asomate $a ($size -le 24) } else { Add-Webcam $a ($size -le 24) }
+    if ($who -eq 'asomate') { Add-Asomate $a ($size -le 24) }
+    elseif ($who -eq 'linux') { Add-Linux $a }
+    else { Add-Webcam $a ($size -le 24) }
     $a.Dispose()
     $paint = New-Object Drawing.TextureBrush $all
     $paint.ScaleTransform(96 / $size, 96 / $size)
@@ -143,6 +174,7 @@ function Save-Ico([string]$who, [string]$file) {
 
 Save-Ico 'asomate' (Join-Path $root 'pc\src\asomate.ico')
 Save-Ico 'webcam' (Join-Path $root 'webcam\ventana\asomate-webcam.ico')
-[IO.File]::WriteAllBytes((Join-Path $PSScriptRoot 'asomate.png'), (New-Png 'asomate' 128))
-[IO.File]::WriteAllBytes((Join-Path $PSScriptRoot 'asomate-webcam.png'), (New-Png 'webcam' 128))
+[IO.File]::WriteAllBytes((Join-Path $PSScriptRoot 'asomate.png'), (New-Png 'asomate' 512))
+[IO.File]::WriteAllBytes((Join-Path $PSScriptRoot 'asomate-webcam.png'), (New-Png 'webcam' 512))
+[IO.File]::WriteAllBytes((Join-Path $PSScriptRoot 'asomate-webcam-linux.png'), (New-Png 'linux' 512))
 'Iconos listos.'
