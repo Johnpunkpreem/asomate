@@ -10,7 +10,8 @@ Shows your security camera live when it detects a person. There is a version for
 It is, for example, a good use for an old phone.
 
 - Listens to the camera's alerts inside the local network (ONVIF) and opens the video (RTSP).
-- The video closes by itself when the time is over.
+- The video closes by itself when the time is over. To close it sooner, tap it once on the phone or click it on the PC.
+- On the PC, hold the click and drag to move the video; drag its edges to resize it. Its place is remembered.
 - The Android and Windows apps store the camera password encrypted.
 - No accounts, ads or servers: see [Privacy](PRIVACIDAD.md#english).
 - In Spanish and English.

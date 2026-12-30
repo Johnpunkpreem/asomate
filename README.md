@@ -8,7 +8,8 @@ Muestra en vivo la cámara de seguridad cuando detecta a una persona. Hay una ve
 Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular viejo.
 
 - Escucha los avisos de la cámara dentro de la red local (ONVIF) y abre el video (RTSP).
-- El video se cierra solo al terminar el tiempo.
+- El video se cierra solo al terminar el tiempo. Para cerrarlo antes, tócalo una vez en el celular o haz un clic en la PC.
+- En la PC, mantén el clic y arrastra para mover el video; desde los bordes cambias su tamaño. El lugar queda guardado.
 - Las apps de Android y Windows guardan cifrada la clave de la cámara.
 - Sin cuentas, anuncios ni servidores: ver [Privacidad](PRIVACIDAD.md).
 - En español e inglés.
