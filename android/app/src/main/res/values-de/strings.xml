@@ -108,4 +108,22 @@
     <string name="scan_connect">Verbinden</string>
     <string name="link_soon">Bald verfügbar</string>
     <string name="no_browser">Es gibt keine App, um den Link zu öffnen</string>
+    <string name="work_mode">Arbeitsmodus</string>
+    <string name="work_explained">Wenn du das Telefon benutzt, erscheint die Meldung in einer Ecke. Ist der Bildschirm aus oder gesperrt, öffnet sich das Video im Vollbild.</string>
+    <string name="work_show">Anzeigen</string>
+    <string name="work_icon">Nur Symbol</string>
+    <string name="work_video">Kleines Video</string>
+    <string name="work_corner">Ecke</string>
+    <string name="corner_top_left">Oben links</string>
+    <string name="corner_top_right">Oben rechts</string>
+    <string name="corner_bottom_left">Unten links</string>
+    <string name="corner_bottom_right">Unten rechts</string>
+    <string name="work_size">Videogröße</string>
+    <string name="size_small">Klein</string>
+    <string name="size_medium">Mittel</string>
+    <string name="size_large">Groß</string>
+    <string name="main_camera">Hauptkamera: %1$s</string>
+    <string name="main_camera_title">Hauptkamera (die anderen erscheinen als Symbol)</string>
+    <string name="corner_shrink">Zum Symbol verkleinern</string>
+    <string name="corner_close">Schließen</string>
 </resources>

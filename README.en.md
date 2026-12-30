@@ -17,11 +17,24 @@ It is, for example, a good use for an old phone.
 - In Spanish, English, Portuguese, French, Italian and German. The guides and the Linux version are not in all of them.
 - Several cameras at once: the picture splits into tiles, one per camera. The phone shows up to 4. Windows shows up to 8 in two windows of 4, and a button makes them full screen.
 - Camera search on the network and a warning if one loses its connection.
-- On Android, also an alert history.
+- On Android, also an alert history and a [Work mode](#work-mode-on-the-phone), so the video does not interrupt what you are doing.
 
 <img src="imagenes/app-android-en.png" width="360" alt="Asómate home screen on Android with two cameras, Front door and Backyard">
 
 *The Android app, with sample cameras.*
+
+## Work mode on the phone
+
+For people who use Asómate on their everyday phone. When it is on and you are using the phone, the alert
+appears in a corner, on top of the other app, and you can keep typing or watching a video.
+
+<img src="imagenes/modo-trabajo-en.png" width="360" alt="Work mode settings: icon only or small video, corner and video size">
+
+- Choose just an icon or a small video, which corner it uses and its size.
+- Tap the icon to grow it into a video; tap the video to shrink it to an icon. The X closes it, and that camera stays out of the corner for the video seconds you chose.
+- With several cameras, you choose the main one, which appears as a video. The others appear as an icon.
+- With the screen off or locked, the video opens full screen, as always.
+- It needs the permission to appear on top of other apps. Android may hide the small window on some system screens.
 
 ## Which one do I need?
 

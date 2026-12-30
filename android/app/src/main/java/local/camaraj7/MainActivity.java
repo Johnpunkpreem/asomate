@@ -21,6 +21,7 @@ import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntConsumer;
 
 /** Pantalla de inicio: las camaras, cada una con su interruptor, y lo comun a todas. */
 public class MainActivity extends FormActivity {
@@ -39,6 +40,10 @@ public class MainActivity extends FormActivity {
     private final Button[] presetButtons = new Button[PRESETS.length];
     private AlertDialog languages;
     private AlertDialog adding;
+    private AlertDialog mains;
+    private Switch work;
+    private LinearLayout workOptions;
+    private Button mainCamera;
     private final Runnable refresh = this::refreshStatus;
 
     @Override
@@ -60,6 +65,7 @@ public class MainActivity extends FormActivity {
         seconds = field(R.string.seconds_label, String.valueOf(settings.seconds()),
                 InputType.TYPE_CLASS_NUMBER);
         addPresets();
+        addWork();
 
         permissions = new TextView(this);
         permissions.setPadding(0, dp(16), 0, 0);
@@ -159,6 +165,7 @@ public class MainActivity extends FormActivity {
             all.setOnClickListener(v -> viewAll());
             list.addView(all);
         }
+        showMainCamera();
         if (cameras.isEmpty()) {
             TextView empty = new TextView(this);
             empty.setText(R.string.no_cameras);
@@ -250,7 +257,121 @@ public class MainActivity extends FormActivity {
     protected void onDestroy() {
         if (languages != null) languages.dismiss();
         if (adding != null) adding.dismiss();
+        if (mains != null) mains.dismiss();
         super.onDestroy();
+    }
+
+    /** Modo Trabajo: el interruptor y, al encenderlo, como se ve el aviso en la esquina. */
+    private void addWork() {
+        work = new Switch(this);
+        work.setText(R.string.work_mode);
+        work.setTextAppearance(android.R.style.TextAppearance_Material_Subhead);
+        work.setChecked(settings.work());
+        work.setMinimumHeight(dp(48));
+        LinearLayout.LayoutParams place = new LinearLayout.LayoutParams(-1, -2);
+        place.topMargin = dp(16);
+        form.addView(work, place);
+        TextView explained = new TextView(this);
+        explained.setText(R.string.work_explained);
+        form.addView(explained);
+
+        workOptions = new LinearLayout(this);
+        workOptions.setOrientation(LinearLayout.VERTICAL);
+        workOptions.setVisibility(settings.work() ? View.VISIBLE : View.GONE);
+        form.addView(workOptions);
+        choice(R.string.work_show, new int[] {R.string.work_icon, R.string.work_video}, null,
+                settings.workVideo() ? 1 : 0, i -> settings.saveWorkVideo(i == 1));
+        choice(R.string.work_corner, new int[] {R.string.corner_top_left, R.string.corner_top_right,
+                R.string.corner_bottom_left, R.string.corner_bottom_right},
+                new String[] {"↖", "↗", "↙", "↘"}, settings.workCorner(), settings::saveWorkCorner);
+        choice(R.string.work_size, new int[] {R.string.size_small, R.string.size_medium,
+                R.string.size_large}, null, settings.workSize(), settings::saveWorkSize);
+        mainCamera = new Button(this);
+        mainCamera.setAllCaps(false);
+        paint(mainCamera, GRAY);
+        mainCamera.setOnClickListener(v -> chooseMain());
+        workOptions.addView(mainCamera);
+        Button test = new Button(this);
+        test.setText(R.string.test_now);
+        paint(test, ORANGE);
+        test.setOnClickListener(v -> {
+            if (!android.provider.Settings.canDrawOverlays(this)) askOverlay();
+            else if (settings.mainCamera() == 0) toast(R.string.no_cameras);
+            else Corner.preview(this, settings.mainCamera());
+        });
+        workOptions.addView(test);
+
+        work.setOnCheckedChangeListener((v, on) -> {
+            settings.saveWork(on);
+            workOptions.setVisibility(on ? View.VISIBLE : View.GONE);
+            if (!on) Corner.closeAll();
+            else if (!android.provider.Settings.canDrawOverlays(this)) askOverlay();
+        });
+    }
+
+    private void askOverlay() {
+        toast(R.string.allow_overlay);
+        startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:" + getPackageName())));
+    }
+
+    /** Una fila de botones; el elegido se ve naranja. Con dibujos, el texto queda para los lectores. */
+    private void choice(int title, int[] names, String[] signs, int current, IntConsumer save) {
+        TextView label = new TextView(this);
+        label.setText(title);
+        label.setPadding(0, dp(8), 0, 0);
+        workOptions.addView(label);
+        LinearLayout row = new LinearLayout(this);
+        Button[] all = new Button[names.length];
+        for (int i = 0; i < names.length; i++) {
+            int index = i;
+            Button b = new Button(this);
+            b.setAllCaps(false);
+            b.setText(signs == null ? getString(names[i]) : signs[i]);
+            if (signs != null) {
+                b.setContentDescription(getString(names[i]));
+                b.setTextSize(24);
+            }
+            b.setSelected(i == current);
+            paint(b, i == current ? ORANGE : GRAY);
+            b.setOnClickListener(v -> {
+                save.accept(index);
+                for (int j = 0; j < all.length; j++) {
+                    all[j].setSelected(j == index);
+                    paint(all[j], j == index ? ORANGE : GRAY);
+                }
+            });
+            all[i] = b;
+            row.addView(b, new LinearLayout.LayoutParams(0, -1, 1));
+        }
+        workOptions.addView(row);
+    }
+
+    /** Con una sola camara no hay nada que elegir. */
+    private void showMainCamera() {
+        Camera main = settings.camera(settings.mainCamera());
+        mainCamera.setVisibility(settings.cameras().size() > 1 ? View.VISIBLE : View.GONE);
+        if (main != null) mainCamera.setText(getString(R.string.main_camera, main.name));
+    }
+
+    private void chooseMain() {
+        if (mains != null) mains.dismiss();
+        List<Camera> cameras = settings.cameras();
+        String[] names = new String[cameras.size()];
+        int current = -1;
+        for (int i = 0; i < names.length; i++) {
+            names[i] = cameras.get(i).name;
+            if (cameras.get(i).id == settings.mainCamera()) current = i;
+        }
+        mains = new AlertDialog.Builder(this)
+                .setTitle(R.string.main_camera_title)
+                .setSingleChoiceItems(names, current, (dialog, which) -> {
+                    dialog.dismiss();
+                    settings.saveMainCamera(cameras.get(which).id);
+                    showMainCamera();
+                })
+                .create();
+        mains.show();
     }
 
     /** Tiempos rapidos; el que coincide con lo escrito se ve naranja. */

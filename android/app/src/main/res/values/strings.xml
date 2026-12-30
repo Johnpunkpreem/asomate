@@ -111,4 +111,22 @@
     <string name="scan_connect">Connect</string>
     <string name="link_soon">Coming soon</string>
     <string name="no_browser">There is no app to open the link</string>
+    <string name="work_mode">Work mode</string>
+    <string name="work_explained">While you are using the phone, alerts appear in a corner. With the screen off or locked, the video opens full screen.</string>
+    <string name="work_show">Show</string>
+    <string name="work_icon">Icon only</string>
+    <string name="work_video">Small video</string>
+    <string name="work_corner">Corner</string>
+    <string name="corner_top_left">Top left</string>
+    <string name="corner_top_right">Top right</string>
+    <string name="corner_bottom_left">Bottom left</string>
+    <string name="corner_bottom_right">Bottom right</string>
+    <string name="work_size">Video size</string>
+    <string name="size_small">Small</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_large">Large</string>
+    <string name="main_camera">Main camera: %1$s</string>
+    <string name="main_camera_title">Main camera (the others appear as an icon)</string>
+    <string name="corner_shrink">Shrink to icon</string>
+    <string name="corner_close">Close</string>
 </resources>

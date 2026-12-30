@@ -44,6 +44,11 @@ final class Alert {
     private static boolean show(Context context, int camera) {
         if (recent(lastShown, camera, REPEAT_MS)) return false;
         lastShown.put(camera, SystemClock.elapsedRealtime());
+        // Con el video ya abierto a pantalla completa, el aviso se suma ahi.
+        if (!CameraActivity.isVisible() && Corner.applies(context)) {
+            Corner.alert(context, camera);
+            return true;
+        }
         PowerManager power = context.getSystemService(PowerManager.class);
         power.newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK
                 | PowerManager.ACQUIRE_CAUSES_WAKEUP, "camaraj7:aviso").acquire(SCREEN_ON_MS);

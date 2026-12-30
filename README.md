@@ -15,11 +15,24 @@ Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular vie
 - En español, inglés, portugués, francés, italiano y alemán. Las guías y la versión para Linux no están en todos.
 - Varias cámaras a la vez: la imagen se divide en cuadros, uno por cámara. En el celular se ven hasta 4. En Windows, hasta 8 en dos ventanas de 4, y un botón las extiende a toda la pantalla.
 - Búsqueda de cámaras en la red y aviso si una se queda sin conexión.
-- En Android, además, historial de avisos.
+- En Android, además, historial de avisos y [modo Trabajo](#modo-trabajo-en-el-celular), para que el video no interrumpa lo que haces.
 
 <img src="imagenes/app-android-es.png" width="360" alt="Pantalla de inicio de Asómate en Android con dos cámaras, Entrada y Patio">
 
 *La app en Android, con cámaras de ejemplo.*
+
+## Modo Trabajo en el celular
+
+Para quien usa Asómate en su celular de todos los días. Al encenderlo, si estás usando el teléfono,
+el aviso sale en una esquina, encima de la otra app, y puedes seguir escribiendo o viendo un video.
+
+<img src="imagenes/modo-trabajo-es.png" width="360" alt="Ajustes del modo Trabajo: solo icono o video pequeño, esquina y tamaño del video">
+
+- Eliges solo un icono o el video pequeño, en qué esquina sale y de qué tamaño.
+- Toca el icono para agrandarlo a video; toca el video para achicarlo a icono. La X lo cierra, y esa cámara no vuelve a salir en la esquina durante los segundos de video que elegiste.
+- Con varias cámaras, eliges la principal, que sale en video. Las demás salen como icono.
+- Con la pantalla apagada o bloqueada, el video se abre completo, como siempre.
+- Necesita el permiso de mostrarse sobre otras apps. Android puede ocultar la ventanita en algunas pantallas del sistema.
 
 ## ¿Cuál necesito?
 

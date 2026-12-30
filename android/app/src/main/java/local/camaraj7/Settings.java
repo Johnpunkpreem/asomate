@@ -83,6 +83,37 @@ final class Settings {
 
     void saveSeconds(int seconds) { prefs.edit().putInt("seconds", seconds).apply(); }
 
+    /** Modo Trabajo: con el telefono en uso, los avisos salen en una esquina. */
+    boolean work() { return prefs.getBoolean("work", false); }
+
+    void saveWork(boolean on) { prefs.edit().putBoolean("work", on).apply(); }
+
+    /** Video pequeno, o solo un icono. */
+    boolean workVideo() { return prefs.getBoolean("work_video", true); }
+
+    void saveWorkVideo(boolean video) { prefs.edit().putBoolean("work_video", video).apply(); }
+
+    /** 0 arriba a la izquierda, 1 arriba a la derecha, 2 abajo a la izquierda, 3 abajo a la derecha. */
+    int workCorner() { return prefs.getInt("work_corner", 1); }
+
+    void saveWorkCorner(int corner) { prefs.edit().putInt("work_corner", corner).apply(); }
+
+    /** 0 pequeno, 1 mediano, 2 grande. */
+    int workSize() { return prefs.getInt("work_size", 0); }
+
+    void saveWorkSize(int size) { prefs.edit().putInt("work_size", size).apply(); }
+
+    /** La que sale en video en la esquina; sin elegir, la primera activa. 0 si no hay camaras. */
+    int mainCamera() {
+        int chosen = prefs.getInt("main_cam", 0);
+        List<Camera> all = cameras();
+        for (Camera c : all) if (c.id == chosen) return chosen;
+        for (Camera c : all) if (c.enabled) return c.id;
+        return all.isEmpty() ? 0 : all.get(0).id;
+    }
+
+    void saveMainCamera(int id) { prefs.edit().putInt("main_cam", id).apply(); }
+
     /** Codigo del idioma, o vacio para seguir el del telefono. */
     String language() { return prefs.getString("lang", ""); }
 

@@ -107,4 +107,22 @@
     <string name="scan_connect">Conectar</string>
     <string name="link_soon">Disponible muy pronto</string>
     <string name="no_browser">No hay una app para abrir el enlace</string>
+    <string name="work_mode">Modo Trabajo</string>
+    <string name="work_explained">Si estás usando el teléfono, el aviso sale en una esquina. Con la pantalla apagada o bloqueada, el video se abre completo.</string>
+    <string name="work_show">Mostrar</string>
+    <string name="work_icon">Solo icono</string>
+    <string name="work_video">Video pequeño</string>
+    <string name="work_corner">Esquina</string>
+    <string name="corner_top_left">Arriba a la izquierda</string>
+    <string name="corner_top_right">Arriba a la derecha</string>
+    <string name="corner_bottom_left">Abajo a la izquierda</string>
+    <string name="corner_bottom_right">Abajo a la derecha</string>
+    <string name="work_size">Tamaño del video</string>
+    <string name="size_small">Pequeño</string>
+    <string name="size_medium">Mediano</string>
+    <string name="size_large">Grande</string>
+    <string name="main_camera">Cámara principal: %1$s</string>
+    <string name="main_camera_title">Cámara principal (las demás salen como icono)</string>
+    <string name="corner_shrink">Achicar a icono</string>
+    <string name="corner_close">Cerrar</string>
 </resources>

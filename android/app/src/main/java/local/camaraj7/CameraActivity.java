@@ -45,6 +45,8 @@ public class CameraActivity extends Activity {
     private static volatile int held = OrientationEventListener.ORIENTATION_UNKNOWN;
     private boolean started;
 
+    static boolean isVisible() { return visible != null; }
+
     static void show(Context context, int... ids) {
         // Si el video ya esta a la vista no se vuelve a abrir la pantalla.
         CameraActivity current = visible;
@@ -172,6 +174,8 @@ public class CameraActivity extends Activity {
         super.onStart();
         started = true;
         visible = this;
+        // Lo de la esquina sobra con el video a pantalla completa.
+        Corner.closeAll();
         tilt.enable();
         for (VideoTile tile : tiles) tile.start();
     }
