@@ -1,6 +1,8 @@
 # Asómate
 
-[English](README.en.md)
+**Español** · [English](README.en.md)
+
+![Asómate: tu cámara de vigilancia, en vivo, justo cuando detecta a una persona](imagenes/portada-es.png)
 
 Muestra en vivo la cámara de seguridad cuando detecta a una persona. Hay una versión para
 Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular viejo.
@@ -14,6 +16,10 @@ Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular vie
 - Búsqueda de cámaras en la red y aviso si una se queda sin conexión.
 - En Android, además, historial de avisos.
 
+<img src="imagenes/app-android-es.png" width="360" alt="Pantalla de inicio de Asómate en Android con dos cámaras, Entrada y Patio">
+
+*La app en Android, con cámaras de ejemplo.*
+
 ## ¿Cuál necesito?
 
 | | App | Para qué sirve | Dónde se instala |
@@ -24,6 +30,11 @@ Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular vie
 
 La naranja mira y las azules son la cámara. Si ya tienes una cámara de vigilancia, solo necesitas la naranja.
 La de Linux se probó con un video grabado; todavía no en una Raspberry Pi real. [Cómo se instala](#compilar-la-versión-para-webcam).
+
+## Descargas
+
+Todavía no hay instaladores para descargar; se publicarán más adelante. Por ahora hay que compilar cada programa:
+[Android](#compilar-para-android), [Windows](#compilar-para-windows) o [webcam](#compilar-la-versión-para-webcam).
 
 ## Sin cámara de vigilancia: Asómate Webcam
 
@@ -40,9 +51,6 @@ La webcam se agrega con un código QR, sin escribir nada. Para una Tapo u otra c
 Probada con una cámara Tapo C217. También admite cámaras genéricas con ONVIF (en pruebas): busca
 sola el puerto y le pide a la cámara la dirección del video. Si la cámara no distingue personas,
 se puede activar "Avisar con cualquier movimiento". Todavía no se ha probado con una genérica real.
-
-¿Buscas la primera versión, pensada solo para cámaras Tapo? Está en la etiqueta
-[`solo-tapo-1.6.1`](https://github.com/Johnpunkpreem/asomate/tree/solo-tapo-1.6.1).
 
 ## Qué celular usar
 

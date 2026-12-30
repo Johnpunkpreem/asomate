@@ -76,7 +76,7 @@ namespace Asomate
         readonly ComboBox language = new ComboBox();
         /// <summary>Mientras uno este vacio, su enlace solo dice que llegara pronto.</summary>
         const string DonateUrl = "https://ko-fi.com/johnpunkpreem";
-        const string GitHubUrl = "";
+        const string GitHubUrl = "https://github.com/Johnpunkpreem/asomate";
         readonly LinkLabel donate = new LinkLabel();
         readonly LinkLabel star = new LinkLabel();
         /// <summary>La camara que se esta editando, tal como esta guardada; Id 0 si es nueva.</summary>

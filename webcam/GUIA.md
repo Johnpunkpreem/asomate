@@ -18,6 +18,9 @@ La webcam **azul** (Asómate Webcam) va en la PC que hace de cámara; el persona
 - Un celular con Android 8.1 o superior, en el mismo wifi que la PC. Mejor uno viejo que ya no uses:
   [en cuál se ha probado](../README.md#qué-celular-usar).
 
+`AsomateWebcam.exe` y `Asomate.apk` todavía no se pueden descargar. Por ahora hay que compilarlos:
+[instrucciones](../README.md#descargas).
+
 ## Primera vez
 
 1. **En la PC**, abre `AsomateWebcam.exe`. Guárdalo antes en una carpeta fija, no en Descargas.
@@ -72,6 +75,9 @@ the live video. No accounts, no fees and no Internet.
 
 **You need** a 64-bit Windows 10 or 11 PC that stays on, a webcam, and a phone with Android 8.1 or later on the same Wi-Fi.
 An old phone you no longer use is best: [which one it was tested on](../README.en.md#which-phone-to-use).
+
+`AsomateWebcam.exe` and `Asomate.apk` cannot be downloaded yet. For now they have to be built:
+[instructions](../README.en.md#downloads).
 
 1. **On the PC**, save `AsomateWebcam.exe` in a permanent folder and open it. Windows may warn about an unknown publisher:
    the program is not signed.

@@ -1,6 +1,10 @@
 # Asómate
 
-[Español](README.md)
+[Español](README.md) · **English**
+
+![Asómate: your security camera, live, the moment it detects a person](imagenes/portada-en.png)
+
+*Asómate* is Spanish for "take a peek".
 
 Shows your security camera live when it detects a person. There is a version for Android and one for Windows.
 It is, for example, a good use for an old phone.
@@ -14,6 +18,10 @@ It is, for example, a good use for an old phone.
 - Camera search on the network and a warning if one loses its connection.
 - On Android, also an alert history.
 
+<img src="imagenes/app-android-en.png" width="360" alt="Asómate home screen on Android with two cameras, Front door and Backyard">
+
+*The Android app, with sample cameras.*
+
 ## Which one do I need?
 
 | | App | What it is for | Where it goes |
@@ -24,6 +32,10 @@ It is, for example, a good use for an old phone.
 
 The orange one watches and the blue ones are the camera. If you already have a security camera, you only need the orange one.
 The Linux one was tested with a recorded video, not yet on a real Raspberry Pi.
+
+## Downloads
+
+There are no installers to download yet; they will be published later. For now each program has to be [built](#building).
 
 ## No security camera? Asómate Webcam
 
@@ -40,9 +52,6 @@ The webcam is added with a QR code, with nothing to type. A Tapo or any other ca
 Tested with a Tapo C217 camera. Generic ONVIF cameras are also supported (experimental): the app finds the port and asks the
 camera for its video address. If the camera cannot tell people apart, turn on "Alert on any movement". It has not been tested
 with a real generic camera yet.
-
-Looking for the first version, made only for Tapo cameras? It is in the
-[`solo-tapo-1.6.1`](https://github.com/Johnpunkpreem/asomate/tree/solo-tapo-1.6.1) tag (in Spanish).
 
 ## Which phone to use
 

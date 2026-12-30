@@ -29,7 +29,7 @@ public class MainActivity extends FormActivity {
     private static final int[] PRESETS = {25, 50, 75, 100};
     /** Mientras uno este vacio, su boton solo dice que llegara pronto. */
     private static final String DONATE_URL = "https://ko-fi.com/johnpunkpreem";
-    private static final String GITHUB_URL = "";
+    private static final String GITHUB_URL = "https://github.com/Johnpunkpreem/asomate";
 
     private LinearLayout list;
     /** El estado de cada camara, en el mismo orden que la lista. */
