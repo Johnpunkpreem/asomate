@@ -127,4 +127,5 @@
     <string name="corner_close">Cerrar</string>
     <string name="watch_mode">Modo vigilancia</string>
     <string name="watch_stop">Cerrar vigilancia</string>
+    <string name="work_drag">También puedes arrastrarla con el dedo: se queda donde la sueltes.</string>
 </resources>

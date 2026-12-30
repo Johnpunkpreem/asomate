@@ -131,4 +131,5 @@
     <string name="corner_close">Close</string>
     <string name="watch_mode">Watch mode</string>
     <string name="watch_stop">Stop watching</string>
+    <string name="work_drag">You can also drag it with your finger: it stays where you drop it.</string>
 </resources>

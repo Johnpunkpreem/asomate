@@ -128,4 +128,5 @@
     <string name="corner_close">Chiudi</string>
     <string name="watch_mode">Modalità Sorveglianza</string>
     <string name="watch_stop">Chiudi sorveglianza</string>
+    <string name="work_drag">Puoi anche trascinarla con il dito: resta dove la lasci.</string>
 </resources>

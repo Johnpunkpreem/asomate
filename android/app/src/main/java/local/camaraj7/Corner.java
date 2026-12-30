@@ -5,8 +5,12 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.res.Configuration;
 import android.graphics.Color;
+import android.graphics.Insets;
 import android.graphics.PixelFormat;
+import android.graphics.Point;
+import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Handler;
@@ -16,9 +20,12 @@ import android.os.SystemClock;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.WindowInsets;
 import android.view.WindowManager;
+import android.view.WindowMetrics;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -63,11 +70,75 @@ final class Corner {
         VideoTile tile;
     }
 
+    /** Las camaras, una debajo de otra. Un toque es para ellas; arrastrar mueve toda la ventana. */
+    private final class Column extends LinearLayout {
+        private final int slop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
+        private float downX;
+        private float downY;
+        private int startX;
+        private int startY;
+
+        Column(Context context) {
+            super(context);
+            setOrientation(VERTICAL);
+        }
+
+        @Override
+        public boolean onInterceptTouchEvent(MotionEvent e) {
+            if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                downX = e.getRawX();
+                downY = e.getRawY();
+                int[] at = new int[2];
+                getLocationOnScreen(at);
+                startX = at[0];
+                startY = at[1];
+            }
+            return e.getActionMasked() == MotionEvent.ACTION_MOVE
+                    && Math.hypot(e.getRawX() - downX, e.getRawY() - downY) > slop;
+        }
+
+        @Override
+        public boolean onTouchEvent(MotionEvent e) {
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_MOVE:
+                    if (drag == null
+                            && Math.hypot(e.getRawX() - downX, e.getRawY() - downY) <= slop) break;
+                    follow(e);
+                    move();
+                    break;
+                case MotionEvent.ACTION_UP:
+                    if (drag != null) follow(e);
+                    // Sigue abajo.
+                case MotionEvent.ACTION_CANCEL:
+                    if (drag != null) drop();
+                    break;
+                default:
+                    break;
+            }
+            return true;
+        }
+
+        /** Al girar la pantalla cambian sus medidas. */
+        @Override
+        protected void onConfigurationChanged(Configuration config) {
+            super.onConfigurationChanged(config);
+            drag = null;
+            handler.post(Corner.this::move);
+        }
+
+        private void follow(MotionEvent e) {
+            drag = new Point(startX + Math.round(e.getRawX() - downX),
+                    startY + Math.round(e.getRawY() - downY));
+        }
+    }
+
     private final Context app;
     private final Context context;
     private final Settings settings;
     private final WindowManager windows;
     private final LinearLayout column;
+    /** Donde va la ventana mientras se arrastra, o null. */
+    private Point drag;
     /** Android tarda un instante en ponerla: isAttachedToWindow no basta con dos avisos seguidos. */
     private boolean added;
     private final List<Item> items = new ArrayList<>();
@@ -173,8 +244,7 @@ final class Corner {
         context = Language.wrap(app);
         settings = new Settings(app);
         windows = app.getSystemService(WindowManager.class);
-        column = new LinearLayout(context);
-        column.setOrientation(LinearLayout.VERTICAL);
+        column = new Column(context);
     }
 
     private void add(int id, boolean preview) {
@@ -249,17 +319,15 @@ final class Corner {
             return;
         }
         column.removeAllViews();
-        boolean right = settings.workCorner() % 2 == 1;
-        boolean video = false;
+        boolean right = settings.workRight();
         for (Item item : items) {
             LinearLayout.LayoutParams place = item.tile == null
                     ? new LinearLayout.LayoutParams(-2, -2) : videoSize();
             place.gravity = right ? Gravity.RIGHT : Gravity.LEFT;
             place.topMargin = column.getChildCount() == 0 ? 0 : dp(6);
             column.addView(item.tile == null ? icon(item) : video(item), place);
-            video |= item.tile != null;
         }
-        WindowManager.LayoutParams params = params(video);
+        WindowManager.LayoutParams params = params();
         if (added) {
             windows.updateViewLayout(column, params);
             return;
@@ -276,7 +344,84 @@ final class Corner {
         app.registerReceiver(screenOff, new IntentFilter(Intent.ACTION_SCREEN_OFF));
     }
 
-    private WindowManager.LayoutParams params(boolean video) {
+    /** Sigue al dedo. */
+    private void move() {
+        if (added) windows.updateViewLayout(column, params());
+    }
+
+    /** Se solto: se guarda el lugar, medido desde el lado mas cercano. */
+    private void drop() {
+        Rect area = area();
+        Point at = inside(drag, area);
+        int w = column.getWidth();
+        boolean right = at.x + w / 2 > area.centerX();
+        float density = app.getResources().getDisplayMetrics().density;
+        settings.saveWorkPlace(right,
+                Math.round((right ? area.right - at.x - w : at.x - area.left) / density),
+                Math.round((at.y - area.top) / density));
+        drag = null;
+        // Sin quitar las vistas, que interrumpiria el video.
+        for (int i = 0; i < column.getChildCount(); i++) {
+            View child = column.getChildAt(i);
+            LinearLayout.LayoutParams place = (LinearLayout.LayoutParams) child.getLayoutParams();
+            place.gravity = right ? Gravity.RIGHT : Gravity.LEFT;
+            child.setLayoutParams(place);
+        }
+        move();
+    }
+
+    /** La pantalla sin las barras del sistema. */
+    @SuppressWarnings("deprecation")
+    private Rect area() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowMetrics screen = windows.getMaximumWindowMetrics();
+            Insets bars = screen.getWindowInsets().getInsetsIgnoringVisibility(
+                    WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+            Rect area = new Rect(screen.getBounds());
+            area.left += bars.left;
+            area.top += bars.top;
+            area.right -= bars.right;
+            area.bottom -= bars.bottom;
+            return area;
+        }
+        Point size = new Point();
+        windows.getDefaultDisplay().getSize(size);
+        int id = app.getResources().getIdentifier("status_bar_height", "dimen", "android");
+        return new Rect(0, id == 0 ? 0 : app.getResources().getDimensionPixelSize(id), size.x, size.y);
+    }
+
+    private Point inside(Point at, Rect area) {
+        return new Point(
+                Math.max(area.left, Math.min(at.x, area.right - column.getMeasuredWidth())),
+                Math.max(area.top, Math.min(at.y, area.bottom - column.getMeasuredHeight())));
+    }
+
+    /** Movida con el dedo: en coordenadas de la pantalla completa, sin salirse de ella. */
+    private void placeMoved(WindowManager.LayoutParams params) {
+        column.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+        Rect area = area();
+        Point at = drag;
+        if (at == null) {
+            int side = dp(settings.workSide());
+            at = new Point(settings.workRight() ? area.right - side - column.getMeasuredWidth()
+                    : area.left + side, area.top + dp(settings.workTop()));
+        }
+        at = inside(at, area);
+        params.gravity = Gravity.TOP | Gravity.LEFT;
+        params.x = at.x;
+        params.y = at.y;
+        params.flags |= WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN;
+        if (Build.VERSION.SDK_INT >= 30) {
+            params.layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+            // Solo sube si el teclado la fuera a tapar.
+            params.setFitInsetsTypes(WindowInsets.Type.ime());
+        }
+    }
+
+    private WindowManager.LayoutParams params() {
+        boolean video = false;
+        for (Item item : items) video |= item.tile != null;
         // Sin foco: el teclado y la app de abajo siguen funcionando igual.
         // Con ALT_FOCUSABLE_IM queda debajo del teclado y Android le avisa cuando se abre.
         int flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
@@ -299,6 +444,7 @@ final class Corner {
             // Abajo, sube con el teclado en vez de quedar tapada.
             params.setFitInsetsTypes(WindowInsets.Type.systemBars() | WindowInsets.Type.ime());
         }
+        if (drag != null || settings.workMoved()) placeMoved(params);
         return params;
     }
 

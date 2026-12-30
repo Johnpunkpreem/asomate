@@ -30,6 +30,7 @@ el aviso sale en una esquina, encima de la otra app, y puedes seguir escribiendo
 <img src="imagenes/modo-trabajo-es.png" width="360" alt="Ajustes del modo Trabajo: solo icono o video pequeño, esquina y tamaño del video">
 
 - Eliges solo un icono o el video pequeño, en qué esquina sale y de qué tamaño.
+- Arrástralo con el dedo para moverlo: se queda donde lo sueltes, también en los próximos avisos. Para volver a una esquina, elígela en los ajustes.
 - Toca el icono para agrandarlo a video; toca el video para achicarlo a icono. La X lo cierra, y esa cámara no vuelve a salir en la esquina durante los segundos de video que elegiste.
 - Con varias cámaras, eliges la principal, que sale en video. Las demás salen como icono.
 - Con la pantalla apagada o bloqueada, el video se abre completo, como siempre.
@@ -42,7 +43,7 @@ pulsa **Modo vigilancia** (quizá tengas que desplegarla). El video pequeño de 
 
 - Para cerrarlo, toca el video, la X o **Cerrar vigilancia** en la notificación.
 - Si avisa otra cámara, sale como icono al lado.
-- Usa la esquina, el tamaño y la cámara principal del modo Trabajo, aunque ese modo esté apagado.
+- También se mueve arrastrándolo. Usa el lugar, el tamaño y la cámara principal del modo Trabajo, aunque ese modo esté apagado.
 - La pantalla no se apaga sola mientras vigilas y gasta más batería: para muchas horas, deja el cargador puesto. Si la apagas con el botón, el video vuelve al desbloquear.
 - Necesita el permiso de mostrarse sobre otras apps y al menos una cámara con su interruptor encendido.
 

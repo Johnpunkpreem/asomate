@@ -32,6 +32,7 @@ appears in a corner, on top of the other app, and you can keep typing or watchin
 <img src="imagenes/modo-trabajo-en.png" width="360" alt="Work mode settings: icon only or small video, corner and video size">
 
 - Choose just an icon or a small video, which corner it uses and its size.
+- Drag it with your finger to move it: it stays where you drop it, also for the next alerts. To go back to a corner, choose it in the settings.
 - Tap the icon to grow it into a video; tap the video to shrink it to an icon. The X closes it, and that camera stays out of the corner for the video seconds you chose.
 - With several cameras, you choose the main one, which appears as a video. The others appear as an icon.
 - With the screen off or locked, the video opens full screen, as always.
@@ -44,7 +45,7 @@ tap **Watch mode** (you may have to expand it). The small video of the main came
 
 - To close it, tap the video, the X or **Stop watching** in the notification.
 - If another camera has an alert, it appears as an icon next to it.
-- It uses the corner, size and main camera of Work mode, even if that mode is off.
+- You can drag it to move it too. It uses the place, size and main camera of Work mode, even if that mode is off.
 - The screen does not turn off by itself while you watch, which uses more battery: for many hours, keep the charger plugged in. If you turn it off with the button, the video comes back when you unlock.
 - It needs the permission to appear on top of other apps and at least one camera with its switch on.
 

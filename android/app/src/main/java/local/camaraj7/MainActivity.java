@@ -44,6 +44,7 @@ public class MainActivity extends FormActivity {
     private Switch work;
     private LinearLayout workOptions;
     private Button mainCamera;
+    private Button[] corners;
     private final Runnable refresh = this::refreshStatus;
 
     @Override
@@ -234,6 +235,9 @@ public class MainActivity extends FormActivity {
             if (!text.contentEquals(states.get(i).getText())) states.get(i).setText(text);
         }
 
+        // Arrastrarla con esta pantalla abierta deja sin elegir la esquina.
+        if (settings.workMoved()) mark(corners, -1);
+
         String listeners = android.provider.Settings.Secure.getString(
                 getContentResolver(), "enabled_notification_listeners");
         boolean canListen = listeners != null && listeners.contains(getPackageName() + "/");
@@ -281,9 +285,13 @@ public class MainActivity extends FormActivity {
         form.addView(workOptions);
         choice(R.string.work_show, new int[] {R.string.work_icon, R.string.work_video}, null,
                 settings.workVideo() ? 1 : 0, i -> settings.saveWorkVideo(i == 1));
-        choice(R.string.work_corner, new int[] {R.string.corner_top_left, R.string.corner_top_right,
+        corners = choice(R.string.work_corner, new int[] {R.string.corner_top_left, R.string.corner_top_right,
                 R.string.corner_bottom_left, R.string.corner_bottom_right},
-                new String[] {"↖", "↗", "↙", "↘"}, settings.workCorner(), settings::saveWorkCorner);
+                new String[] {"↖", "↗", "↙", "↘"}, settings.workMoved() ? -1 : settings.workCorner(),
+                settings::saveWorkCorner);
+        TextView drag = new TextView(this);
+        drag.setText(R.string.work_drag);
+        workOptions.addView(drag);
         choice(R.string.work_size, new int[] {R.string.size_small, R.string.size_medium,
                 R.string.size_large}, null, settings.workSize(), settings::saveWorkSize);
         mainCamera = new Button(this);
@@ -316,7 +324,7 @@ public class MainActivity extends FormActivity {
     }
 
     /** Una fila de botones; el elegido se ve naranja. Con dibujos, el texto queda para los lectores. */
-    private void choice(int title, int[] names, String[] signs, int current, IntConsumer save) {
+    private Button[] choice(int title, int[] names, String[] signs, int current, IntConsumer save) {
         TextView label = new TextView(this);
         label.setText(title);
         label.setPadding(0, dp(8), 0, 0);
@@ -336,15 +344,20 @@ public class MainActivity extends FormActivity {
             paint(b, i == current ? ORANGE : GRAY);
             b.setOnClickListener(v -> {
                 save.accept(index);
-                for (int j = 0; j < all.length; j++) {
-                    all[j].setSelected(j == index);
-                    paint(all[j], j == index ? ORANGE : GRAY);
-                }
+                mark(all, index);
             });
             all[i] = b;
             row.addView(b, new LinearLayout.LayoutParams(0, -1, 1));
         }
         workOptions.addView(row);
+        return all;
+    }
+
+    private static void mark(Button[] all, int chosen) {
+        for (int i = 0; i < all.length; i++) {
+            all[i].setSelected(i == chosen);
+            paint(all[i], i == chosen ? ORANGE : GRAY);
+        }
     }
 
     /** Con una sola camara no hay nada que elegir. */

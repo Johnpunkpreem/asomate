@@ -96,7 +96,26 @@ final class Settings {
     /** 0 arriba a la izquierda, 1 arriba a la derecha, 2 abajo a la izquierda, 3 abajo a la derecha. */
     int workCorner() { return prefs.getInt("work_corner", 1); }
 
-    void saveWorkCorner(int corner) { prefs.edit().putInt("work_corner", corner).apply(); }
+    void saveWorkCorner(int corner) {
+        prefs.edit().putInt("work_corner", corner).putBoolean("work_moved", false).apply();
+    }
+
+    /** Se arrastro a otro lugar: manda sobre la esquina hasta que se elija una. */
+    boolean workMoved() { return prefs.getBoolean("work_moved", false); }
+
+    /** El lado mas cercano, y las distancias en dp a ese lado y al borde de arriba. */
+    boolean workRight() {
+        return workMoved() ? prefs.getBoolean("work_right", true) : workCorner() % 2 == 1;
+    }
+
+    int workSide() { return prefs.getInt("work_side", 8); }
+
+    int workTop() { return prefs.getInt("work_top", 8); }
+
+    void saveWorkPlace(boolean right, int side, int top) {
+        prefs.edit().putBoolean("work_moved", true).putBoolean("work_right", right)
+                .putInt("work_side", side).putInt("work_top", top).apply();
+    }
 
     /** 0 pequeno, 1 mediano, 2 grande. */
     int workSize() { return prefs.getInt("work_size", 0); }
