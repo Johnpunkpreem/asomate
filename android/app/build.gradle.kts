@@ -17,8 +17,8 @@ android {
         applicationId = "local.camaraj7"
         minSdk = 27
         targetSdk = 30
-        versionCode = 24
-        versionName = "1.19.1"
+        versionCode = 25
+        versionName = "1.20"
     }
 
     signingConfigs {

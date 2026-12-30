@@ -151,12 +151,26 @@ public class MainActivity extends FormActivity {
         states.clear();
         List<Camera> cameras = settings.cameras();
         for (Camera camera : cameras) list.addView(row(camera));
+        if (cameras.size() > 1) {
+            Button all = new Button(this);
+            all.setText(R.string.view_all);
+            paint(all, GRAY);
+            all.setOnClickListener(v -> viewAll());
+            list.addView(all);
+        }
         if (cameras.isEmpty()) {
             TextView empty = new TextView(this);
             empty.setText(R.string.no_cameras);
             empty.setPadding(0, dp(8), 0, dp(16));
             list.addView(empty);
         }
+    }
+
+    private void viewAll() {
+        List<Camera> cameras = settings.cameras();
+        int[] ids = new int[cameras.size()];
+        for (int i = 0; i < ids.length; i++) ids[i] = cameras.get(i).id;
+        CameraActivity.show(this, ids);
     }
 
     /** Tocar el nombre abre sus datos; el interruptor la vigila o la deja en pausa. */

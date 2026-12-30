@@ -61,8 +61,7 @@
     <string name="status_retrying">no connection, retrying</string>
     <string name="tapo_option">Also use alerts from the Tapo app</string>
     <string name="same_address">There is already a camera with that IP address</string>
-    <string name="other_alert">Alert on %1$s · View</string>
-    <string name="other_back">Back to %1$s</string>
+    <string name="view_all">View all at once</string>
     <string name="status_paused">off (details saved)</string>
     <string name="same_question">Is this still “%1$s”?</string>
     <string name="same_explained">You changed the address or the username. If it is a different camera, add it separately and “%1$s” will stay as it was.</string>

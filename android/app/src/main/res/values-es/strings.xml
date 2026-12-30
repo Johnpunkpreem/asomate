@@ -57,8 +57,7 @@
     <string name="status_retrying">sin conexión, reintentando</string>
     <string name="tapo_option">Usar también los avisos de la app Tapo</string>
     <string name="same_address">Ya hay una cámara con esa dirección IP</string>
-    <string name="other_alert">Aviso en %1$s · Ver</string>
-    <string name="other_back">Volver a %1$s</string>
+    <string name="view_all">Ver todas a la vez</string>
     <string name="status_paused">apagada (datos guardados)</string>
     <string name="same_question">¿Sigue siendo “%1$s”?</string>
     <string name="same_explained">Cambiaste la dirección o el usuario. Si es otra cámara, agrégala aparte y “%1$s” quedará como estaba.</string>

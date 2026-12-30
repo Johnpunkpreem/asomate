@@ -1,40 +1,40 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
 using System.Linq;
-using System.Threading;
 using System.Windows.Forms;
 
 namespace Asomate
 {
     /// <summary>
     /// Video en vivo sin bordes, encima de las demas ventanas y sin quitarles el foco.
-    /// Se oculta solo. Un clic lo cierra; arrastrarlo lo mueve y sus bordes cambian el tamano.
+    /// Con varias camaras se divide en cuadros. Se oculta solo. Un clic lo cierra; arrastrarlo lo mueve,
+    /// sus bordes cambian el tamano y un boton lo extiende a toda la pantalla.
     /// </summary>
     sealed class VideoForm : Form
     {
-        const long RetryMs = 2000;
-        const long OpeningLimitMs = 20000;
+        /// <summary>El boton de pantalla completa se ve al abrir, y despues solo con el mouse encima.</summary>
+        const long ButtonMs = 4000;
         const int Gap = 12;
         // Marco de los bordes para cambiar el tamano con el mouse.
         const int Grip = 6;
         // Lo minimo que debe quedar a la vista para reusar el lugar guardado.
         const int MinVisible = 120;
 
-        readonly Panel surface = new Panel();
-        readonly Label status = new Label();
-        /// <summary>Aviso de otra camara mientras se ve esta; un clic pasa a ella.</summary>
-        readonly Label other = new Label();
-        Camera camera;
-        Camera waiting;
+        readonly Panel grid = new Panel();
+        readonly ExpandButton expand = new ExpandButton();
+        /// <summary>Las camaras a la vista, en el orden en que llegaron.</summary>
+        readonly List<VideoTile> tiles = new List<VideoTile>();
+        /// <summary>Cuadros ya creados que ahora no se usan.</summary>
+        readonly Stack<VideoTile> spare = new Stack<VideoTile>();
         readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
-        IntPtr player = IntPtr.Zero;
-        RtspRelay relay;
-        long deadline;
-        long openedAt;
-        long retryAt = -1;
-        bool pictureShown;
+        long shownAt;
         bool fullScreen;
+        /// <summary>Se uso el boton: hasta que se cierre no manda la posicion de los ajustes.</summary>
+        bool fullChosen;
+        /// <summary>Lugar al que se vuelve desde la pantalla completa; vacio si se abrio asi.</summary>
+        Rectangle before;
         bool pressed;
         bool dragging;
         Point pressAt;
@@ -56,37 +56,15 @@ namespace Asomate
             // Un marco fino gris: deja ver que se puede tomar por el borde.
             BackColor = Color.FromArgb(0x40, 0x40, 0x40);
 
-            surface.Dock = DockStyle.Fill;
-            surface.BackColor = Color.Black;
-            Controls.Add(surface);
+            grid.Dock = DockStyle.Fill;
+            grid.BackColor = BackColor;
+            grid.Resize += delegate { Arrange(); };
+            Controls.Add(grid);
 
-            other.Dock = DockStyle.Top;
-            other.Visible = false;
-            other.TextAlign = ContentAlignment.MiddleCenter;
-            other.BackColor = Color.FromArgb(0xFF, 0xA7, 0x26);
-            other.ForeColor = Color.Black;
-            other.Font = new Font("Segoe UI", 11f, FontStyle.Bold);
-            other.Height = other.Font.Height + 16;
-            other.Cursor = Cursors.Hand;
-            other.Click += delegate { if (waiting != null) SwitchTo(waiting); };
-            Controls.Add(other);
-
-            status.AutoSize = true;
-            status.TextAlign = ContentAlignment.MiddleCenter;
-            status.ForeColor = Color.White;
-            status.BackColor = Color.Black;
-            status.Font = new Font("Segoe UI", 16f);
-            Controls.Add(status);
-            status.BringToFront();
-
-            foreach (Control c in new Control[] { surface, status })
-            {
-                c.MouseDown += OnPress;
-                c.MouseMove += OnDrag;
-                c.MouseUp += OnRelease;
-                c.Cursor = Cursors.SizeAll;
-            }
-            Resize += delegate { CenterStatus(); FitOther(); };
+            expand.Visible = false;
+            expand.Click += delegate { ToggleFull(); };
+            Controls.Add(expand);
+            expand.BringToFront();
 
             timer.Interval = 250;
             timer.Tick += delegate { Tick(); };
@@ -105,93 +83,120 @@ namespace Asomate
             }
         }
 
-        /// <summary>
-        /// Llego un aviso: se muestra el video o, si ya esta a la vista, se alarga.
-        /// Si se esta viendo otra camara no se interrumpe: se ofrece pasar a la nueva.
-        /// </summary>
+        /// <summary>Llego un aviso: la camara se suma a las que se ven o, si ya esta, se alarga su tiempo.</summary>
         public void ShowAlert(Camera alert)
         {
-            if (Visible && camera != null && camera.Id != alert.Id && pictureShown)
-            {
-                waiting = alert;
-                FitOther();
-                other.Visible = true;
-                return;
-            }
-            ShowCamera(alert);
+            Add(alert);
+            Present();
         }
 
-        /// <summary>La muestra ya, aunque se este viendo otra.</summary>
+        /// <summary>La pidio el usuario: se ve solo esa.</summary>
         public void ShowCamera(Camera wanted)
         {
-            if (Visible && camera != null && camera.Id != wanted.Id)
+            foreach (VideoTile tile in tiles.ToArray()) if (tile.Camera.Id != wanted.Id) Remove(tile);
+            Add(wanted);
+            Present();
+        }
+
+        /// <summary>Todas a la vez, cada una en su cuadro.</summary>
+        public void ShowAll(IEnumerable<Camera> cameras)
+        {
+            foreach (Camera camera in cameras) Add(camera);
+            if (tiles.Count > 0) Present();
+        }
+
+        void Add(Camera camera)
+        {
+            VideoTile tile = tiles.Find(t => t.Camera.Id == camera.Id);
+            if (tile != null)
             {
-                SwitchTo(wanted);
-                return;
+                tile.Again();
             }
-            camera = wanted;
-            deadline = Detector.Now + Settings.Seconds * 1000L;
+            else
+            {
+                tile = spare.Count > 0 ? spare.Pop() : NewTile();
+                tiles.Add(tile);
+                tile.Open(camera);
+                if (tiles.Count > 1) Log.Write("Video: se suma la camara " + camera.Id + ", " + tiles.Count + " a la vez");
+            }
+            tile.Deadline = Detector.Now + Settings.Seconds * 1000L;
+        }
+
+        VideoTile NewTile()
+        {
+            VideoTile tile = new VideoTile();
+            foreach (Control c in tile.Handles)
+            {
+                c.MouseDown += OnPress;
+                c.MouseMove += OnDrag;
+                c.MouseUp += OnRelease;
+                c.Cursor = Cursors.SizeAll;
+            }
+            grid.Controls.Add(tile);
+            return tile;
+        }
+
+        void Remove(VideoTile tile)
+        {
+            tiles.Remove(tile);
+            tile.CloseVideo();
+            spare.Push(tile);
+        }
+
+        void Present()
+        {
+            Arrange();
             Power.KeepDisplayOn(true);
-            if (!Visible)
+            if (Visible) return;
+            shownAt = Detector.Now;
+            Place();
+            Show();
+            Power.WakeDisplay();
+            timer.Start();
+            ShowButton();
+        }
+
+        /// <summary>Entre todas llenan la ventana, que no cambia de tamano.</summary>
+        void Arrange()
+        {
+            if (tiles.Count == 0) return;
+            Rectangle[] cells = Grid.Cells(grid.ClientSize.Width, grid.ClientSize.Height, tiles.Count);
+            for (int i = 0; i < cells.Length; i++)
             {
-                Place();
-                Show();
-                Power.WakeDisplay();
-                timer.Start();
+                tiles[i].Bounds = cells[i];
+                tiles[i].ShowTitle(cells.Length > 1);
             }
-            if (player == IntPtr.Zero && retryAt < 0) Connect();
         }
 
-        void SwitchTo(Camera next)
-        {
-            Log.Write("Video: se pasa a la camara " + next.Id);
-            camera = next;
-            ForgetWaiting();
-            deadline = Detector.Now + Settings.Seconds * 1000L;
-            Connect();
-        }
-
-        /// <summary>Acorta un nombre largo para que "Ver" siempre quepa en una linea.</summary>
-        void FitOther()
-        {
-            if (waiting == null) return;
-            string name = waiting.DisplayName, text = Texts.Format("other_alert", name);
-            int room = ClientSize.Width - 2 * Grip - 12;
-            while (name.Length > 1 && TextRenderer.MeasureText(text, other.Font).Width > room)
-            {
-                name = name.Substring(0, name.Length - 1);
-                text = Texts.Format("other_alert", name.TrimEnd() + "…");
-            }
-            other.Text = text;
-        }
-
-        void ForgetWaiting()
-        {
-            waiting = null;
-            other.Visible = false;
-        }
-
-        /// <summary>Ajustes nuevos. Si se elimino la camara que se esta viendo, se cierra.</summary>
+        /// <summary>Ajustes nuevos. Las camaras eliminadas dejan de verse.</summary>
         public void Use(Settings settings)
         {
             Settings = settings;
-            if (waiting != null && (waiting = settings.Find(waiting.Id)) == null) ForgetWaiting();
-            if (camera != null && (camera = settings.Find(camera.Id)) == null) HideVideo();
+            if (tiles.Count == 0) return;
+            foreach (VideoTile tile in tiles.ToArray())
+            {
+                Camera camera = settings.Find(tile.Camera.Id);
+                if (camera == null) Remove(tile);
+                else tile.Use(camera);
+            }
+            if (tiles.Count == 0) HideVideo();
+            else Arrange();
         }
 
         /// <summary>Cambiaron los ajustes de posicion: si se esta viendo, se mueve ya.</summary>
         public void Replace()
         {
-            if (Visible && !dragging) Place();
+            if (Visible && !dragging && !fullChosen) Place();
         }
 
         public void HideVideo()
         {
             if (!Visible) return;
             timer.Stop();
-            ReleasePlayer();
-            retryAt = -1;
-            ForgetWaiting();
+            foreach (VideoTile tile in tiles.ToArray()) Remove(tile);
+            expand.Visible = false;
+            fullChosen = false;
+            before = Rectangle.Empty;
             pressed = false;
             dragging = false;
             Hide();
@@ -204,13 +209,14 @@ namespace Asomate
                 ?? Screen.PrimaryScreen;
             Rectangle work = screen.WorkingArea;
             string position = Settings.Position;
-            fullScreen = position == "full";
-            Padding = fullScreen ? Padding.Empty : new Padding(Grip);
-            if (fullScreen)
+            if (position == "full" && !fullChosen)
             {
-                Bounds = screen.Bounds;
+                Fill(screen);
                 return;
             }
+            SetFull(false);
+            // Se abrio en pantalla completa y se redujo con el boton.
+            if (position == "full") position = "center";
             if (position == "saved")
             {
                 Rectangle saved;
@@ -232,6 +238,47 @@ namespace Asomate
                 : position == "center" ? work.Top + (work.Height - height) / 2
                 : work.Bottom - height - Gap;
             Bounds = new Rectangle(left, top, width, height);
+        }
+
+        void Fill(Screen screen)
+        {
+            SetFull(true);
+            Bounds = screen.Bounds;
+        }
+
+        void SetFull(bool full)
+        {
+            fullScreen = full;
+            Padding = full ? Padding.Empty : new Padding(Grip);
+        }
+
+        /// <summary>Se extiende a toda la pantalla en la que esta, o vuelve al tamano de antes.</summary>
+        void ToggleFull()
+        {
+            fullChosen = true;
+            if (!fullScreen)
+            {
+                before = Bounds;
+                Fill(Screen.FromRectangle(Bounds));
+            }
+            else if (before.IsEmpty)
+            {
+                Place();
+            }
+            else
+            {
+                SetFull(false);
+                Bounds = before;
+            }
+            ShowButton();
+        }
+
+        void ShowButton()
+        {
+            int edge = fullScreen ? 0 : Grip;
+            expand.Location = new Point(ClientSize.Width - expand.Width - edge, edge);
+            expand.SetExpanded(fullScreen);
+            expand.Visible = Detector.Now - shownAt < ButtonMs || Bounds.Contains(Cursor.Position);
         }
 
         static bool IsVisibleSomewhere(Rectangle r)
@@ -336,123 +383,26 @@ namespace Asomate
         void Tick()
         {
             long now = Detector.Now;
-            if (now >= deadline && !pressed)
+            if (!pressed)
             {
-                if (waiting != null)
+                VideoTile[] over = tiles.Where(t => now >= t.Deadline).ToArray();
+                if (over.Length == tiles.Count)
                 {
-                    SwitchTo(waiting);
+                    Log.Write("Tiempo cumplido");
+                    HideVideo();
                     return;
                 }
-                Log.Write("Tiempo cumplido");
-                HideVideo();
-                return;
+                foreach (VideoTile tile in over) Remove(tile);
+                // Las que siguen ocupan el lugar que quedo libre.
+                if (over.Length > 0) Arrange();
             }
-            if (retryAt >= 0)
-            {
-                if (now >= retryAt) Connect();
-                return;
-            }
-            if (player == IntPtr.Zero) return;
-            int state = Vlc.State(player);
-            if (state == Vlc.Playing && !pictureShown && Vlc.HasPicture(player))
-            {
-                pictureShown = true;
-                status.Visible = false;
-                Log.Write("Video en pantalla");
-            }
-            else if (state == Vlc.Error || state == Vlc.Ended || state == Vlc.Stopped
-                    || (!pictureShown && now - openedAt > OpeningLimitMs))
-            {
-                Log.Write("Error de video: estado " + state);
-                bool insecure = relay != null && relay.Insecure;
-                if (insecure) Log.Write("Se pidio la clave sin proteccion: no se envio");
-                // Si ya se vio el video la clave sirve: solo caduco la conexion.
-                bool rejected = relay != null && relay.Rejected && !pictureShown;
-                ShowStatus(insecure ? "video_insecure" : rejected ? "video_rejected" : "video_retrying");
-                ReleasePlayer();
-                // Con la clave mala no se insiste: la camara podria bloquear el acceso.
-                if (rejected) Log.Write("Video: usuario o clave rechazados, no se reintenta");
-                else retryAt = now + RetryMs;
-            }
-        }
-
-        void Connect()
-        {
-            ReleasePlayer();
-            retryAt = -1;
-            pictureShown = false;
-            if (!Vlc.Load())
-            {
-                ShowStatus("vlc_missing");
-                return;
-            }
-            try
-            {
-                relay = camera.OpenVideo();
-            }
-            catch (Exception e)
-            {
-                Log.Write("Video: " + e.GetType().Name);
-                ShowStatus("video_retrying");
-                retryAt = Detector.Now + RetryMs;
-                return;
-            }
-            if (relay == null)
-            {
-                ShowStatus("not_configured");
-                return;
-            }
-            ShowStatus("video_connecting");
-            player = Vlc.Play(relay.Url, surface.Handle);
-            openedAt = Detector.Now;
-            if (player == IntPtr.Zero) retryAt = openedAt + RetryMs;
-        }
-
-        void ReleasePlayer()
-        {
-            RtspRelay oldRelay = relay;
-            relay = null;
-            if (player == IntPtr.Zero)
-            {
-                if (oldRelay != null) oldRelay.Dispose();
-                return;
-            }
-            IntPtr old = player;
-            player = IntPtr.Zero;
-            pictureShown = false;
-            // Detener una camara puede tardar un poco; no debe congelar la ventana.
-            ThreadPool.QueueUserWorkItem(_ =>
-            {
-                Vlc.Release(old);
-                if (oldRelay != null) oldRelay.Dispose();
-            });
-            surface.Invalidate();
-        }
-
-        void ShowStatus(string key)
-        {
-            status.Text = Texts.Get(key);
-            status.Visible = true;
-            CenterStatus();
-        }
-
-        void CenterStatus()
-        {
-            status.MaximumSize = new Size(ClientSize.Width - 2 * Grip, 0);
-            status.Location = new Point(Math.Max(0, (ClientSize.Width - status.Width) / 2),
-                Math.Max(0, (ClientSize.Height - status.Height) / 2));
+            foreach (VideoTile tile in tiles) tile.Tick(now);
+            ShowButton();
         }
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing)
-            {
-                timer.Dispose();
-                if (player != IntPtr.Zero) Vlc.Release(player);
-                player = IntPtr.Zero;
-                if (relay != null) relay.Dispose();
-                relay = null;
-            }
+            if (disposing) timer.Dispose();
             base.Dispose(disposing);
         }
     }

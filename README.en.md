@@ -10,7 +10,8 @@ It is, for example, a good use for an old phone.
 - The Android and Windows apps store the camera password encrypted.
 - No accounts, ads or servers: see [Privacy](PRIVACIDAD.md#english).
 - In Spanish and English.
-- Several cameras at once, camera search on the network and a warning if one loses its connection.
+- Several cameras at once: the picture splits into tiles, one per camera. On Windows, a button makes it full screen.
+- Camera search on the network and a warning if one loses its connection.
 - On Android, also an alert history.
 
 ## Which one do I need?

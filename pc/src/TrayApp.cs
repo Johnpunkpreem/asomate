@@ -148,6 +148,14 @@ namespace Asomate
             video.ShowCamera(camera);
         }
 
+        /// <summary>Todas las que tienen sus datos, esten vigiladas o no.</summary>
+        void ShowAllVideos()
+        {
+            List<Camera> ready = settings.Cameras.FindAll(c => c.IsComplete);
+            foreach (Camera camera in ready) lastShown[camera.Id] = Detector.Now;
+            video.ShowAll(ready);
+        }
+
         /// <summary>Se movio o se cambio el tamano del video: ese lugar queda para las proximas veces.</summary>
         void OnVideoMoved(Rectangle bounds)
         {
@@ -251,6 +259,8 @@ namespace Asomate
             watchItem.DropDownItems.Clear();
             watchItem.Checked = settings.Cameras.Count == 1 && settings.Cameras[0].Enabled;
             if (settings.Cameras.Count < 2) return;
+            showItem.DropDownItems.Add(Texts.Get("menu_all"), null, delegate { ShowAllVideos(); });
+            showItem.DropDownItems.Add(new ToolStripSeparator());
             foreach (Camera camera in settings.Cameras)
             {
                 int id = camera.Id;
