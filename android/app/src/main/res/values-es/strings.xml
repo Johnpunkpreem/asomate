@@ -125,4 +125,6 @@
     <string name="main_camera_title">Cámara principal (las demás salen como icono)</string>
     <string name="corner_shrink">Achicar a icono</string>
     <string name="corner_close">Cerrar</string>
+    <string name="watch_mode">Modo vigilancia</string>
+    <string name="watch_stop">Cerrar vigilancia</string>
 </resources>

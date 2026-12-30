@@ -126,4 +126,6 @@
     <string name="main_camera_title">Hauptkamera (die anderen erscheinen als Symbol)</string>
     <string name="corner_shrink">Zum Symbol verkleinern</string>
     <string name="corner_close">Schließen</string>
+    <string name="watch_mode">Überwachungsmodus</string>
+    <string name="watch_stop">Überwachung beenden</string>
 </resources>

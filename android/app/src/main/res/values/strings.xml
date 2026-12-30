@@ -129,4 +129,6 @@
     <string name="main_camera_title">Main camera (the others appear as an icon)</string>
     <string name="corner_shrink">Shrink to icon</string>
     <string name="corner_close">Close</string>
+    <string name="watch_mode">Watch mode</string>
+    <string name="watch_stop">Stop watching</string>
 </resources>

@@ -11,6 +11,7 @@ import android.content.res.Configuration;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkRequest;
+import android.net.Uri;
 import android.net.wifi.WifiManager;
 import android.os.Handler;
 import android.os.IBinder;
@@ -18,6 +19,7 @@ import android.os.Looper;
 import android.os.PowerManager;
 import android.os.SystemClock;
 import android.util.Log;
+import android.widget.Toast;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -29,6 +31,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /** Escucha los eventos de las camaras activas por la red local, sin pasar por Internet. */
 public class DirectService extends Service {
     private static final String EXTRA_RESTART = "restart";
+    private static final String ACTION_WATCH = "vigilancia";
     private static final String TAG = "CamaraJ7";
     private static final String CHANNEL = "directo";
     private static final String LOST_CHANNEL = "conexion";
@@ -123,13 +126,34 @@ public class DirectService extends Service {
                 .setContentIntent(PendingIntent.getActivity(this, 0,
                         new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE))
                 .setOngoing(true)
+                .addAction(new Notification.Action.Builder(null, text.getString(
+                        Corner.isWatching() ? R.string.watch_stop : R.string.watch_mode),
+                        PendingIntent.getService(this, 1,
+                                new Intent(this, DirectService.class).setAction(ACTION_WATCH),
+                                PendingIntent.FLAG_IMMUTABLE)).build())
                 .build();
         startForeground(1, notification);
+    }
+
+    /** Se pulso el boton de la notificacion. */
+    @SuppressWarnings({"deprecation", "MissingPermission"})
+    private void toggleWatch() {
+        // Recoge la barra de notificaciones, que taparia el video.
+        sendBroadcast(new Intent(Intent.ACTION_CLOSE_SYSTEM_DIALOGS));
+        if (android.provider.Settings.canDrawOverlays(this)) {
+            Corner.toggleWatch(this);
+            return;
+        }
+        Toast.makeText(this, Language.wrap(this).getString(R.string.allow_overlay),
+                Toast.LENGTH_LONG).show();
+        startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:" + getPackageName())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         showNotification();
+        if (intent != null && ACTION_WATCH.equals(intent.getAction())) toggleWatch();
         Map<Integer, Worker> keep = new HashMap<>();
         // Sin intent cuando es Android quien lo vuelve a abrir.
         int restart = intent == null ? 0 : intent.getIntExtra(EXTRA_RESTART, 0);

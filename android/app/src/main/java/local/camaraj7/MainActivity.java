@@ -304,7 +304,7 @@ public class MainActivity extends FormActivity {
         work.setOnCheckedChangeListener((v, on) -> {
             settings.saveWork(on);
             workOptions.setVisibility(on ? View.VISIBLE : View.GONE);
-            if (!on) Corner.closeAll();
+            if (!on) Corner.workOff(this);
             else if (!android.provider.Settings.canDrawOverlays(this)) askOverlay();
         });
     }

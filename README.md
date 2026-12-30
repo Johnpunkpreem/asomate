@@ -16,6 +16,7 @@ Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular vie
 - Varias cámaras a la vez: la imagen se divide en cuadros, uno por cámara. En el celular se ven hasta 4. En Windows, hasta 8 en dos ventanas de 4, y un botón las extiende a toda la pantalla.
 - Búsqueda de cámaras en la red y aviso si una se queda sin conexión.
 - En Android, además, historial de avisos y [modo Trabajo](#modo-trabajo-en-el-celular), para que el video no interrumpa lo que haces.
+- También en Android, [modo vigilancia](#modo-vigilancia-en-el-celular): el video pequeño se queda a la vista hasta que lo cierres.
 
 <img src="imagenes/app-android-es.png" width="360" alt="Pantalla de inicio de Asómate en Android con dos cámaras, Entrada y Patio">
 
@@ -33,6 +34,20 @@ el aviso sale en una esquina, encima de la otra app, y puedes seguir escribiendo
 - Con varias cámaras, eliges la principal, que sale en video. Las demás salen como icono.
 - Con la pantalla apagada o bloqueada, el video se abre completo, como siempre.
 - Necesita el permiso de mostrarse sobre otras apps. Android puede ocultar la ventanita en algunas pantallas del sistema.
+
+## Modo vigilancia en el celular
+
+Para ver una cámara todo el tiempo mientras usas otras apps, sin esperar un aviso. En la notificación fija de Asómate,
+pulsa **Modo vigilancia** (quizá tengas que desplegarla). El video pequeño de la cámara principal se queda en la esquina, sin límite de tiempo.
+
+- Para cerrarlo, toca el video, la X o **Cerrar vigilancia** en la notificación.
+- Si avisa otra cámara, sale como icono al lado.
+- Usa la esquina, el tamaño y la cámara principal del modo Trabajo, aunque ese modo esté apagado.
+- La pantalla no se apaga sola mientras vigilas y gasta más batería: para muchas horas, deja el cargador puesto. Si la apagas con el botón, el video vuelve al desbloquear.
+- Necesita el permiso de mostrarse sobre otras apps y al menos una cámara con su interruptor encendido.
+
+**Android 13 o superior:** al instalar Asómate, permite sus notificaciones. Sin ese permiso no se ven la notificación con este botón
+ni el aviso de cámara sin conexión. Se cambia en los ajustes del teléfono: Aplicaciones → Asómate → Notificaciones.
 
 ## ¿Cuál necesito?
 

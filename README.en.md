@@ -18,6 +18,7 @@ It is, for example, a good use for an old phone.
 - Several cameras at once: the picture splits into tiles, one per camera. The phone shows up to 4. Windows shows up to 8 in two windows of 4, and a button makes them full screen.
 - Camera search on the network and a warning if one loses its connection.
 - On Android, also an alert history and a [Work mode](#work-mode-on-the-phone), so the video does not interrupt what you are doing.
+- Also on Android, a [Watch mode](#watch-mode-on-the-phone): the small video stays in view until you close it.
 
 <img src="imagenes/app-android-en.png" width="360" alt="Asómate home screen on Android with two cameras, Front door and Backyard">
 
@@ -35,6 +36,20 @@ appears in a corner, on top of the other app, and you can keep typing or watchin
 - With several cameras, you choose the main one, which appears as a video. The others appear as an icon.
 - With the screen off or locked, the video opens full screen, as always.
 - It needs the permission to appear on top of other apps. Android may hide the small window on some system screens.
+
+## Watch mode on the phone
+
+To watch a camera all the time while you use other apps, without waiting for an alert. In Asómate's permanent notification,
+tap **Watch mode** (you may have to expand it). The small video of the main camera stays in the corner, with no time limit.
+
+- To close it, tap the video, the X or **Stop watching** in the notification.
+- If another camera has an alert, it appears as an icon next to it.
+- It uses the corner, size and main camera of Work mode, even if that mode is off.
+- The screen does not turn off by itself while you watch, which uses more battery: for many hours, keep the charger plugged in. If you turn it off with the button, the video comes back when you unlock.
+- It needs the permission to appear on top of other apps and at least one camera with its switch on.
+
+**Android 13 or later:** when you install Asómate, allow its notifications. Without that permission you will not see the notification with this button
+or the warning that a camera lost its connection. You can change it in the phone settings: Apps → Asómate → Notifications.
 
 ## Which one do I need?
 

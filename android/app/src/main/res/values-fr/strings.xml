@@ -126,4 +126,6 @@
     <string name="main_camera_title">Caméra principale (les autres s’affichent en icône)</string>
     <string name="corner_shrink">Réduire en icône</string>
     <string name="corner_close">Fermer</string>
+    <string name="watch_mode">Mode Surveillance</string>
+    <string name="watch_stop">Arrêter la surveillance</string>
 </resources>

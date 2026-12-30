@@ -32,6 +32,7 @@ import java.util.Map;
 /**
  * Modo Trabajo: con el telefono en uso, el aviso sale en una esquina, encima de las otras apps.
  * Cada camara es un icono o un video pequeno; tocarlo cambia de uno a otro. Solo una se ve en video.
+ * Modo vigilancia: la camara principal se queda en video, sin tiempo, hasta que se toque.
  * Todo ocurre en el hilo principal.
  */
 final class Corner {
@@ -45,6 +46,15 @@ final class Corner {
     private static final Map<Integer, Long> quietUntil = new HashMap<>();
     /** La ventana abierta, o null. */
     private static Corner open;
+    /** La camara del modo vigilancia, o 0. Sigue puesta aunque la ventana se quite un rato. */
+    private static volatile int watching;
+    /** Al apagar la pantalla el video descansa; vuelve al encenderla y desbloquearla. */
+    private static final BroadcastReceiver screenOn = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent intent) {
+            resume(c.getApplicationContext());
+        }
+    };
 
     private static final class Item {
         int id;
@@ -70,8 +80,11 @@ final class Corner {
 
     /** Solo si alguien usa el telefono; con la pantalla apagada o bloqueada se abre el video completo. */
     static boolean applies(Context context) {
-        return new Settings(context).work()
-                && android.provider.Settings.canDrawOverlays(context)
+        return (watching != 0 || new Settings(context).work()) && inUse(context);
+    }
+
+    private static boolean inUse(Context context) {
+        return android.provider.Settings.canDrawOverlays(context)
                 && context.getSystemService(PowerManager.class).isInteractive()
                 && !context.getSystemService(KeyguardManager.class).isKeyguardLocked();
     }
@@ -91,9 +104,58 @@ final class Corner {
         Context app = context.getApplicationContext();
         handler.post(() -> {
             closeAll();
+            if (watching != 0) {
+                resume(app);
+                return;
+            }
             quietUntil.remove(camera);
             window(app).add(camera, true);
         });
+    }
+
+    static boolean isWatching() { return watching != 0; }
+
+    /** El boton de la notificacion: empieza o termina el modo vigilancia. */
+    static void toggleWatch(Context context) {
+        Context app = context.getApplicationContext();
+        if (watching != 0) {
+            stopWatch(app);
+            return;
+        }
+        int camera = new Settings(app).mainCamera();
+        if (camera == 0) return;
+        watching = camera;
+        Log.i(TAG, "Vigilancia encendida, camara " + camera);
+        IntentFilter filter = new IntentFilter(Intent.ACTION_SCREEN_ON);
+        filter.addAction(Intent.ACTION_USER_PRESENT);
+        app.registerReceiver(screenOn, filter);
+        resume(app);
+        DirectService.sync(app);
+    }
+
+    private static void stopWatch(Context app) {
+        if (watching == 0) return;
+        int camera = watching;
+        watching = 0;
+        Log.i(TAG, "Vigilancia apagada");
+        app.unregisterReceiver(screenOn);
+        if (open != null) {
+            Item item = open.find(camera);
+            if (item != null) open.remove(item);
+            open.draw();
+        }
+        DirectService.sync(app);
+    }
+
+    /** Vuelve a poner el video de la vigilancia, si la hay y se puede ver. */
+    static void resume(Context app) {
+        if (watching != 0 && !CameraActivity.isVisible() && inUse(app)) window(app).watch();
+    }
+
+    /** Se apago el modo Trabajo: la vigilancia no depende de el. */
+    static void workOff(Context context) {
+        closeAll();
+        resume(context.getApplicationContext());
     }
 
     /** Quita todo de la esquina. */
@@ -130,9 +192,24 @@ final class Corner {
             item.tile.again();
         }
         // Si ya estaba se queda como la dejo la persona, y su tiempo vuelve a empezar.
-        item.deadline = SystemClock.elapsedRealtime() + settings.seconds() * 1000L;
+        if (id != watching) item.deadline = SystemClock.elapsedRealtime() + settings.seconds() * 1000L;
         // Redibujar interrumpe un instante el video: solo si algo cambio.
         if (fresh) draw();
+        waitForNext();
+    }
+
+    private void watch() {
+        Item item = find(watching);
+        if (item != null && item.tile != null && item.deadline == Long.MAX_VALUE) return;
+        if (item == null) {
+            item = new Item();
+            item.id = watching;
+            if (items.size() >= CameraActivity.MAX_TILES) remove(soonest());
+            items.add(0, item);
+        }
+        item.deadline = Long.MAX_VALUE;
+        if (item.tile == null) grow(item);
+        draw();
         waitForNext();
     }
 
@@ -148,7 +225,8 @@ final class Corner {
     }
 
     private void grow(Item item) {
-        for (Item other : items) shrink(other);
+        // La vigilancia no se achica: queda junto a la otra.
+        for (Item other : items) if (other.id != watching) shrink(other);
         item.tile = new VideoTile(context, settings, item.id);
         item.tile.setAlone(false);
         item.tile.restartTimer();
@@ -206,6 +284,8 @@ final class Corner {
                 | WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED;
         // El icono no muestra nada privado, y asi no impide las capturas de quien usa el telefono.
         if (video) flags |= WindowManager.LayoutParams.FLAG_SECURE;
+        // Vigilar es mirar sin tocar: la pantalla no debe apagarse sola.
+        if (find(watching) != null) flags |= WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
         WindowManager.LayoutParams params = new WindowManager.LayoutParams(-2, -2,
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, flags,
                 PixelFormat.TRANSLUCENT);
@@ -264,8 +344,14 @@ final class Corner {
         if (old != null) old.removeView(item.tile);
         FrameLayout box = new FrameLayout(context);
         box.addView(item.tile, new FrameLayout.LayoutParams(-1, -1));
-        item.tile.setContentDescription(context.getString(R.string.corner_shrink));
+        boolean watched = item.id == watching;
+        item.tile.setContentDescription(
+                context.getString(watched ? R.string.watch_stop : R.string.corner_shrink));
         item.tile.setOnClickListener(v -> {
+            if (watched) {
+                dismiss(item);
+                return;
+            }
             shrink(item);
             draw();
         });
@@ -276,14 +362,21 @@ final class Corner {
         close.setShadowLayer(6, 0, 0, Color.BLACK);
         close.setGravity(Gravity.CENTER);
         close.setContentDescription(context.getString(R.string.corner_close));
-        close.setOnClickListener(v -> {
-            quietUntil.put(item.id, SystemClock.elapsedRealtime() + settings.seconds() * 1000L);
-            remove(item);
-            draw();
-            waitForNext();
-        });
+        close.setOnClickListener(v -> dismiss(item));
         box.addView(close, new FrameLayout.LayoutParams(dp(44), dp(44), Gravity.TOP | Gravity.RIGHT));
         return box;
+    }
+
+    /** Cerrada a mano: si era la vigilancia, termina. */
+    private void dismiss(Item item) {
+        quietUntil.put(item.id, SystemClock.elapsedRealtime() + settings.seconds() * 1000L);
+        if (item.id == watching) {
+            stopWatch(app);
+        } else {
+            remove(item);
+            draw();
+        }
+        waitForNext();
     }
 
     private String name(Item item) {
@@ -305,7 +398,7 @@ final class Corner {
 
     private void waitForNext() {
         handler.removeCallbacks(expire);
-        if (!items.isEmpty()) {
+        if (!items.isEmpty() && soonest().deadline != Long.MAX_VALUE) {
             handler.postDelayed(expire,
                     Math.max(0, soonest().deadline - SystemClock.elapsedRealtime()));
         }

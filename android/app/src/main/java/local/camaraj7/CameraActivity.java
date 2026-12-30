@@ -188,6 +188,7 @@ public class CameraActivity extends Activity {
         for (VideoTile tile : tiles) tile.stop();
         if (tiles.isEmpty()) finish();
         super.onStop();
+        Corner.resume(getApplicationContext());
     }
 
     @Override
