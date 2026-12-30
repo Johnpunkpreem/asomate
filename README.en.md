@@ -53,6 +53,9 @@ Tested with a Tapo C217 camera. Generic ONVIF cameras are also supported (experi
 camera for its video address. If the camera cannot tell people apart, turn on "Alert on any movement". It has not been tested
 with a real generic camera yet.
 
+> **Independent project.** Asómate is not made, sponsored or endorsed by TP-Link or any other camera maker. Tapo is a trademark
+> of TP-Link and is named here only to show which cameras the app works with. All other trademarks belong to their owners.
+
 ## Which phone to use
 
 The best choice is **an old phone you no longer use**, plugged in and left somewhere visible: every alert turns the screen on

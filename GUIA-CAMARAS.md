@@ -5,6 +5,8 @@
 Asómate se conecta a la cámara por tu red local, y la cámara le pide un usuario y una contraseña propios. Casi nunca
 son los de tu cuenta en la app del fabricante.
 
+> Asómate es un proyecto independiente, sin relación con TP-Link (Tapo) ni con otros fabricantes de cámaras.
+
 ## Webcam de una PC
 
 No hay que escribir nada:
@@ -64,6 +66,8 @@ Cambia según la marca y el modelo. La cámara necesita **ONVIF**; si no lo tien
 
 Asómate connects to the camera over your local network, and the camera asks for its own username and password. They are
 almost never those of your account in the maker's app.
+
+> Asómate is an independent project, not affiliated with TP-Link (Tapo) or any other camera maker.
 
 ### Webcam on a PC
 

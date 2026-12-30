@@ -52,6 +52,10 @@ Probada con una cámara Tapo C217. También admite cámaras genéricas con ONVIF
 sola el puerto y le pide a la cámara la dirección del video. Si la cámara no distingue personas,
 se puede activar "Avisar con cualquier movimiento". Todavía no se ha probado con una genérica real.
 
+> **Proyecto independiente.** Asómate no está hecho, patrocinado ni aprobado por TP-Link ni por ningún otro fabricante de
+> cámaras. Tapo es una marca de TP-Link y aquí solo se nombra para indicar con qué cámaras funciona la app. Las demás marcas
+> pertenecen a sus dueños.
+
 ## Qué celular usar
 
 Lo mejor es **un celular viejo que ya no uses**, enchufado y fijo en un lugar visible: con cada aviso enciende la pantalla y
