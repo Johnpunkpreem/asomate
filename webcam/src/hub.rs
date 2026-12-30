@@ -1,6 +1,7 @@
 //! Lo que comparten los hilos: la ultima imagen, quien esta mirando y los avisos pendientes.
 use crate::frame::Frame;
 use std::collections::VecDeque;
+use std::net::IpAddr;
 use std::sync::mpsc::{sync_channel, Receiver, SyncSender};
 use std::sync::{Arc, Condvar, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
@@ -36,6 +37,9 @@ struct Subscription {
     id: String,
     queue: VecDeque<Event>,
     until: Instant,
+    /// Ultima vez que pregunto si habia avisos.
+    seen: Instant,
+    from: IpAddr,
 }
 
 #[derive(Default)]
@@ -143,7 +147,7 @@ impl Hub {
     }
 
     /// None si ya hay demasiadas.
-    pub fn subscribe(&self, life: Duration) -> Option<String> {
+    pub fn subscribe(&self, from: IpAddr, life: Duration) -> Option<String> {
         let mut events = lock(&self.events);
         let now = Instant::now();
         events.subscriptions.retain(|s| s.until > now);
@@ -155,7 +159,7 @@ impl Hub {
         let queue = [(Kind::Person, events.person), (Kind::Motion, events.motion)]
             .map(|(kind, on)| Event { kind, on, initial: true, at })
             .into();
-        events.subscriptions.push(Subscription { id: id.clone(), queue, until: now + life });
+        events.subscriptions.push(Subscription { id: id.clone(), queue, until: now + life, seen: now, from });
         Some(id)
     }
 
@@ -170,6 +174,16 @@ impl Hub {
         self.happened.notify_all();
     }
 
+    /// Cuantos aparatos estan pendientes de los avisos. Uno que se fue sin despedirse deja de contar.
+    pub fn listeners(&self) -> usize {
+        const GONE: Duration = Duration::from_secs(75);
+        let now = Instant::now();
+        let events = lock(&self.events);
+        let here = events.subscriptions.iter().filter(|s| s.until > now && now - s.seen < GONE);
+        // Al reconectarse, un aparato puede tener por un rato dos suscripciones.
+        here.map(|s| s.from).collect::<std::collections::HashSet<_>>().len()
+    }
+
     /// Espera avisos hasta "wait". None si la suscripcion no existe o vencio.
     pub fn pull(&self, id: &str, wait: Duration, limit: usize) -> Option<Vec<Event>> {
         let end = Instant::now() + wait;
@@ -177,6 +191,7 @@ impl Hub {
         loop {
             let now = Instant::now();
             let s = events.subscriptions.iter_mut().find(|s| s.id == id && s.until > now)?;
+            s.seen = now;
             if !s.queue.is_empty() || now >= end {
                 let n = s.queue.len().min(limit);
                 return Some(s.queue.drain(..n).collect());
@@ -198,7 +213,13 @@ mod tests {
     fn events_reach_each_subscriber_once() {
         let hub = Hub::default();
         let minute = Duration::from_secs(60);
-        let (a, b) = (hub.subscribe(minute).unwrap(), hub.subscribe(minute).unwrap());
+        let home: IpAddr = "192.168.1.5".parse().unwrap();
+        let other: IpAddr = "192.168.1.6".parse().unwrap();
+        let (a, b) = (hub.subscribe(home, minute).unwrap(), hub.subscribe(home, minute).unwrap());
+        assert_eq!(hub.listeners(), 1);
+        let c = hub.subscribe(other, minute).unwrap();
+        assert_eq!(hub.listeners(), 2);
+        hub.unsubscribe(&c);
         let first = hub.pull(&a, Duration::ZERO, 20).unwrap();
         assert!(first.len() == 2 && first.iter().all(|e| e.initial && !e.on));
         hub.set(Kind::Person, true);
@@ -210,9 +231,9 @@ mod tests {
         assert!(hub.pull(&a, Duration::ZERO, 20).unwrap().is_empty());
         hub.unsubscribe(&a);
         assert!(hub.pull(&a, minute, 20).is_none());
-        let late = hub.subscribe(minute).unwrap();
+        let late = hub.subscribe(home, minute).unwrap();
         assert!(hub.pull(&late, minute, 1).unwrap()[0].on);
-        let expired = hub.subscribe(Duration::ZERO).unwrap();
+        let expired = hub.subscribe(home, Duration::ZERO).unwrap();
         assert!(hub.pull(&expired, minute, 1).is_none());
     }
 

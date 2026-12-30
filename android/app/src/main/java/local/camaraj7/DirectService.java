@@ -28,6 +28,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /** Escucha los eventos de las camaras activas por la red local, sin pasar por Internet. */
 public class DirectService extends Service {
+    private static final String EXTRA_RESTART = "restart";
     private static final String TAG = "CamaraJ7";
     private static final String CHANNEL = "directo";
     private static final String LOST_CHANNEL = "conexion";
@@ -63,8 +64,11 @@ public class DirectService extends Service {
     }
 
     /** Arranca o detiene el servicio segun los ajustes guardados. */
-    static void sync(Context context) {
-        Intent intent = new Intent(context, DirectService.class);
+    static void sync(Context context) { sync(context, 0); }
+
+    /** Igual que sync, pero con esa camara empieza de nuevo aunque sus datos sean los mismos. */
+    static void sync(Context context, int restart) {
+        Intent intent = new Intent(context, DirectService.class).putExtra(EXTRA_RESTART, restart);
         if (!new Settings(context).watched().isEmpty()) {
             try {
                 context.startForegroundService(intent);
@@ -127,10 +131,13 @@ public class DirectService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         showNotification();
         Map<Integer, Worker> keep = new HashMap<>();
+        // Sin intent cuando es Android quien lo vuelve a abrir.
+        int restart = intent == null ? 0 : intent.getIntExtra(EXTRA_RESTART, 0);
         for (Camera camera : new Settings(this).watched()) {
             // Si nada cambio, se conserva la conexion que ya funciona.
             Worker worker = workers.get(camera.id);
-            boolean same = worker != null && worker.isAlive() && worker.matches(camera);
+            boolean same = worker != null && worker.isAlive() && worker.matches(camera)
+                    && camera.id != restart;
             keep.put(camera.id, same ? worker : new Worker(camera));
         }
         for (Worker old : workers.values()) {

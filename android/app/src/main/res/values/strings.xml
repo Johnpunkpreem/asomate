@@ -88,6 +88,15 @@
     <string name="search_choose">Choose your camera</string>
     <string name="search_none">No new cameras were found. Check that the camera is on and on the same Wi-Fi. On a Tapo, first create its “Camera account” in the Tapo app.</string>
     <string name="search_no_wifi">Connect to your Wi-Fi first</string>
+    <string name="scan">Scan the webcam QR</string>
+    <string name="scan_help">On the PC, open Asómate Webcam and press “Connect a phone”. Point here at that code.</string>
+    <string name="scan_other">That code is not from Asómate Webcam</string>
+    <string name="scan_no_permission">Without camera permission it cannot scan. You can also add the webcam by hand.</string>
+    <string name="scan_no_camera">The phone’s camera could not be opened</string>
+    <string name="scan_question">Connect “%1$s”?</string>
+    <string name="scan_update_question">Update “%1$s”?</string>
+    <string name="scan_explained">Address: %1$s\nThis phone will show the video when it sees a person.</string>
+    <string name="scan_connect">Connect</string>
     <string name="link_soon">Coming soon</string>
     <string name="no_browser">There is no app to open the link</string>
 </resources>

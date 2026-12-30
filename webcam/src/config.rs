@@ -67,7 +67,7 @@ impl Config {
             .map_err(|m| io::Error::new(io::ErrorKind::InvalidData, m))
     }
 
-    fn parse(text: &str) -> Result<Config, String> {
+    pub fn parse(text: &str) -> Result<Config, String> {
         fn num<T: std::str::FromStr>(key: &str, v: &str) -> Result<T, String> {
             v.parse().map_err(|_| format!("valor no valido en \"{key}\""))
         }

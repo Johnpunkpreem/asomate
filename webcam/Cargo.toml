@@ -1,6 +1,6 @@
 [package]
 name = "asomate-webcam"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
 description = "Convierte una webcam en camara de red con deteccion de personas"
 
@@ -10,6 +10,7 @@ getrandom = "0.4"
 md-5 = "0.11"
 nokhwa = { version = "0.10.11", default-features = false, features = ["input-native"] }
 openh264 = "0.9"
+qrcodegen = "1.8"
 roxmltree = "0.20"
 sha1 = "0.11"
 tract-onnx = { version = "0.23", default-features = false }

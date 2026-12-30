@@ -12,7 +12,8 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
 import android.view.Gravity;
-import android.view.SurfaceView;
+import android.view.OrientationEventListener;
+import android.view.TextureView;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -29,7 +30,11 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.rtsp.RtspMediaSource;
 
-/** Video en vivo a pantalla completa. Se apaga solo; tocar la pantalla lo cierra. */
+/**
+ * Video en vivo a pantalla completa. Se apaga solo; tocar la pantalla lo cierra.
+ * Siempre se ve en horizontal, pero girando el contenido y no la pantalla: en un telefono con Android 11
+ * cada giro de pantalla dejaba memoria ocupada en la interfaz del sistema.
+ */
 @OptIn(markerClass = UnstableApi.class)
 public class CameraActivity extends Activity {
     private static final String TAG = "CamaraJ7";
@@ -55,7 +60,12 @@ public class CameraActivity extends Activity {
     /** La pregunta en curso a una camara de la que no se sabe la direccion del video. */
     private Onvif asking;
     private FrameLayout root;
-    private SurfaceView video;
+    private TextureView video;
+    /** Tapa negra sobre el video mientras no hay imagen nueva. */
+    private View cover;
+    private OrientationEventListener tilt;
+    /** Como esta puesto el telefono, en grados. Se recuerda para abrir ya del lado correcto. */
+    private static volatile int held = OrientationEventListener.ORIENTATION_UNKNOWN;
     private TextView status;
     private ExoPlayer player;
     private VideoSize videoSize = VideoSize.UNKNOWN;
@@ -91,9 +101,12 @@ public class CameraActivity extends Activity {
 
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
-        video = new SurfaceView(this);
-        video.setVisibility(View.INVISIBLE);
+        // TextureView y no SurfaceView, que no se puede girar.
+        video = new TextureView(this);
         root.addView(video, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
+        cover = new View(this);
+        cover.setBackgroundColor(Color.BLACK);
+        root.addView(cover, new FrameLayout.LayoutParams(-1, -1));
         status = new TextView(this);
         status.setTextColor(Color.WHITE);
         status.setTextSize(20);
@@ -117,9 +130,23 @@ public class CameraActivity extends Activity {
                 new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
         corner.setMargins(gap, gap, gap, gap);
         root.addView(other, corner);
-        setContentView(root);
-        // Al encender desde el bloqueo la pantalla puede empezar en vertical y girar despues:
-        // el video se ajusta de nuevo cada vez que cambia el espacio disponible.
+        FrameLayout screen = new FrameLayout(this);
+        screen.setBackgroundColor(Color.BLACK);
+        screen.addView(root, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
+        setContentView(screen);
+        screen.addOnLayoutChangeListener((v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
+            if (r - l != oldR - oldL || b - t != oldB - oldT) handler.post(this::turn);
+        });
+        tilt = new OrientationEventListener(this) {
+            @Override
+            public void onOrientationChanged(int degrees) {
+                // Acostado sobre la mesa no se sabe: se deja como estaba.
+                if (degrees == ORIENTATION_UNKNOWN) return;
+                held = degrees;
+                turn();
+            }
+        };
+        // El video se ajusta de nuevo cada vez que cambia el espacio disponible.
         root.addOnLayoutChangeListener((v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
             if (r - l != oldR - oldL || b - t != oldB - oldT) handler.post(this::fitVideo);
         });
@@ -174,12 +201,14 @@ public class CameraActivity extends Activity {
         super.onStart();
         started = true;
         visible = this;
+        tilt.enable();
         if (timeLeft() > 0) connect();
     }
 
     @Override
     protected void onStop() {
         started = false;
+        tilt.disable();
         if (visible == this) visible = null;
         releasePlayer();
         if (timeLeft() <= 0) finish();
@@ -261,10 +290,14 @@ public class CameraActivity extends Activity {
         player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon()
                 .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true).build());
         player.addListener(new Player.Listener() {
+            private boolean seen;
+
             @Override
             public void onRenderedFirstFrame() {
+                seen = true;
                 Log.i(TAG, "Video en pantalla, camara " + camera.id);
                 showing = true;
+                cover.setVisibility(View.GONE);
                 status.setText("");
             }
 
@@ -277,16 +310,21 @@ public class CameraActivity extends Activity {
             @Override
             public void onPlayerError(PlaybackException error) {
                 Log.w(TAG, "Error de video: " + error.getErrorCodeName());
-                retry();
+                // Si ya se vio el video la clave sirve: solo caduco la conexion.
+                if (!seen && (isRejected(error)
+                        || DirectService.status(cameraId) == R.string.status_rejected)) {
+                    reject();
+                } else {
+                    retry(R.string.video_retrying);
+                }
             }
 
             @Override
             public void onPlaybackStateChanged(int state) {
-                if (state == Player.STATE_ENDED) retry();
+                if (state == Player.STATE_ENDED) retry(R.string.video_retrying);
             }
         });
-        video.setVisibility(View.VISIBLE);
-        player.setVideoSurfaceView(video);
+        player.setVideoTextureView(video);
         player.setMediaSource(new RtspMediaSource.Factory()
                 .setForceUseRtpTcp(true)
                 .setSocketFactory(new SafeSockets(camera.host,
@@ -329,6 +367,24 @@ public class CameraActivity extends Activity {
         }, "direccion").start();
     }
 
+    /** Pone el contenido en horizontal, del lado que este puesto el telefono, sin girar la pantalla. */
+    @SuppressWarnings("deprecation")
+    private void turn() {
+        View screen = (View) root.getParent();
+        int w = screen.getWidth();
+        int h = screen.getHeight();
+        if (w == 0 || h == 0) return;
+        int shown = getWindowManager().getDefaultDisplay().getRotation();
+        int angle = Tilt.content(w > h, shown, held, Math.round(root.getRotation()));
+        root.setRotation(angle);
+        boolean across = angle % 180 != 0;
+        int rootW = across ? h : w;
+        int rootH = across ? w : h;
+        FrameLayout.LayoutParams now = (FrameLayout.LayoutParams) root.getLayoutParams();
+        if (now.width == rootW && now.height == rootH) return;
+        root.setLayoutParams(new FrameLayout.LayoutParams(rootW, rootH, Gravity.CENTER));
+    }
+
     /** Ajusta el video a la pantalla sin deformarlo. */
     private void fitVideo() {
         VideoSize size = videoSize;
@@ -352,10 +408,21 @@ public class CameraActivity extends Activity {
         retry(R.string.video_insecure);
     }
 
-    private void retry() {
-        // Sin poder entrar no se sabe donde esta el video: decir "sin conexion" confundiria.
-        retry(DirectService.status(cameraId) == R.string.status_rejected
-                ? R.string.video_rejected : R.string.video_retrying);
+    /** Media3 solo lo dice en el texto del error: "DESCRIBE 401". */
+    private static boolean isRejected(Throwable error) {
+        for (Throwable e = error; e != null; e = e.getCause()) {
+            if (e.getMessage() != null && e.getMessage().endsWith(" 401")) return true;
+        }
+        return false;
+    }
+
+    /** Con la clave mala no se insiste: la camara podria bloquear el acceso. */
+    private void reject() {
+        Log.w(TAG, "Video: usuario o clave rechazados, no se reintenta");
+        releasePlayer();
+        showing = false;
+        failed = true;
+        status.setText(R.string.video_rejected);
     }
 
     private void retry(int text) {
@@ -376,8 +443,8 @@ public class CameraActivity extends Activity {
         if (player != null) {
             player.release();
             player = null;
-            // Oculto queda en negro, en vez de mostrar la ultima imagen congelada.
-            video.setVisibility(View.INVISIBLE);
+            // Queda en negro, en vez de mostrar la ultima imagen congelada.
+            cover.setVisibility(View.VISIBLE);
         }
     }
 }

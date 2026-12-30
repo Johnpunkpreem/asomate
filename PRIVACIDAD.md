@@ -6,8 +6,10 @@ Asómate no recoge ni envía datos a sus autores ni a terceros. No tiene cuentas
 
 - **Cámaras:** la app se conecta por la red local a las direcciones que escribes. Solo acepta direcciones de red local.
 - **Contraseñas:** las apps de Android y Windows guardan cifradas las claves de tus cámaras.
-- **Clave de la webcam:** el programa de la webcam guarda la suya **sin cifrar** en `ajustes.txt`, porque la necesita para
-  comprobar quién se conecta. La protegen solo los permisos del archivo: no lo compartas ni uses una clave que tengas en otro sitio.
+- **Clave de la webcam:** Asómate Webcam para Windows crea una clave al azar y la guarda cifrada. La versión sin ventana (órdenes y
+  Linux) la guarda **sin cifrar** en `ajustes.txt`: la protegen solo los permisos del archivo, no lo compartas.
+- **Código QR de la webcam:** contiene la dirección y la clave. Se oculta solo a los 3 minutos; no lo compartas ni le tomes fotos.
+- **Cámara del teléfono (Android, opcional):** solo se usa para leer ese código, dentro del teléfono y sin guardar imágenes.
 - **Video:** se muestra en directo y no se graba.
 - **Historial (Android):** los últimos 100 avisos y cortes de conexión (cámara, fecha y hora, sin imágenes) se guardan solo en el
   teléfono. Puedes borrarlos desde la misma pantalla.
@@ -26,8 +28,10 @@ Asómate does not collect or send any data to its authors or to third parties. I
 
 - **Cameras:** the app connects over the local network to the addresses you type. Only local network addresses are accepted.
 - **Passwords:** the Android and Windows apps store your camera passwords encrypted.
-- **Webcam password:** the webcam program stores its own password **unencrypted** in `ajustes.txt`, because it needs it to check
-  who is connecting. Only the file permissions protect it: do not share the file or reuse a password from somewhere else.
+- **Webcam password:** Asómate Webcam for Windows creates a random password and stores it encrypted. The version without a window
+  (command line and Linux) stores it **unencrypted** in `ajustes.txt`: only the file permissions protect it, do not share it.
+- **Webcam QR code:** it contains the address and the password. It hides itself after 3 minutes; do not share or photograph it.
+- **Phone camera (Android, optional):** used only to read that code, inside the phone and without saving images.
 - **Video:** it is shown live and is not recorded.
 - **History (Android):** the last 100 alerts and connection losses (camera, date and time, no images) are kept only on the phone.
   You can clear them from the same screen.

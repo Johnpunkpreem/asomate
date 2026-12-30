@@ -13,6 +13,13 @@ It is, for example, a good use for an old phone.
 - Several cameras at once, camera search on the network and a warning if one loses its connection.
 - On Android, also an alert history.
 
+## No security camera? Asómate Webcam
+
+The cheapest option: a Windows PC and a webcam act as the camera, and an old phone shows the video when someone arrives.
+Step by step: [Asómate Webcam guide](webcam/GUIA.md#english).
+
+## Tested cameras
+
 Tested with a Tapo C217 camera. Generic ONVIF cameras are also supported (experimental): the app finds the port and asks the
 camera for its video address. If the camera cannot tell people apart, turn on "Alert on any movement". It has not been tested
 with a real generic camera yet.
@@ -28,16 +35,20 @@ Each part uses a different language: the apps are Java (Android) and C# (Windows
 | --- | --- |
 | `android/` | App for Android 8.1 or later (Java, Media3) |
 | `pc/` | Program for Windows (C#, .NET Framework 4); needs 64-bit VLC to show the video |
-| `webcam/` | Turns a webcam into a network camera with person detection (Rust; in development) |
+| `webcam/` | Turns a webcam into a network camera with person detection (Rust) |
+| `webcam/ventana/` | Asómate Webcam for Windows: the window and the QR code (C#); it carries the Rust program inside |
 
 ## Building
 
 - **Android:** needs the Android SDK, the Java bundled with Android Studio and Gradle 9.4.1:
   `gradle -p android :app:assembleRelease`
 - **Windows:** `powershell -ExecutionPolicy Bypass -File pc\build.ps1`
-- **Webcam:** needs Rust and a C++ compiler: `cargo build --release --manifest-path webcam/Cargo.toml`
+- **Webcam:** needs Rust and a C++ compiler. With a window, for Windows:
+  `powershell -ExecutionPolicy Bypass -File webcam\compilar-ventana.ps1`. Command line only:
+  `cargo build --release --manifest-path webcam/Cargo.toml`
 
-The webcam version stores its own password unencrypted in `ajustes.txt`: do not share that file.
+The command-line webcam version stores its own password unencrypted in `ajustes.txt`: do not share that file.
+The version with a window stores it encrypted.
 
 The webcam version uses Megvii's YOLOX-nano model (Apache 2.0 license, in `webcam/modelo/`).
 

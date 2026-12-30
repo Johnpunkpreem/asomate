@@ -3,6 +3,7 @@ package local.camaraj7;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
@@ -47,6 +48,9 @@ public class MainActivity extends FormActivity {
         list.setOrientation(LinearLayout.VERTICAL);
         form.addView(list);
         button(R.string.add_camera, v -> EditActivity.open(this, 0));
+        if (getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)) {
+            button(R.string.scan, v -> startActivity(new Intent(this, ScanActivity.class)));
+        }
         button(R.string.history, v -> startActivity(new Intent(this, HistoryActivity.class)));
 
         View gap = new View(this);

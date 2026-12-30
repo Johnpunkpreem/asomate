@@ -9,6 +9,7 @@ mod net;
 mod onvif;
 mod rtsp;
 mod video;
+mod window;
 
 use config::Config;
 use detect::{Detector, Motion, Presence};
@@ -97,7 +98,7 @@ fn run() -> Result<(), String> {
                 address = Ipv4Addr::UNSPECIFIED;
                 command = Some((a.clone(), String::new()));
             }
-            "--listar" | "--iniciar" => command = Some((a.clone(), String::new())),
+            "--listar" | "--iniciar" | "--ventana" => command = Some((a.clone(), String::new())),
             _ => {
                 println!("{HELP}");
                 return Ok(());
@@ -117,8 +118,10 @@ fn run() -> Result<(), String> {
             if new && std::io::stdout().is_terminal() {
                 println!("Primera vez. Usuario: {}   Clave: {}", config.user, config.password);
             }
-            start(config, address)
+            start(config, Some(address))
         }
+        // La usa el programa con ventana (webcam/ventana); no esta en la ayuda.
+        "--ventana" => window::run(video),
         "--listar" => {
             for c in camera::list()? {
                 println!("{c}");
@@ -191,21 +194,33 @@ fn try_out(config: &Config, length: Duration) -> Result<(), String> {
 }
 
 /// Camara de red: un hilo toma imagenes, otro detecta, otro comprime y dos atienden la red.
-fn start(config: Config, address: Ipv4Addr) -> Result<(), String> {
-    let detector = Detector::new().map_err(|e| e.to_string())?;
-    let bind = |port| TcpListener::bind((address, port)).map_err(|e| format!("puerto {port}: {e}"));
+/// Sin direccion no abre la red: solo mira y detecta, para probar desde la ventana.
+fn start(config: Config, address: Option<Ipv4Addr>) -> Result<(), String> {
+    let bind = |port| match address {
+        Some(a) => TcpListener::bind((a, port)).map(Some).map_err(|e| format!("puerto {port}: {e}")),
+        None => Ok(None),
+    };
     let (for_onvif, for_video) = (bind(config.onvif_port)?, bind(config.rtsp_port)?);
+    let detector = Detector::new().map_err(|e| e.to_string())?;
     let config = Arc::new(config);
     let hub = Arc::new(Hub::default());
+    window::watch_hub(&hub);
 
     let (c, h) = (config.clone(), hub.clone());
     std::thread::spawn(move || capture(&c, &h));
     // Al encender el equipo la webcam puede tardar; tambien puede estar desconectada u ocupada.
+    let waiting = Instant::now();
     let first = loop {
         match hub.frame_after(None, Duration::from_secs(20)) {
             Some(f) => break f,
             None => log("Esperando a la webcam; puede estar desconectada o en uso"),
         }
+        if waiting.elapsed() > window::PATIENCE {
+            window::give_up()?;
+        }
+    };
+    let (Some(address), Some(for_onvif), Some(for_video)) = (address, for_onvif, for_video) else {
+        return watch(&config, &hub, &detector);
     };
     let (sps, pps) = video::parameters(&config, first.width, first.height)?;
 
@@ -235,6 +250,7 @@ fn start(config: Config, address: Ipv4Addr) -> Result<(), String> {
     std::thread::spawn(move || net::serve(for_onvif, 32, move |s| device.session(s, &h)));
 
     let shown = if address.is_unspecified() { "esta IP".into() } else { IpAddr::V4(address).to_string() };
+    window::tell("lista", "");
     log(&format!("Lista en {shown}: ONVIF {}, video {}", config.onvif_port, config.rtsp_port));
     watch(&config, &hub, &detector)
 }
@@ -247,6 +263,7 @@ fn capture(config: &Config, hub: &Hub) {
             Err(e) => e,
             Ok(mut cam) => {
                 log(&format!("Webcam: {}", cam.describe()));
+                window::tell("camara", &cam.describe());
                 said.clear();
                 loop {
                     match cam.next() {
@@ -257,6 +274,7 @@ fn capture(config: &Config, hub: &Hub) {
                 }
             }
         };
+        window::tell("sin_camara", &problem);
         if problem != said {
             log(&format!("Webcam sin imagen, reintentando: {problem}"));
             said = problem;
@@ -269,6 +287,7 @@ fn watch(config: &Config, hub: &Hub, detector: &Detector) -> Result<(), String> 
     const LOOK: Duration = Duration::from_millis(200);
     let (mut motion, mut presence) = (Motion::default(), Presence::new(config.threshold));
     let (mut last, mut moved_at, mut looked_at) = (None, None::<Instant>, None::<Instant>);
+    let mut seen = Instant::now();
     loop {
         let begin = Instant::now();
         let frame = hub.frame_after(last, Duration::from_secs(1));
@@ -276,6 +295,7 @@ fn watch(config: &Config, hub: &Hub, detector: &Detector) -> Result<(), String> 
         let mut score = None;
         if let Some(f) = frame {
             last = Some(f.at);
+            seen = now;
             if motion.moved(&f) {
                 moved_at = Some(now);
             }
@@ -286,9 +306,13 @@ fn watch(config: &Config, hub: &Hub, detector: &Detector) -> Result<(), String> 
                 score = Some(detector.person(&f).map_err(|e| e.to_string())?);
             }
         }
+        if now - seen > window::PATIENCE {
+            window::give_up()?;
+        }
         hub.set(Kind::Motion, moved_at.is_some_and(|t| now - t < Duration::from_secs(3)));
         if let Some(there) = presence.update(score, now) {
             hub.set(Kind::Person, there);
+            window::tell("persona", if there { "1" } else { "0" });
             log(if there { "Persona detectada" } else { "Ya no hay nadie" });
         }
         std::thread::sleep(LOOK.saturating_sub(begin.elapsed()));

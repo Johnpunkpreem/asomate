@@ -84,6 +84,15 @@
     <string name="search_choose">Elige tu cámara</string>
     <string name="search_none">No se encontraron cámaras nuevas. Revisa que la cámara esté encendida y en el mismo wifi. En una Tapo, crea antes su “Cuenta de cámara” en la app Tapo.</string>
     <string name="search_no_wifi">Conéctate primero a tu wifi</string>
+    <string name="scan">Escanear QR de la webcam</string>
+    <string name="scan_help">En la PC, abre Asómate Webcam y pulsa “Conectar un celular”. Apunta aquí a ese código.</string>
+    <string name="scan_other">Ese código no es de Asómate Webcam</string>
+    <string name="scan_no_permission">Sin permiso de cámara no se puede escanear. También puedes agregar la webcam a mano.</string>
+    <string name="scan_no_camera">No se pudo abrir la cámara del teléfono</string>
+    <string name="scan_question">¿Conectar “%1$s”?</string>
+    <string name="scan_update_question">¿Actualizar “%1$s”?</string>
+    <string name="scan_explained">Dirección: %1$s\nEste teléfono mostrará el video cuando vea a una persona.</string>
+    <string name="scan_connect">Conectar</string>
     <string name="link_soon">Disponible muy pronto</string>
     <string name="no_browser">No hay una app para abrir el enlace</string>
 </resources>

@@ -83,6 +83,7 @@ namespace Asomate
             { "vlc_missing", new[] { "Falta instalar VLC", "VLC is not installed" } },
             { "video_connecting", new[] { "Conectando…", "Connecting…" } },
             { "video_retrying", new[] { "Sin conexión con la cámara. Reintentando…", "No connection to the camera. Retrying…" } },
+            { "video_rejected", new[] { "La cámara rechazó el usuario o la contraseña.\nRevísalos en los ajustes.", "The camera rejected the username or password.\nCheck them in the settings." } },
             { "video_insecure", new[] { "La cámara pidió la contraseña sin protección.\nNo se envió.", "The camera asked for the password unprotected.\nIt was not sent." } },
             { "menu_show", new[] { "Ver la cámara ahora", "View the camera now" } },
             { "menu_watch", new[] { "Vigilar", "Watch" } },

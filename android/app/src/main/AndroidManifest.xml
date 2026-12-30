@@ -8,6 +8,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <!-- Permite abrir el video cuando la app esta en segundo plano (Android 10+). -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Solo para escanear el QR de Asomate Webcam; se pide en ese momento. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
     <application
         android:allowBackup="false"
@@ -33,6 +37,12 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".ScanActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:screenOrientation="locked" />
+
+        <activity
             android:name=".HistoryActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
@@ -43,10 +53,10 @@
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="singleTask"
-            android:screenOrientation="sensorLandscape"
+            android:screenOrientation="locked"
             android:showWhenLocked="true"
             android:taskAffinity="local.camaraj7.video"
-            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            android:theme="@style/Video"
             android:turnScreenOn="true" />
 
         <service

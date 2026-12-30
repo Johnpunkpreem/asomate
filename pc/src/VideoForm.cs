@@ -366,9 +366,13 @@ namespace Asomate
                 Log.Write("Error de video: estado " + state);
                 bool insecure = relay != null && relay.Insecure;
                 if (insecure) Log.Write("Se pidio la clave sin proteccion: no se envio");
-                ShowStatus(insecure ? "video_insecure" : "video_retrying");
+                // Si ya se vio el video la clave sirve: solo caduco la conexion.
+                bool rejected = relay != null && relay.Rejected && !pictureShown;
+                ShowStatus(insecure ? "video_insecure" : rejected ? "video_rejected" : "video_retrying");
                 ReleasePlayer();
-                retryAt = now + RetryMs;
+                // Con la clave mala no se insiste: la camara podria bloquear el acceso.
+                if (rejected) Log.Write("Video: usuario o clave rechazados, no se reintenta");
+                else retryAt = now + RetryMs;
             }
         }
 

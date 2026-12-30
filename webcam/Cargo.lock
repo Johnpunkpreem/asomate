@@ -25,13 +25,14 @@ checksum = "fb5dfbc6d8d2675589ccbe4d0fd61df2419075625f8c1a62325e718e2b0049f9"
 
 [[package]]
 name = "asomate-webcam"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "base64",
  "getrandom 0.4.4",
  "md-5",
  "nokhwa",
  "openh264",
+ "qrcodegen",
  "roxmltree",
  "sha1",
  "tract-onnx",
@@ -1186,6 +1187,12 @@ name = "pxfm"
 version = "0.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+
+[[package]]
+name = "qrcodegen"
+version = "1.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4339fc7a1021c9c1621d87f5e3505f2805c8c105420ba2f2a4df86814590c142"
 
 [[package]]
 name = "quote"

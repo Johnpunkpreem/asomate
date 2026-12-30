@@ -13,6 +13,13 @@ Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular vie
 - Varias cámaras a la vez, búsqueda de cámaras en la red y aviso si una se queda sin conexión.
 - En Android, además, historial de avisos.
 
+## Sin cámara de vigilancia: Asómate Webcam
+
+Es la opción más barata: una PC con Windows y una webcam hacen de cámara, y un celular viejo muestra el video cuando
+llega alguien. Instrucciones paso a paso: [Guía de Asómate Webcam](webcam/GUIA.md).
+
+## Cámaras probadas
+
 Probada con una cámara Tapo C217. También admite cámaras genéricas con ONVIF (en pruebas): busca
 sola el puerto y le pide a la cámara la dirección del video. Si la cámara no distingue personas,
 se puede activar "Avisar con cualquier movimiento". Todavía no se ha probado con una genérica real.
@@ -28,7 +35,8 @@ Cada parte usa un lenguaje distinto: las apps son Java (Android) y C# (Windows),
 | --- | --- |
 | `android/` | App para Android 8.1 o superior (Java, Media3) |
 | `pc/` | Programa para Windows (C#, .NET Framework 4) |
-| `webcam/` | Convierte una webcam en cámara de red con detección de personas (Rust; en desarrollo) |
+| `webcam/` | Convierte una webcam en cámara de red con detección de personas (Rust) |
+| `webcam/ventana/` | Asómate Webcam para Windows: la ventana y el código QR (C#); lleva dentro el programa de Rust |
 
 ## Compilar para Android
 
@@ -51,7 +59,13 @@ El programa queda en `pc\dist\Asomate.exe`. Para ver el video necesita VLC de 64
 
 ## Compilar la versión para webcam
 
-Requiere Rust y un compilador de C++:
+Requiere Rust y un compilador de C++. El programa con ventana para Windows, un solo archivo, se compila con:
+
+```
+powershell -ExecutionPolicy Bypass -File webcam\compilar-ventana.ps1
+```
+
+Queda en `webcam\dist-ventana\AsomateWebcam.exe`. La versión sin ventana, para usar con órdenes o en Linux:
 
 ```
 cargo build --release --manifest-path webcam/Cargo.toml
@@ -59,7 +73,7 @@ cargo build --release --manifest-path webcam/Cargo.toml
 
 `asomate-webcam --probar 60` prueba la detección en pantalla. `--iniciar` la ofrece solo a este
 equipo y `--red` a toda la red local. La primera vez crea un usuario y una clave al azar,
-que quedan sin cifrar en `ajustes.txt`: no compartas ese archivo.
+que quedan sin cifrar en `ajustes.txt`: no compartas ese archivo. El programa con ventana sí la guarda cifrada.
 Las apps de Asómate la usan como una cámara genérica. `--video ARCHIVO.mjpeg` usa un video grabado
 en lugar de la webcam; se crea con `ffmpeg -i video.mp4 -an -r 15 -s 1280x720 -c:v mjpeg -q:v 4 video.mjpeg`.
 

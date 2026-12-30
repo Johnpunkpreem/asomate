@@ -5,6 +5,7 @@ El código de Asómate usa la licencia [MIT](LICENSE). Lo que sigue es de otros 
 | Parte | Componente | Licencia |
 | --- | --- | --- |
 | Android | AndroidX (Media3 y otras), Guava y Kotlin | Apache 2.0 |
+| Android | ZXing (lee el código QR) | Apache 2.0 |
 | Webcam | Modelo YOLOX-nano, de Megvii | Apache 2.0 ([texto](webcam/modelo/LICENSE-YOLOX.txt)) |
 | Webcam | OpenH264, de Cisco, y su adaptación a Rust, de Ralf Biedert | BSD de 2 cláusulas |
 | Webcam | Demás bibliotecas de Rust (lista exacta en `webcam/Cargo.lock`) | MIT, Apache 2.0, BSD, ISC, Zlib, Unicode y similares |

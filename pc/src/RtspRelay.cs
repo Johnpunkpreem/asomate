@@ -32,6 +32,7 @@ namespace Asomate
         readonly List<TcpClient> open = new List<TcpClient>();
         volatile bool closed;
         volatile bool insecure;
+        volatile bool rejected;
 
         /// <summary>Direccion para VLC: sin clave y con un codigo al azar que otros programas no conocen.</summary>
         public readonly string Url;
@@ -39,6 +40,9 @@ namespace Asomate
 
         /// <summary>Quien contesta pide la clave sin proteccion: no se envio.</summary>
         public bool Insecure { get { return insecure; } }
+
+        /// <summary>La camara no acepto el usuario o la clave.</summary>
+        public bool Rejected { get { return rejected; } }
 
         public RtspRelay(string host, int port, string user, string password, string path)
         {
@@ -100,6 +104,8 @@ namespace Asomate
                 TcpClient client;
                 try { client = listener.AcceptTcpClient(); }
                 catch (Exception) { return; }
+                // VLC prueba otras veces por su cuenta: con la clave mala no llegan a la camara.
+                if (rejected) { client.Close(); continue; }
                 StartThread(delegate
                 {
                     if (!Track(client)) { client.Close(); return; }
@@ -262,6 +268,7 @@ namespace Asomate
                         if (challenge != null) again = true;
                         else relay.insecure = true;
                     }
+                    else if (code == 401) relay.rejected = true;
                 }
                 if (again)
                 {
