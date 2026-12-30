@@ -153,7 +153,8 @@ public class MainActivity extends FormActivity {
         for (Camera camera : cameras) list.addView(row(camera));
         if (cameras.size() > 1) {
             Button all = new Button(this);
-            all.setText(R.string.view_all);
+            all.setText(cameras.size() > CameraActivity.MAX_TILES
+                    ? getString(R.string.view_first, CameraActivity.MAX_TILES) : getString(R.string.view_all));
             paint(all, GRAY);
             all.setOnClickListener(v -> viewAll());
             list.addView(all);
@@ -168,7 +169,7 @@ public class MainActivity extends FormActivity {
 
     private void viewAll() {
         List<Camera> cameras = settings.cameras();
-        int[] ids = new int[cameras.size()];
+        int[] ids = new int[Math.min(cameras.size(), CameraActivity.MAX_TILES)];
         for (int i = 0; i < ids.length; i++) ids[i] = cameras.get(i).id;
         CameraActivity.show(this, ids);
     }

@@ -58,6 +58,7 @@
     <string name="tapo_option">Usar también los avisos de la app Tapo</string>
     <string name="same_address">Ya hay una cámara con esa dirección IP</string>
     <string name="view_all">Ver todas a la vez</string>
+    <string name="view_first">Ver las primeras %1$d</string>
     <string name="status_paused">apagada (datos guardados)</string>
     <string name="same_question">¿Sigue siendo “%1$s”?</string>
     <string name="same_explained">Cambiaste la dirección o el usuario. Si es otra cámara, agrégala aparte y “%1$s” quedará como estaba.</string>

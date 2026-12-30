@@ -27,6 +27,8 @@ import java.util.List;
 public class CameraActivity extends Activity {
     private static final String TAG = "CamaraJ7";
     private static final String EXTRA_IDS = "camaras";
+    /** Las que se ven a la vez, como en cada ventana de la PC. */
+    static final int MAX_TILES = 4;
 
     /** La pantalla de video abierta y visible, o null. */
     private static volatile CameraActivity visible;
@@ -114,7 +116,8 @@ public class CameraActivity extends Activity {
             }
             tile = new VideoTile(this, settings, id);
             tile.restartTimer();
-            tiles.add(tile);
+            int place = tiles.size() < MAX_TILES ? tiles.size() : removeNext();
+            tiles.add(place, tile);
             root.addView(tile);
             if (tiles.size() > 1) {
                 Log.i(TAG, "Se suma la camara " + id + ", " + tiles.size() + " a la vez");
@@ -125,6 +128,19 @@ public class CameraActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setBacklight(true);
         waitForNext();
+    }
+
+    /** Con la pantalla llena, la nueva ocupa el lugar de la que iba a cerrarse antes. */
+    private int removeNext() {
+        int next = 0;
+        for (int i = 1; i < tiles.size(); i++) {
+            if (tiles.get(i).timeLeft() < tiles.get(next).timeLeft()) next = i;
+        }
+        VideoTile tile = tiles.remove(next);
+        Log.i(TAG, "Pantalla llena, sale la camara " + tile.cameraId);
+        tile.stop();
+        root.removeView(tile);
+        return next;
     }
 
     private VideoTile find(int id) {

@@ -12,7 +12,7 @@ Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular vie
 - Las apps de Android y Windows guardan cifrada la clave de la cámara.
 - Sin cuentas, anuncios ni servidores: ver [Privacidad](PRIVACIDAD.md).
 - En español e inglés.
-- Varias cámaras a la vez: la imagen se divide en cuadros, uno por cámara. En Windows se ven hasta 8 en dos ventanas de 4, y un botón las extiende a toda la pantalla.
+- Varias cámaras a la vez: la imagen se divide en cuadros, uno por cámara. En el celular se ven hasta 4. En Windows, hasta 8 en dos ventanas de 4, y un botón las extiende a toda la pantalla.
 - Búsqueda de cámaras en la red y aviso si una se queda sin conexión.
 - En Android, además, historial de avisos.
 
