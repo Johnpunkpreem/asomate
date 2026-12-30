@@ -44,6 +44,36 @@ se puede activar "Avisar con cualquier movimiento". Todavía no se ha probado co
 ¿Buscas la primera versión, pensada solo para cámaras Tapo? Está en la etiqueta
 [`solo-tapo-1.6.1`](https://github.com/Johnpunkpreem/asomate/tree/solo-tapo-1.6.1).
 
+## Qué celular usar
+
+Lo mejor es **un celular viejo que ya no uses**, enchufado y fijo en un lugar visible: con cada aviso enciende la pantalla y
+muestra el video, algo molesto en el celular de todos los días. No uses uno con la batería hinchada.
+
+Asómate se prueba en un celular modesto, un Samsung Galaxy J7 de 2015:
+
+| | |
+| --- | --- |
+| Modelo | Galaxy J7 2015 (SM-J700M) |
+| Sistema | Android 11 (crDroid 7.39, instalado aparte; no es el de fábrica) |
+| Memoria RAM | 1,5 GB |
+| Procesador | 1,5 GHz |
+| Pantalla | 1280x720 |
+
+- El video suele aparecer entre medio segundo y dos segundos después del aviso.
+- Con dos cámaras a la vez se ve fluido, a unas 14 imágenes por segundo cada una, y la app usa unos 40 MB de memoria.
+
+Uno más potente debería ir igual o mejor, aunque todavía no se ha probado en otros celulares reales. Necesita Android 8.1 o
+superior: un J7 de 2015 con su sistema de fábrica no sirve. Quita también el ahorro de batería para Asómate; si no,
+algunos celulares la cierran.
+
+## Varias cámaras: qué PC hace falta
+
+Cuantas más cámaras se ven a la vez, más trabajan la PC y la red. En una PC potente, ocho cámaras simuladas (1280x720, 15 imágenes
+por segundo) usaron cerca del 22 % de un núcleo del procesador, unos 520 MB de memoria y parte de la tarjeta gráfica.
+
+**En una PC modesta o con cámaras de más resolución el consumo puede ser bastante mayor**, y todavía no se ha medido.
+Antes de usarlo en un negocio, pruébalo en esa PC con todas las cámaras abiertas. Si va lento, quita "Alta calidad" en cada cámara.
+
 ## Carpetas
 
 Cada parte usa un lenguaje distinto: las apps son Java (Android) y C# (Windows), y la de la webcam es Rust.

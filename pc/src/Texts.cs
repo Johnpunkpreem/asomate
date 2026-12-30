@@ -59,7 +59,7 @@ namespace Asomate
             { "show_password", new[] { "Mostrar lo que escribo", "Show what I type" } },
             { "host_label", new[] { "Dirección IP de la cámara", "Camera IP address" } },
             { "seconds_label", new[] { "Segundos de video por aviso", "Seconds of video per alert" } },
-            { "high_quality", new[] { "Alta calidad", "High quality" } },
+            { "high_quality", new[] { "Alta calidad (varias a la vez pueden ir lento)", "High quality (several at once may be slow)" } },
             { "motion_option", new[] { "Avisar con cualquier movimiento, no solo personas", "Alert on any movement, not only people" } },
             { "position_label", new[] { "Dónde aparece el video", "Where the video appears" } },
             { "pos_br", new[] { "Esquina inferior derecha", "Bottom right corner" } },

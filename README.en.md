@@ -44,6 +44,35 @@ with a real generic camera yet.
 Looking for the first version, made only for Tapo cameras? It is in the
 [`solo-tapo-1.6.1`](https://github.com/Johnpunkpreem/asomate/tree/solo-tapo-1.6.1) tag (in Spanish).
 
+## Which phone to use
+
+The best choice is **an old phone you no longer use**, plugged in and left somewhere visible: every alert turns the screen on
+and shows the video, which is annoying on your everyday phone. Do not use one with a swollen battery.
+
+Asómate is tested on a modest phone, a 2015 Samsung Galaxy J7:
+
+| | |
+| --- | --- |
+| Model | Galaxy J7 2015 (SM-J700M) |
+| System | Android 11 (crDroid 7.39, installed separately; not the factory one) |
+| RAM | 1.5 GB |
+| Processor | 1.5 GHz |
+| Screen | 1280x720 |
+
+- The video usually appears between half a second and two seconds after the alert.
+- With two cameras at once it runs smoothly, at about 14 frames per second each, and the app uses about 40 MB of memory.
+
+A more powerful phone should do as well or better, although no other real phones have been tested yet. It needs Android 8.1 or
+later: a 2015 J7 with its factory system will not work. Also turn off battery saving for Asómate; otherwise some phones close it.
+
+## Several cameras: what PC you need
+
+The more cameras are shown at once, the harder the PC and the network work. On a powerful PC, eight simulated cameras (1280x720,
+15 frames per second) used about 22% of one processor core, some 520 MB of memory and part of the graphics card.
+
+**On a modest PC, or with higher-resolution cameras, it can use quite a lot more**, and that has not been measured yet.
+Before using it in a business, try it on that PC with every camera open. If it is slow, turn off "High quality" on each camera.
+
 ## Folders
 
 Each part uses a different language: the apps are Java (Android) and C# (Windows), and the webcam part is Rust.

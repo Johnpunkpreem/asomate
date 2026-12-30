@@ -15,7 +15,8 @@ La webcam **azul** (Asómate Webcam) va en la PC que hace de cámara; el persona
 
 - Una PC con Windows 10 u 11 de 64 bits, encendida mientras quieras vigilar.
 - Una webcam, por USB o la del portátil.
-- Un celular con Android 8.1 o superior, en el mismo wifi que la PC. Puede ser uno viejo.
+- Un celular con Android 8.1 o superior, en el mismo wifi que la PC. Mejor uno viejo que ya no uses:
+  [en cuál se ha probado](../README.md#qué-celular-usar).
 
 ## Primera vez
 
@@ -70,6 +71,7 @@ Turns a Windows PC and a webcam into a security camera. When it sees a person, y
 the live video. No accounts, no fees and no Internet.
 
 **You need** a 64-bit Windows 10 or 11 PC that stays on, a webcam, and a phone with Android 8.1 or later on the same Wi-Fi.
+An old phone you no longer use is best: [which one it was tested on](../README.en.md#which-phone-to-use).
 
 1. **On the PC**, save `AsomateWebcam.exe` in a permanent folder and open it. Windows may warn about an unknown publisher:
    the program is not signed.
