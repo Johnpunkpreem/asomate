@@ -16,6 +16,7 @@ namespace Asomate
     {
         /// <summary>El boton de pantalla completa se ve al abrir, y despues solo con el mouse encima.</summary>
         const long ButtonMs = 4000;
+        public const int MaxTiles = 4;
         const int Gap = 12;
         // Marco de los bordes para cambiar el tamano con el mouse.
         const int Grip = 6;
@@ -41,6 +42,11 @@ namespace Asomate
         Point startLocation;
 
         public Settings Settings { get; private set; }
+
+        /// <summary>La otra ventana de video.</summary>
+        public VideoForm Other;
+        /// <summary>La que se abre cuando la primera esta llena; tiene su propio lugar guardado.</summary>
+        public bool IsSecond;
 
         /// <summary>El usuario dejo el video en otro lugar o con otro tamano.</summary>
         public event Action<Rectangle> BoundsChosen;
@@ -98,11 +104,27 @@ namespace Asomate
             Present();
         }
 
-        /// <summary>Todas a la vez, cada una en su cuadro.</summary>
-        public void ShowAll(IEnumerable<Camera> cameras)
+        public bool IsFull { get { return tiles.Count >= MaxTiles; } }
+
+        /// <summary>Cuando se cumple el tiempo de la primera que se ira.</summary>
+        public long NextDeadline { get { return tiles.Min(t => t.Deadline); } }
+
+        public bool Shows(int id)
         {
-            foreach (Camera camera in cameras) Add(camera);
-            if (tiles.Count > 0) Present();
+            return tiles.Exists(t => t.Camera.Id == id);
+        }
+
+        /// <summary>Quita la que iba a cerrarse antes, para hacer lugar a otra.</summary>
+        public void RemoveNext()
+        {
+            Remove(tiles.OrderBy(t => t.Deadline).First());
+        }
+
+        public void KeepOnly(Camera[] cameras)
+        {
+            foreach (VideoTile tile in tiles.ToArray()) if (!cameras.Any(c => c.Id == tile.Camera.Id)) Remove(tile);
+            if (tiles.Count == 0) HideVideo();
+            else Arrange();
         }
 
         void Add(Camera camera)
@@ -200,13 +222,18 @@ namespace Asomate
             pressed = false;
             dragging = false;
             Hide();
-            Power.KeepDisplayOn(false);
+            Power.KeepDisplayOn(Other.Visible);
         }
 
         void Place()
         {
             Screen screen = Screen.AllScreens.FirstOrDefault(s => s.DeviceName == Settings.Monitor)
                 ?? Screen.PrimaryScreen;
+            if (IsSecond)
+            {
+                PlaceSecond(screen);
+                return;
+            }
             Rectangle work = screen.WorkingArea;
             string position = Settings.Position;
             if (position == "full" && !fullChosen)
@@ -239,6 +266,42 @@ namespace Asomate
                 : work.Bottom - height - Gap;
             Bounds = new Rectangle(left, top, width, height);
         }
+
+        /// <summary>Donde la dejo el usuario o, si no, en la esquina de enfrente de la primera.</summary>
+        void PlaceSecond(Screen screen)
+        {
+            Rectangle bounds;
+            if (Settings.Position == "full" && !fullChosen)
+            {
+                Screen free = Screen.AllScreens.FirstOrDefault(s => s.DeviceName != screen.DeviceName);
+                if (free != null)
+                {
+                    Fill(free);
+                    return;
+                }
+            }
+            SetFull(false);
+            if (TryParse(Settings.SecondBounds, out bounds) && IsVisibleSomewhere(bounds))
+            {
+                Bounds = bounds;
+                return;
+            }
+            Rectangle taken = Other.NormalBounds;
+            Rectangle work = Screen.FromRectangle(taken).WorkingArea;
+            int width = Math.Min(taken.Width, work.Width / 2 - Gap), height = Math.Min(taken.Height, work.Height / 2 - Gap);
+            if (taken.Width >= work.Width) { width = Math.Max(MinimumSize.Width, work.Width * 2 / 5); height = width * 9 / 16; }
+            int left = work.Left + Gap, right = work.Right - width - Gap, top = work.Top + Gap, bottom = work.Bottom - height - Gap;
+            bool onRight = taken.Left + taken.Width / 2 >= work.Left + work.Width / 2;
+            bool below = taken.Top + taken.Height / 2 >= work.Top + work.Height / 2;
+            // La de enfrente a la misma altura; si se encima, la que menos tape.
+            Bounds = new[] { new Point(onRight ? left : right, below ? bottom : top), new Point(onRight ? left : right, below ? top : bottom),
+                    new Point(onRight ? right : left, below ? top : bottom), new Point(onRight ? right : left, below ? bottom : top) }
+                .Select(p => new Rectangle(p, new Size(width, height)))
+                .OrderBy(r => { Rectangle o = Rectangle.Intersect(r, taken); return (long)o.Width * o.Height; }).First();
+        }
+
+        /// <summary>Su lugar sin contar la pantalla completa del boton.</summary>
+        Rectangle NormalBounds { get { return fullScreen && !before.IsEmpty ? before : Bounds; } }
 
         void Fill(Screen screen)
         {

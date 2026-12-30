@@ -99,6 +99,7 @@ namespace Asomate
             { "video_insecure", new[] { "La cámara pidió la contraseña sin protección.\nNo se envió.", "The camera asked for the password unprotected.\nIt was not sent." } },
             { "menu_show", new[] { "Ver la cámara ahora", "View the camera now" } },
             { "menu_all", new[] { "Todas", "All" } },
+            { "menu_first", new[] { "Las primeras {0}", "The first {0}" } },
             { "menu_watch", new[] { "Vigilar", "Watch" } },
             { "menu_settings", new[] { "Ajustes…", "Settings…" } },
             { "menu_exit", new[] { "Salir", "Exit" } },

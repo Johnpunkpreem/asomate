@@ -24,6 +24,8 @@ namespace Asomate
         public string Monitor = "";
         /// <summary>"x,y,ancho,alto" del ultimo lugar donde se dejo el video.</summary>
         public string SavedBounds = "";
+        /// <summary>Lo mismo para la segunda ventana; vacio = la esquina de enfrente.</summary>
+        public string SecondBounds = "";
         public bool StartWithWindows = true;
         public int Seconds = 90;
 
@@ -97,6 +99,7 @@ namespace Asomate
                 s.Position = Text(x, "position", old);
                 s.Monitor = Text(x, "monitor", s.Monitor);
                 s.SavedBounds = Text(x, "bounds", s.SavedBounds);
+                s.SecondBounds = Text(x, "bounds2", s.SecondBounds);
                 s.StartWithWindows = Text(x, "startup", "true") == "true";
                 int seconds;
                 if (int.TryParse(Text(x, "seconds", "90"), out seconds)) s.Seconds = seconds;
@@ -126,6 +129,7 @@ namespace Asomate
                 new XElement("position", Position),
                 new XElement("monitor", Monitor),
                 new XElement("bounds", SavedBounds),
+                new XElement("bounds2", SecondBounds),
                 new XElement("startup", StartWithWindows ? "true" : "false"),
                 new XElement("seconds", Seconds));
             // Se escribe aparte y se reemplaza, para no dejar el archivo a medias.

@@ -24,7 +24,7 @@ namespace Asomate
         readonly ToolStripMenuItem watchItem = new ToolStripMenuItem();
         readonly ToolStripMenuItem settingsItem = new ToolStripMenuItem();
         readonly ToolStripMenuItem exitItem = new ToolStripMenuItem();
-        readonly VideoForm video = new VideoForm();
+        readonly VideoWindows video = new VideoWindows();
         readonly System.Windows.Forms.Timer statusTimer = new System.Windows.Forms.Timer();
         readonly RegisteredWaitHandle showWait;
         Settings settings;
@@ -38,8 +38,6 @@ namespace Asomate
             this.settings = settings;
             video.Use(settings);
             video.BoundsChosen += OnVideoMoved;
-            // Crea la ventana ya, para poder recibir avisos de otros hilos.
-            IntPtr unused = video.Handle;
 
             // El dibujo pequeno es mas simple: el grande, encogido, seria una mancha.
             tray.Icon = new Icon(AppIcon, SystemInformation.SmallIconSize);
@@ -112,6 +110,8 @@ namespace Asomate
 
         public bool Save(Settings next)
         {
+            // Otra posicion elegida en los ajustes: la segunda ventana vuelve a la esquina de enfrente.
+            if (next.Position != settings.Position) next.SecondBounds = "";
             try
             {
                 next.Save();
@@ -157,13 +157,20 @@ namespace Asomate
         }
 
         /// <summary>Se movio o se cambio el tamano del video: ese lugar queda para las proximas veces.</summary>
-        void OnVideoMoved(Rectangle bounds)
+        void OnVideoMoved(Rectangle bounds, bool second)
         {
             Settings next = settings.Copy();
-            next.Position = "saved";
-            next.SavedBounds = VideoForm.Format(bounds);
-            Screen screen = Screen.FromRectangle(bounds);
-            next.Monitor = screen.Primary ? "" : screen.DeviceName;
+            if (second)
+            {
+                next.SecondBounds = VideoForm.Format(bounds);
+            }
+            else
+            {
+                next.Position = "saved";
+                next.SavedBounds = VideoForm.Format(bounds);
+                Screen screen = Screen.FromRectangle(bounds);
+                next.Monitor = screen.Primary ? "" : screen.DeviceName;
+            }
             settings = next;
             video.Use(next);
             try { next.Save(); } catch (Exception e) { Log.Write("No se guardo el lugar: " + e.GetType().Name); }
@@ -259,7 +266,8 @@ namespace Asomate
             watchItem.DropDownItems.Clear();
             watchItem.Checked = settings.Cameras.Count == 1 && settings.Cameras[0].Enabled;
             if (settings.Cameras.Count < 2) return;
-            showItem.DropDownItems.Add(Texts.Get("menu_all"), null, delegate { ShowAllVideos(); });
+            showItem.DropDownItems.Add(settings.Cameras.Count > VideoWindows.MaxCameras
+                ? Texts.Format("menu_first", VideoWindows.MaxCameras) : Texts.Get("menu_all"), null, delegate { ShowAllVideos(); });
             showItem.DropDownItems.Add(new ToolStripSeparator());
             foreach (Camera camera in settings.Cameras)
             {
