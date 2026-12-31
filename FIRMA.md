@@ -2,7 +2,7 @@
 
 [Español](#español)
 
-**Status:** the Windows programs are **not signed yet**. The project is preparing its application to SignPath Foundation.
+**Status:** the Windows programs are **not signed yet**. The project has applied to SignPath Foundation and is waiting for a reply.
 This policy will apply to signed releases once the application is approved.
 
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
@@ -28,7 +28,7 @@ permission to add one firewall rule for the local network. [How to uninstall](DE
 
 ## Español
 
-**Estado:** los programas de Windows **todavía no están firmados**. El proyecto está preparando su solicitud a SignPath Foundation.
+**Estado:** los programas de Windows **todavía no están firmados**. El proyecto ya envió su solicitud a SignPath Foundation y espera respuesta.
 Esta política se aplicará a las versiones firmadas cuando la aprueben.
 
 Firma de código gratuita de [SignPath.io](https://about.signpath.io), con certificado de [SignPath Foundation](https://signpath.org).
