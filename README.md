@@ -32,7 +32,7 @@ Gratis, sin anuncios ni cuentas. Asómate no graba el video ni lo envía a inter
 | <img src="iconos/asomate.png" width="56" alt="Personaje naranja que se asoma"> | **Ver mis cámaras en un celular** | [Asomate-Android.apk](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Android.apk) | Android 8.1 o superior |
 | <img src="iconos/asomate.png" width="56" alt="Personaje naranja que se asoma"> | **Ver mis cámaras en una PC** | [Asomate-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Windows.zip) | Windows y VLC de 64 bits |
 | <img src="iconos/asomate-webcam.png" width="56" alt="Webcam azul que se asoma"> | **Usar una webcam como cámara** | [Asomate-Webcam-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Windows.zip) | Una PC con Windows y una webcam |
-| <img src="iconos/asomate-webcam-linux.png" width="56" alt="Webcam azul sobre una placa verde con código"> | **Lo mismo en Linux**, con órdenes | [Asomate-Webcam-Linux.tar.gz](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Linux.tar.gz) | Linux o Raspberry Pi de 64 bits; se instala con `sudo sh instalar.sh` |
+| <img src="iconos/asomate-webcam-linux.png" width="56" alt="Webcam azul sobre una placa verde con código"> | **Lo mismo en Linux** | [Asomate-Webcam-Linux.tar.gz](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Linux.tar.gz) | Linux o Raspberry Pi de 64 bits; se instala desde la terminal con `sudo sh instalar.sh` y arranca sola |
 
 La naranja mira y las azules son la cámara. Si ya tienes una cámara de vigilancia, solo necesitas la naranja.
 Si usas una webcam, instala también la naranja donde quieras ver el video.
@@ -207,7 +207,7 @@ Requiere Rust y un compilador de C++. El programa con ventana para Windows, un s
 powershell -ExecutionPolicy Bypass -File webcam\compilar-ventana.ps1
 ```
 
-Queda en `webcam\dist-ventana\AsomateWebcam.exe`. La versión sin ventana, para usar con órdenes o en Linux:
+Queda en `webcam\dist-ventana\AsomateWebcam.exe`. La versión sin ventana, para usar desde la terminal o en Linux:
 
 ```
 cargo build --release --manifest-path webcam/Cargo.toml

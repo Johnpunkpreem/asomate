@@ -34,7 +34,7 @@ Free, with no ads or accounts. Asómate does not record the video or send it ove
 | <img src="iconos/asomate.png" width="56" alt="Orange character peeking out"> | **See my cameras on a phone** | [Asomate-Android.apk](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Android.apk) | Android 8.1 or later |
 | <img src="iconos/asomate.png" width="56" alt="Orange character peeking out"> | **See my cameras on a PC** | [Asomate-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Windows.zip) | Windows and 64-bit VLC |
 | <img src="iconos/asomate-webcam.png" width="56" alt="Blue webcam peeking out"> | **Use a webcam as the camera** | [Asomate-Webcam-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Windows.zip) | A Windows PC and a webcam |
-| <img src="iconos/asomate-webcam-linux.png" width="56" alt="Blue webcam on a green board with code"> | **The same on Linux**, with commands | [Asomate-Webcam-Linux.tar.gz](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Linux.tar.gz) | 64-bit Linux or Raspberry Pi; install with `sudo sh instalar.sh` |
+| <img src="iconos/asomate-webcam-linux.png" width="56" alt="Blue webcam on a green board with code"> | **The same on Linux** | [Asomate-Webcam-Linux.tar.gz](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Linux.tar.gz) | 64-bit Linux or Raspberry Pi; install it from the terminal with `sudo sh instalar.sh` and it starts by itself |
 
 The orange one watches and the blue ones are the camera. If you already have a security camera, you only need the orange one.
 If you use a webcam, also install the orange one wherever you want to see the video.
@@ -185,10 +185,10 @@ Each part uses a different language: the apps are Java (Android) and C# (Windows
 - **Windows:** `powershell -ExecutionPolicy Bypass -File pc\build.ps1`
 - **Both Windows programs, zipped** as [GitHub Actions](.github/workflows/windows.yml) does (needs Rust): `powershell -ExecutionPolicy Bypass -File empaquetar-windows.ps1`
 - **Webcam:** needs Rust and a C++ compiler. With a window, for Windows:
-  `powershell -ExecutionPolicy Bypass -File webcam\compilar-ventana.ps1`. Command line only:
+  `powershell -ExecutionPolicy Bypass -File webcam\compilar-ventana.ps1`. Without a window, for the terminal or Linux:
   `cargo build --release --manifest-path webcam/Cargo.toml`
 
-The command-line webcam version stores its own password unencrypted in `ajustes.txt`: do not share that file.
+The webcam version without a window stores its own password unencrypted in `ajustes.txt`: do not share that file.
 The version with a window stores it encrypted.
 
 The webcam version uses Megvii's YOLOX-nano model (Apache 2.0 license, in `webcam/modelo/`).

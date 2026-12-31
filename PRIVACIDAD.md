@@ -6,7 +6,7 @@ Asómate no recoge ni envía datos a sus autores ni a terceros. No tiene cuentas
 
 - **Cámaras:** la app se conecta por la red local a las direcciones que escribes. Solo acepta direcciones de red local.
 - **Contraseñas:** las apps de Android y Windows guardan cifradas las claves de tus cámaras.
-- **Clave de la webcam:** Asómate Webcam para Windows crea una clave al azar y la guarda cifrada. La versión sin ventana (órdenes y
+- **Clave de la webcam:** Asómate Webcam para Windows crea una clave al azar y la guarda cifrada. La versión sin ventana (terminal y
   Linux) la guarda **sin cifrar** en `ajustes.txt`: la protegen solo los permisos del archivo, no lo compartas.
 - **Código QR de la webcam:** contiene la dirección y la clave. Se oculta solo a los 3 minutos; no lo compartas ni le tomes fotos.
 - **Copiar la conexión a la PC:** lo copiado lleva la clave de la webcam. Se borra al pegarlo o a los 3 minutos, y se pide a
@@ -31,7 +31,7 @@ Asómate does not collect or send any data to its authors or to third parties. I
 - **Cameras:** the app connects over the local network to the addresses you type. Only local network addresses are accepted.
 - **Passwords:** the Android and Windows apps store your camera passwords encrypted.
 - **Webcam password:** Asómate Webcam for Windows creates a random password and stores it encrypted. The version without a window
-  (command line and Linux) stores it **unencrypted** in `ajustes.txt`: only the file permissions protect it, do not share it.
+  (terminal and Linux) stores it **unencrypted** in `ajustes.txt`: only the file permissions protect it, do not share it.
 - **Webcam QR code:** it contains the address and the password. It hides itself after 3 minutes; do not share or photograph it.
 - **Copying the connection to the PC:** what is copied contains the webcam password. It is erased when pasted or after 3 minutes, and
   Windows is asked not to keep it in its history or the cloud.
