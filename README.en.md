@@ -37,7 +37,7 @@ If you use a webcam, also install the orange one wherever you want to see the vi
 The Linux one was tested with a recorded video, not yet on a real Raspberry Pi.
 
 **Seeing an unknown source warning?** That is expected: the apps are not in the Android and Windows stores, and the Windows
-programs are not signed. Download them only from this page. [All versions and checksums](https://github.com/Johnpunkpreem/asomate/releases/latest). You can also [build them](#building).
+programs are not signed. Download them only from this page. [All versions and checksums](https://github.com/Johnpunkpreem/asomate/releases/latest) · [Code signing policy](FIRMA.md) · [Uninstall](DESINSTALAR.md#english) · [Build them yourself](#building)
 
 ## What else it does
 
@@ -179,6 +179,7 @@ Each part uses a different language: the apps are Java (Android) and C# (Windows
 - **Android:** needs the Android SDK, the Java bundled with Android Studio and Gradle 9.4.1:
   `gradle -p android :app:assembleRelease`
 - **Windows:** `powershell -ExecutionPolicy Bypass -File pc\build.ps1`
+- **Both Windows programs, zipped** as [GitHub Actions](.github/workflows/windows.yml) does (needs Rust): `powershell -ExecutionPolicy Bypass -File empaquetar-windows.ps1`
 - **Webcam:** needs Rust and a C++ compiler. With a window, for Windows:
   `powershell -ExecutionPolicy Bypass -File webcam\compilar-ventana.ps1`. Command line only:
   `cargo build --release --manifest-path webcam/Cargo.toml`

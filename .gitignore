@@ -18,6 +18,7 @@ local.properties
 *.apk
 *.aab
 /pc/dist/
+/dist-windows/
 
 # Rust
 /webcam/target/

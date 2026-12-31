@@ -1,0 +1,12 @@
+ASOMATE WEBCAM PARA WINDOWS {VERSION}
+1. Guarda AsomateWebcam.exe en una carpeta fija y abrelo.
+2. Elige tu webcam y pulsa "Activar vigilancia".
+3. Si Windows avisa de un editor desconocido, es porque el programa no esta firmado.
+Guia: https://github.com/Johnpunkpreem/asomate/blob/main/webcam/GUIA.md
+Desinstalar: https://github.com/Johnpunkpreem/asomate/blob/main/DESINSTALAR.md
+
+ENGLISH
+1. Keep AsomateWebcam.exe in a permanent folder and open it.
+2. Choose your webcam and press "Start watching".
+3. Windows may warn about an unknown publisher because the program is not signed.
+Uninstall: https://github.com/Johnpunkpreem/asomate/blob/main/DESINSTALAR.md#english

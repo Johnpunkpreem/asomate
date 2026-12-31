@@ -6,7 +6,7 @@ $cargo = Join-Path $env:USERPROFILE '.cargo\bin\cargo.exe'
 # Sin esto, la ruta de la carpeta personal queda escrita dentro del programa.
 $env:RUSTFLAGS = "--remap-path-prefix=$env:USERPROFILE=."
 $objetos = Join-Path $PSScriptRoot 'target\publicar'
-& $cargo build --release --manifest-path (Join-Path $PSScriptRoot 'Cargo.toml') --target-dir $objetos
+& $cargo build --release --locked --manifest-path (Join-Path $PSScriptRoot 'Cargo.toml') --target-dir $objetos
 if ($LASTEXITCODE -ne 0) { throw 'No compilo el motor' }
 $motor = Join-Path $objetos 'release\asomate-webcam.exe'
 

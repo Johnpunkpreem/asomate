@@ -1,0 +1,12 @@
+ASOMATE PARA WINDOWS {VERSION}
+1. Instala VLC de 64 bits (videolan.org) si no lo tienes.
+2. Guarda Asomate.exe en una carpeta fija y abrelo.
+3. Si Windows avisa de un editor desconocido, es porque el programa no esta firmado.
+Guia: https://github.com/Johnpunkpreem/asomate
+Desinstalar: https://github.com/Johnpunkpreem/asomate/blob/main/DESINSTALAR.md
+
+ENGLISH
+1. Install 64-bit VLC (videolan.org) if you do not have it.
+2. Keep Asomate.exe in a permanent folder and open it.
+3. Windows may warn about an unknown publisher because the program is not signed.
+Uninstall: https://github.com/Johnpunkpreem/asomate/blob/main/DESINSTALAR.md#english

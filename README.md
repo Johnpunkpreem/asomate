@@ -35,7 +35,7 @@ Si usas una webcam, instala también la naranja donde quieras ver el video.
 La de Linux se probó con un video grabado; todavía no en una Raspberry Pi real. [Más sobre esa versión](#compilar-la-versión-para-webcam).
 
 **¿Sale un aviso de origen desconocido?** Es normal: las apps no están en las tiendas de Android y Windows, y los programas de
-Windows no llevan firma. Descárgalas solo desde esta página. [Todas las versiones y sumas de comprobación](https://github.com/Johnpunkpreem/asomate/releases/latest).
+Windows no llevan firma. Descárgalas solo desde esta página. [Todas las versiones y sumas de comprobación](https://github.com/Johnpunkpreem/asomate/releases/latest) · [Política de firma (Code signing policy)](FIRMA.md) · [Desinstalar](DESINSTALAR.md)
 
 ## Qué más hace
 
@@ -191,6 +191,9 @@ powershell -ExecutionPolicy Bypass -File pc\build.ps1
 ```
 
 El programa queda en `pc\dist\Asomate.exe`. Para ver el video necesita VLC de 64 bits instalado.
+
+Para compilar los dos programas de Windows y armar sus `.zip`, como hace [GitHub Actions](.github/workflows/windows.yml):
+`powershell -ExecutionPolicy Bypass -File empaquetar-windows.ps1`. Quedan en `dist-windows`; requiere también Rust.
 
 ## Compilar la versión para webcam
 
