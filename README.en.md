@@ -24,6 +24,29 @@ It is, for example, a good use for an old phone.
 
 *The Android app, with sample cameras.*
 
+## On a Windows PC
+
+Asómate stays next to the clock. When a camera sends an alert, the video appears on top of whatever you are doing, in the corner
+you choose. With several cameras, each one gets a tile.
+
+<img src="imagenes/pc-video-en.png" width="640" alt="Four cameras at once on the PC: Entrance, Yard, Garage and Shop">
+
+<img src="imagenes/pc-ajustes-en.png" width="640" alt="Asómate settings on Windows: camera, seconds of video, where it appears and monitor">
+
+*Asómate on Windows, with sample cameras and drawn scenes.*
+
+### Improve the picture with Nítido
+
+Is the camera video blurry or noisy? [Nítido](https://github.com/Johnpunkpreem/nitido/blob/main/README.en.md) is another open-source program by the same author that
+improves it live: better upscaling, more sharpness and optional noise reduction. It is optional, Windows only, and recognizes
+Asómate with nothing to set up.
+
+1. Download [Nitido-Windows.zip](https://github.com/Johnpunkpreem/nitido/releases/latest/download/Nitido-Windows.zip) and open `Nitido.exe`.
+2. When Asómate shows a video, Nítido improves it automatically. At night, try raising **Reduce noise**.
+
+It works with up to 4 cameras at once; if Asómate opens a second window, that one looks normal. It does not add detail the camera
+did not capture.
+
 ## Work mode on the phone
 
 For people who use Asómate on their everyday phone. When it is on and you are using the phone, the alert
@@ -79,6 +102,10 @@ Windows and Android may warn about an unknown source: the apps are not in their 
 
 The cheapest option: a Windows PC and a webcam act as the camera, and an old phone shows the video when someone arrives.
 Step by step: [Asómate Webcam guide](webcam/GUIA.md#english).
+
+<img src="imagenes/webcam-en.png" width="640" alt="Asómate Webcam window: the webcam picture with the person detected tag and the button to connect a phone">
+
+*Asómate Webcam, with a drawn scene.*
 
 ## Adding a camera
 

@@ -22,6 +22,27 @@ Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular vie
 
 *La app en Android, con cámaras de ejemplo.*
 
+## En la PC con Windows
+
+Asómate queda junto al reloj. Cuando una cámara avisa, el video sale encima de lo que estés haciendo, en la esquina que elijas.
+Con varias cámaras, cada una ocupa un cuadro.
+
+<img src="imagenes/pc-video-es.png" width="640" alt="Cuatro cámaras a la vez en la PC: Entrada, Patio, Garaje y Tienda">
+
+<img src="imagenes/pc-ajustes-es.png" width="640" alt="Ajustes de Asómate en Windows: cámara, segundos de video, lugar donde aparece y monitor">
+
+*Asómate en Windows, con cámaras de ejemplo y escenas dibujadas.*
+
+### Mejora la imagen con Nítido
+
+¿El video de la cámara se ve borroso o con ruido? [Nítido](https://github.com/Johnpunkpreem/nitido) es otro programa libre del mismo autor que lo mejora en vivo:
+lo amplía mejor, le da nitidez y puede quitarle ruido. Es opcional, solo para Windows, y reconoce a Asómate sin configurar nada.
+
+1. Descarga [Nitido-Windows.zip](https://github.com/Johnpunkpreem/nitido/releases/latest/download/Nitido-Windows.zip) y abre `Nitido.exe`.
+2. Cuando Asómate muestre un video, Nítido lo mejora solo. De noche, prueba a subir **Quitar ruido**.
+
+Funciona con hasta 4 cámaras a la vez; si Asómate abre una segunda ventana, esa se ve normal. No añade detalles que la cámara no captó.
+
 ## Modo Trabajo en el celular
 
 Para quien usa Asómate en su celular de todos los días. Al encenderlo, si estás usando el teléfono,
@@ -79,6 +100,10 @@ También puedes compilarlas: [Android](#compilar-para-android), [Windows](#compi
 
 Es la opción más barata: una PC con Windows y una webcam hacen de cámara, y un celular viejo muestra el video cuando
 llega alguien. Instrucciones paso a paso: [Guía de Asómate Webcam](webcam/GUIA.md).
+
+<img src="imagenes/webcam-es.png" width="640" alt="Ventana de Asómate Webcam: la imagen de la webcam con el aviso de persona detectada y el botón para conectar un celular">
+
+*Asómate Webcam, con una escena dibujada.*
 
 ## Agregar una cámara
 

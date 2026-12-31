@@ -21,6 +21,8 @@ La webcam **azul** (Asómate Webcam) va en la PC que hace de cámara; el persona
 Descarga [Asomate-Webcam-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Windows.zip) en la PC y [Asomate-Android.apk](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Android.apk) en el celular.
 Del `.zip`, extrae `AsomateWebcam.exe`.
 
+<img src="../imagenes/webcam-es.png" width="640" alt="Ventana de Asómate Webcam vigilando, con una escena dibujada">
+
 ## Primera vez
 
 1. **En la PC**, abre `AsomateWebcam.exe`. Guárdalo antes en una carpeta fija, no en Descargas.
@@ -78,6 +80,8 @@ An old phone you no longer use is best: [which one it was tested on](../README.e
 
 Download [Asomate-Webcam-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Windows.zip) on the PC and [Asomate-Android.apk](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Android.apk) on the phone.
 Extract `AsomateWebcam.exe` from the `.zip`.
+
+<img src="../imagenes/webcam-en.png" width="640" alt="Asómate Webcam window while watching, with a drawn scene">
 
 1. **On the PC**, save `AsomateWebcam.exe` in a permanent folder and open it. Windows may warn about an unknown publisher:
    the program is not signed.
