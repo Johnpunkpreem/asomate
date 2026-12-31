@@ -18,59 +18,6 @@ Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular vie
 - En Android, además, historial de avisos y [modo Trabajo](#modo-trabajo-en-el-celular), para que el video no interrumpa lo que haces.
 - También en Android, [modo vigilancia](#modo-vigilancia-en-el-celular): el video pequeño se queda a la vista hasta que lo cierres.
 
-<img src="imagenes/app-android-es.png" width="360" alt="Pantalla de inicio de Asómate en Android con dos cámaras, Entrada y Patio">
-
-*La app en Android, con cámaras de ejemplo.*
-
-## En la PC con Windows
-
-Asómate queda junto al reloj. Cuando una cámara avisa, el video sale encima de lo que estés haciendo, en la esquina que elijas.
-Con varias cámaras, cada una ocupa un cuadro.
-
-<img src="imagenes/pc-video-es.png" width="640" alt="Cuatro cámaras a la vez en la PC: Entrada, Patio, Garaje y Tienda">
-
-<img src="imagenes/pc-ajustes-es.png" width="640" alt="Ajustes de Asómate en Windows: cámara, segundos de video, lugar donde aparece y monitor">
-
-*Asómate en Windows, con cámaras de ejemplo y escenas dibujadas.*
-
-### Mejora la imagen con Nítido
-
-¿El video de la cámara se ve borroso o con ruido? [Nítido](https://github.com/Johnpunkpreem/nitido) es otro programa libre del mismo autor que lo mejora en vivo:
-lo amplía mejor, le da nitidez y puede quitarle ruido. Es opcional, solo para Windows, y reconoce a Asómate sin configurar nada.
-
-1. Descarga [Nitido-Windows.zip](https://github.com/Johnpunkpreem/nitido/releases/latest/download/Nitido-Windows.zip) y abre `Nitido.exe`.
-2. Cuando Asómate muestre un video, Nítido lo mejora solo. De noche, prueba a subir **Quitar ruido**.
-
-Funciona con hasta 4 cámaras a la vez; si Asómate abre una segunda ventana, esa se ve normal. No añade detalles que la cámara no captó.
-
-## Modo Trabajo en el celular
-
-Para quien usa Asómate en su celular de todos los días. Al encenderlo, si estás usando el teléfono,
-el aviso sale en una esquina, encima de la otra app, y puedes seguir escribiendo o viendo un video.
-
-<img src="imagenes/modo-trabajo-es.png" width="360" alt="Ajustes del modo Trabajo: solo icono o video pequeño, esquina y tamaño del video">
-
-- Eliges solo un icono o el video pequeño, en qué esquina sale y de qué tamaño.
-- Arrástralo con el dedo para moverlo: se queda donde lo sueltes, también en los próximos avisos. Para volver a una esquina, elígela en los ajustes.
-- Toca el icono para agrandarlo a video; toca el video para achicarlo a icono. La X lo cierra, y esa cámara no vuelve a salir en la esquina durante los segundos de video que elegiste.
-- Con varias cámaras, eliges la principal, que sale en video. Las demás salen como icono.
-- Con la pantalla apagada o bloqueada, el video se abre completo, como siempre.
-- Necesita el permiso de mostrarse sobre otras apps. Android puede ocultar la ventanita en algunas pantallas del sistema.
-
-## Modo vigilancia en el celular
-
-Para ver una cámara todo el tiempo mientras usas otras apps, sin esperar un aviso. En la notificación fija de Asómate,
-pulsa **Modo vigilancia** (quizá tengas que desplegarla). El video pequeño de la cámara principal se queda en la esquina, sin límite de tiempo.
-
-- Para cerrarlo, toca el video, la X o **Cerrar vigilancia** en la notificación.
-- Si avisa otra cámara, sale como icono al lado.
-- También se mueve arrastrándolo. Usa el lugar, el tamaño y la cámara principal del modo Trabajo, aunque ese modo esté apagado.
-- La pantalla no se apaga sola mientras vigilas y gasta más batería: para muchas horas, deja el cargador puesto. Si la apagas con el botón, el video vuelve al desbloquear.
-- Necesita el permiso de mostrarse sobre otras apps y al menos una cámara con su interruptor encendido.
-
-**Android 13 o superior:** al instalar Asómate, permite sus notificaciones. Sin ese permiso no se ven la notificación con este botón
-ni el aviso de cámara sin conexión. Se cambia en los ajustes del teléfono: Aplicaciones → Asómate → Notificaciones.
-
 ## ¿Cuál necesito?
 
 | | App | Para qué sirve | Dónde se instala |
@@ -96,15 +43,6 @@ llevan firma. [Todas las versiones y sumas de comprobación](https://github.com/
 
 También puedes compilarlas: [Android](#compilar-para-android), [Windows](#compilar-para-windows) o [webcam](#compilar-la-versión-para-webcam).
 
-## Sin cámara de vigilancia: Asómate Webcam
-
-Es la opción más barata: una PC con Windows y una webcam hacen de cámara, y un celular viejo muestra el video cuando
-llega alguien. Instrucciones paso a paso: [Guía de Asómate Webcam](webcam/GUIA.md).
-
-<img src="imagenes/webcam-es.png" width="640" alt="Ventana de Asómate Webcam: la imagen de la webcam con el aviso de persona detectada y el botón para conectar un celular">
-
-*Asómate Webcam, con una escena dibujada.*
-
 ## Agregar una cámara
 
 La webcam se agrega con un código QR, sin escribir nada. Para una Tapo u otra cámara hacen falta su usuario y su contraseña:
@@ -120,7 +58,43 @@ se puede activar "Avisar con cualquier movimiento". Todavía no se ha probado co
 > cámaras. Tapo es una marca de TP-Link y aquí solo se nombra para indicar con qué cámaras funciona la app. Las demás marcas
 > pertenecen a sus dueños.
 
-## Qué celular usar
+## En el celular Android
+
+La app avisa y muestra el video en el celular. Tiene dos modos, según cómo lo uses.
+
+<img src="imagenes/app-android-es.png" width="360" alt="Pantalla de inicio de Asómate en Android con dos cámaras, Entrada y Patio">
+
+*La app en Android, con cámaras de ejemplo.*
+
+### Modo Trabajo en el celular
+
+Para quien usa Asómate en su celular de todos los días. Al encenderlo, si estás usando el teléfono,
+el aviso sale en una esquina, encima de la otra app, y puedes seguir escribiendo o viendo un video.
+
+<img src="imagenes/modo-trabajo-es.png" width="360" alt="Ajustes del modo Trabajo: solo icono o video pequeño, esquina y tamaño del video">
+
+- Eliges solo un icono o el video pequeño, en qué esquina sale y de qué tamaño.
+- Arrástralo con el dedo para moverlo: se queda donde lo sueltes, también en los próximos avisos. Para volver a una esquina, elígela en los ajustes.
+- Toca el icono para agrandarlo a video; toca el video para achicarlo a icono. La X lo cierra, y esa cámara no vuelve a salir en la esquina durante los segundos de video que elegiste.
+- Con varias cámaras, eliges la principal, que sale en video. Las demás salen como icono.
+- Con la pantalla apagada o bloqueada, el video se abre completo, como siempre.
+- Necesita el permiso de mostrarse sobre otras apps. Android puede ocultar la ventanita en algunas pantallas del sistema.
+
+### Modo vigilancia en el celular
+
+Para ver una cámara todo el tiempo mientras usas otras apps, sin esperar un aviso. En la notificación fija de Asómate,
+pulsa **Modo vigilancia** (quizá tengas que desplegarla). El video pequeño de la cámara principal se queda en la esquina, sin límite de tiempo.
+
+- Para cerrarlo, toca el video, la X o **Cerrar vigilancia** en la notificación.
+- Si avisa otra cámara, sale como icono al lado.
+- También se mueve arrastrándolo. Usa el lugar, el tamaño y la cámara principal del modo Trabajo, aunque ese modo esté apagado.
+- La pantalla no se apaga sola mientras vigilas y gasta más batería: para muchas horas, deja el cargador puesto. Si la apagas con el botón, el video vuelve al desbloquear.
+- Necesita el permiso de mostrarse sobre otras apps y al menos una cámara con su interruptor encendido.
+
+**Android 13 o superior:** al instalar Asómate, permite sus notificaciones. Sin ese permiso no se ven la notificación con este botón
+ni el aviso de cámara sin conexión. Se cambia en los ajustes del teléfono: Aplicaciones → Asómate → Notificaciones.
+
+### Qué celular usar
 
 Lo mejor es **un celular viejo que ya no uses**, enchufado y fijo en un lugar visible: con cada aviso enciende la pantalla y
 muestra el video, algo molesto en el celular de todos los días. No uses uno con la batería hinchada.
@@ -142,13 +116,43 @@ Uno más potente debería ir igual o mejor, aunque todavía no se ha probado en 
 superior: un J7 de 2015 con su sistema de fábrica no sirve. Quita también el ahorro de batería para Asómate; si no,
 algunos celulares la cierran.
 
-## Varias cámaras: qué PC hace falta
+## En la PC con Windows
+
+Asómate queda junto al reloj. Cuando una cámara avisa, el video sale encima de lo que estés haciendo, en la esquina que elijas.
+Con varias cámaras, cada una ocupa un cuadro.
+
+<img src="imagenes/pc-video-es.png" width="640" alt="Cuatro cámaras a la vez en la PC: Entrada, Patio, Garaje y Tienda">
+
+<img src="imagenes/pc-ajustes-es.png" width="640" alt="Ajustes de Asómate en Windows: cámara, segundos de video, lugar donde aparece y monitor">
+
+*Asómate en Windows, con cámaras de ejemplo y escenas dibujadas.*
+
+### Mejora la imagen con Nítido
+
+¿El video de la cámara se ve borroso o con ruido? [Nítido](https://github.com/Johnpunkpreem/nitido) es otro programa libre del mismo autor que lo mejora en vivo:
+lo amplía mejor, le da nitidez y puede quitarle ruido. Es opcional, solo para Windows, y reconoce a Asómate sin configurar nada.
+
+1. Descarga [Nitido-Windows.zip](https://github.com/Johnpunkpreem/nitido/releases/latest/download/Nitido-Windows.zip) y abre `Nitido.exe`.
+2. Cuando Asómate muestre un video, Nítido lo mejora solo. De noche, prueba a subir **Quitar ruido**.
+
+Funciona con hasta 4 cámaras a la vez; si Asómate abre una segunda ventana, esa se ve normal. No añade detalles que la cámara no captó.
+
+### Varias cámaras: qué PC hace falta
 
 Cuantas más cámaras se ven a la vez, más trabajan la PC y la red. En una PC potente, ocho cámaras simuladas (1280x720, 15 imágenes
 por segundo) usaron cerca del 22 % de un núcleo del procesador, unos 520 MB de memoria y parte de la tarjeta gráfica.
 
 **En una PC modesta o con cámaras de más resolución el consumo puede ser bastante mayor**, y todavía no se ha medido.
 Antes de usarlo en un negocio, pruébalo en esa PC con todas las cámaras abiertas. Si va lento, quita "Alta calidad" en cada cámara.
+
+## Sin cámara de vigilancia: Asómate Webcam
+
+Es la opción más barata: una PC con Windows y una webcam hacen de cámara, y un celular viejo muestra el video cuando
+llega alguien. Instrucciones paso a paso: [Guía de Asómate Webcam](webcam/GUIA.md).
+
+<img src="imagenes/webcam-es.png" width="640" alt="Ventana de Asómate Webcam: la imagen de la webcam con el aviso de persona detectada y el botón para conectar un celular">
+
+*Asómate Webcam, con una escena dibujada.*
 
 ## Carpetas
 
