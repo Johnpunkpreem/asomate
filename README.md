@@ -21,9 +21,9 @@ Gratis, sin anuncios ni cuentas. Asómate no graba el video ni lo envía a inter
 2. **Agrega tu cámara** una sola vez. Está probada con una Tapo C217; [mira qué otras admite](#cámaras-probadas).
 3. **Listo.** Cuando la cámara detecta a una persona, el video se abre solo.
 
-[<img src="imagenes/video-es.png" width="640" alt="Descargar el video de Asómate: el video de la cámara se abre solo en la PC y en un celular viejo">](https://github.com/Johnpunkpreem/asomate/raw/main/videos/asomate-promo-es.mp4)
+<img src="imagenes/video-es.gif" width="720" alt="Presentación animada de Asómate: la cámara avisa, el video se abre solo en la PC y en un celular viejo, se ven varias cámaras a la vez y también sirve una webcam">
 
-*Toca la imagen para descargar el video (7 MB): 33 segundos, con música. Es una demostración dibujada.*
+*Demostración dibujada, sin sonido. [Descargar el video con música](https://github.com/Johnpunkpreem/asomate/raw/main/videos/asomate-promo-es.mp4) (7 MB).*
 
 ## ¿Cuál necesito?
 
