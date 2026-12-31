@@ -4,44 +4,48 @@
 
 ![Asómate: tu cámara de vigilancia, en vivo, justo cuando detecta a una persona](imagenes/portada-es.png)
 
-Muestra en vivo la cámara de seguridad cuando detecta a una persona. Hay una versión para
-Android y otra para Windows. Sirve, por ejemplo, para darle uso a un celular viejo.
+**Como un timbre con cámara, pero sin que nadie tenga que tocarlo.** Cuando llega una persona, el video de tu cámara
+aparece solo en tu celular o en tu PC. Y se cierra solo.
 
-- Escucha los avisos de la cámara dentro de la red local (ONVIF) y abre el video (RTSP).
-- El video se cierra solo al terminar el tiempo. Para cerrarlo antes, tócalo una vez en el celular o haz un clic en la PC.
-- En la PC, mantén el clic y arrastra para mover el video; desde los bordes cambias su tamaño. El lugar queda guardado.
-- Las apps de Android y Windows guardan cifrada la clave de la cámara.
-- Sin cuentas, anuncios ni servidores: ver [Privacidad](PRIVACIDAD.md).
-- En español, inglés, portugués, francés, italiano y alemán. Las guías y la versión para Linux no están en todos.
-- Varias cámaras a la vez: la imagen se divide en cuadros, uno por cámara. En el celular se ven hasta 4. En Windows, hasta 8 en dos ventanas de 4, y un botón las extiende a toda la pantalla.
-- Búsqueda de cámaras en la red y aviso si una se queda sin conexión.
-- En Android, además, historial de avisos y [modo Trabajo](#modo-trabajo-en-el-celular), para que el video no interrumpa lo que haces.
-- También en Android, [modo vigilancia](#modo-vigilancia-en-el-celular): el video pequeño se queda a la vista hasta que lo cierres.
+### Descargar: [Android](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Android.apk) · [Windows](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Windows.zip) · [¿No tienes cámara? Usa una webcam](#cuál-necesito)
+
+Gratis, sin anuncios ni cuentas. Asómate no graba el video ni lo envía a internet: [Privacidad](PRIVACIDAD.md).
+
+<img src="imagenes/pc-video-es.png" width="720" alt="Cuatro cámaras a la vez en la PC: Entrada, Patio, Garaje y Tienda">
+
+*Asómate en Windows con cuatro cámaras. Las escenas son dibujos de ejemplo.*
+
+## Cómo funciona
+
+1. **Instala Asómate** en un celular viejo o en tu PC, conectado a la misma red que la cámara.
+2. **Agrega tu cámara** una sola vez. Está probada con una Tapo C217; [mira qué otras admite](#cámaras-probadas).
+3. **Listo.** Cuando la cámara detecta a una persona, el video se abre solo.
 
 ## ¿Cuál necesito?
 
-| | App | Para qué sirve | Dónde se instala |
+| | Quiero… | Descarga | Qué hace falta |
 | --- | --- | --- | --- |
-| <img src="iconos/asomate.png" width="56" alt="Personaje naranja que se asoma"> | **Asómate** | Ver mis cámaras | Celular Android 8.1 o superior, o PC con Windows |
-| <img src="iconos/asomate-webcam.png" width="56" alt="Webcam azul que se asoma"> | **Asómate Webcam** | Convertir una PC y su webcam en cámara | PC con Windows |
-| <img src="iconos/asomate-webcam-linux.png" width="56" alt="Webcam azul sobre una placa verde con código"> | **Asómate Webcam para Linux** | Lo mismo, sin ventana: se maneja con órdenes | PC con Linux o Raspberry Pi de 64 bits |
+| <img src="iconos/asomate.png" width="56" alt="Personaje naranja que se asoma"> | **Ver mis cámaras en un celular** | [Asomate-Android.apk](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Android.apk) | Android 8.1 o superior |
+| <img src="iconos/asomate.png" width="56" alt="Personaje naranja que se asoma"> | **Ver mis cámaras en una PC** | [Asomate-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Windows.zip) | Windows y VLC de 64 bits |
+| <img src="iconos/asomate-webcam.png" width="56" alt="Webcam azul que se asoma"> | **Usar una webcam como cámara** | [Asomate-Webcam-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Windows.zip) | Una PC con Windows y una webcam |
+| <img src="iconos/asomate-webcam-linux.png" width="56" alt="Webcam azul sobre una placa verde con código"> | **Lo mismo en Linux**, con órdenes | [Asomate-Webcam-Linux.tar.gz](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Linux.tar.gz) | Linux o Raspberry Pi de 64 bits; se instala con `sudo sh instalar.sh` |
 
 La naranja mira y las azules son la cámara. Si ya tienes una cámara de vigilancia, solo necesitas la naranja.
-La de Linux se probó con un video grabado; todavía no en una Raspberry Pi real. [Cómo se instala](#compilar-la-versión-para-webcam).
+Si usas una webcam, instala también la naranja donde quieras ver el video.
+La de Linux se probó con un video grabado; todavía no en una Raspberry Pi real. [Más sobre esa versión](#compilar-la-versión-para-webcam).
 
-## Descargas
+**¿Sale un aviso de origen desconocido?** Es normal: las apps no están en las tiendas de Android y Windows, y los programas de
+Windows no llevan firma. Descárgalas solo desde esta página. [Todas las versiones y sumas de comprobación](https://github.com/Johnpunkpreem/asomate/releases/latest).
 
-| Descarga | Para qué |
-| --- | --- |
-| [Asomate-Android.apk](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Android.apk) | Ver tus cámaras en un celular con Android 8.1 o superior |
-| [Asomate-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Windows.zip) | Ver tus cámaras en una PC con Windows; necesita VLC de 64 bits |
-| [Asomate-Webcam-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Windows.zip) | Convertir una PC con Windows y su webcam en cámara |
-| [Asomate-Webcam-Linux.tar.gz](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Linux.tar.gz) | Lo mismo en Linux o Raspberry Pi de 64 bits; se instala con `sudo sh instalar.sh` |
+## Qué más hace
 
-Windows y Android pueden avisar de que el origen es desconocido: las apps no están en sus tiendas y los programas de Windows no
-llevan firma. [Todas las versiones y sumas de comprobación](https://github.com/Johnpunkpreem/asomate/releases/latest).
-
-También puedes compilarlas: [Android](#compilar-para-android), [Windows](#compilar-para-windows) o [webcam](#compilar-la-versión-para-webcam).
+- **Varias cámaras a la vez.** La imagen se divide en cuadros, uno por cámara. En el celular se ven hasta 4. En Windows, hasta 8 en dos ventanas de 4, y un botón las extiende a toda la pantalla.
+- **Se cierra cuando quieras.** El video termina solo al pasar el tiempo que elijas. Para cerrarlo antes, tócalo una vez en el celular o haz un clic en la PC.
+- **Lo pones donde quieras.** En la PC, mantén el clic y arrastra para mover el video; desde los bordes cambias su tamaño. El lugar queda guardado.
+- **No te interrumpe.** En Android, el [modo Trabajo](#modo-trabajo-en-el-celular) muestra el aviso en una esquina, y el [modo vigilancia](#modo-vigilancia-en-el-celular) deja el video pequeño a la vista hasta que lo cierres.
+- **Te avisa si algo falla.** Busca las cámaras de tu red y avisa si una se queda sin conexión. En Android, además, hay un historial de avisos.
+- **Cuida tus claves.** Las apps de Android y Windows guardan cifrada la clave de la cámara.
+- **En seis idiomas:** español, inglés, portugués, francés, italiano y alemán. Las guías y la versión para Linux no están en todos.
 
 ## Agregar una cámara
 
@@ -50,7 +54,8 @@ La webcam se agrega con un código QR, sin escribir nada. Para una Tapo u otra c
 
 ## Cámaras probadas
 
-Probada con una cámara Tapo C217. También admite cámaras genéricas con ONVIF (en pruebas): busca
+Probada con una cámara Tapo C217. Asómate escucha los avisos de la cámara dentro de la red local (ONVIF) y abre el video (RTSP).
+También admite cámaras genéricas con ONVIF (en pruebas): busca
 sola el puerto y le pide a la cámara la dirección del video. Si la cámara no distingue personas,
 se puede activar "Avisar con cualquier movimiento". Todavía no se ha probado con una genérica real.
 
@@ -121,11 +126,9 @@ algunos celulares la cierran.
 Asómate queda junto al reloj. Cuando una cámara avisa, el video sale encima de lo que estés haciendo, en la esquina que elijas.
 Con varias cámaras, cada una ocupa un cuadro.
 
-<img src="imagenes/pc-video-es.png" width="640" alt="Cuatro cámaras a la vez en la PC: Entrada, Patio, Garaje y Tienda">
-
 <img src="imagenes/pc-ajustes-es.png" width="640" alt="Ajustes de Asómate en Windows: cámara, segundos de video, lugar donde aparece y monitor">
 
-*Asómate en Windows, con cámaras de ejemplo y escenas dibujadas.*
+*Los ajustes de Asómate en Windows.*
 
 ### Mejora la imagen con Nítido
 

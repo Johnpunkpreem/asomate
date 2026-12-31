@@ -4,44 +4,50 @@
 
 ![Asómate: your security camera, live, the moment it detects a person](imagenes/portada-en.png)
 
+**Like a video doorbell, but nobody has to press it.** When a person arrives, your camera's video pops up by itself
+on your phone or PC. Then it closes by itself.
+
+### Download: [Android](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Android.apk) · [Windows](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Windows.zip) · [No camera? Use a webcam](#which-one-do-i-need)
+
+Free, with no ads or accounts. Asómate does not record the video or send it over the internet: [Privacy](PRIVACIDAD.md#english).
+
+<img src="imagenes/pc-video-en.png" width="720" alt="Four cameras at once on the PC: Entrance, Yard, Garage and Shop">
+
+*Asómate on Windows with four cameras. The scenes are sample drawings.*
+
 *Asómate* is Spanish for "take a peek".
 
-Shows your security camera live when it detects a person. There is a version for Android and one for Windows.
-It is, for example, a good use for an old phone.
+## How it works
 
-- Listens to the camera's alerts inside the local network (ONVIF) and opens the video (RTSP).
-- The video closes by itself when the time is over. To close it sooner, tap it once on the phone or click it on the PC.
-- On the PC, hold the click and drag to move the video; drag its edges to resize it. Its place is remembered.
-- The Android and Windows apps store the camera password encrypted.
-- No accounts, ads or servers: see [Privacy](PRIVACIDAD.md#english).
-- In Spanish, English, Portuguese, French, Italian and German. The guides and the Linux version are not in all of them.
-- Several cameras at once: the picture splits into tiles, one per camera. The phone shows up to 4. Windows shows up to 8 in two windows of 4, and a button makes them full screen.
-- Camera search on the network and a warning if one loses its connection.
-- On Android, also an alert history and a [Work mode](#work-mode-on-the-phone), so the video does not interrupt what you are doing.
-- Also on Android, a [Watch mode](#watch-mode-on-the-phone): the small video stays in view until you close it.
+1. **Install Asómate** on an old phone or on your PC, connected to the same network as the camera.
+2. **Add your camera** just once. It is tested with a Tapo C217; [see which others it supports](#tested-cameras).
+3. **Done.** When the camera detects a person, the video opens by itself.
 
 ## Which one do I need?
 
-| | App | What it is for | Where it goes |
+| | I want to… | Download | What you need |
 | --- | --- | --- | --- |
-| <img src="iconos/asomate.png" width="56" alt="Orange character peeking out"> | **Asómate** | Watch my cameras | Phone with Android 8.1 or later, or Windows PC |
-| <img src="iconos/asomate-webcam.png" width="56" alt="Blue webcam peeking out"> | **Asómate Webcam** | Turn a PC and its webcam into a camera | Windows PC |
-| <img src="iconos/asomate-webcam-linux.png" width="56" alt="Blue webcam on a green board with code"> | **Asómate Webcam for Linux** | The same, without a window: it is run with commands | Linux PC or 64-bit Raspberry Pi |
+| <img src="iconos/asomate.png" width="56" alt="Orange character peeking out"> | **See my cameras on a phone** | [Asomate-Android.apk](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Android.apk) | Android 8.1 or later |
+| <img src="iconos/asomate.png" width="56" alt="Orange character peeking out"> | **See my cameras on a PC** | [Asomate-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Windows.zip) | Windows and 64-bit VLC |
+| <img src="iconos/asomate-webcam.png" width="56" alt="Blue webcam peeking out"> | **Use a webcam as the camera** | [Asomate-Webcam-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Windows.zip) | A Windows PC and a webcam |
+| <img src="iconos/asomate-webcam-linux.png" width="56" alt="Blue webcam on a green board with code"> | **The same on Linux**, with commands | [Asomate-Webcam-Linux.tar.gz](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Linux.tar.gz) | 64-bit Linux or Raspberry Pi; install with `sudo sh instalar.sh` |
 
 The orange one watches and the blue ones are the camera. If you already have a security camera, you only need the orange one.
+If you use a webcam, also install the orange one wherever you want to see the video.
 The Linux one was tested with a recorded video, not yet on a real Raspberry Pi.
 
-## Downloads
+**Seeing an unknown source warning?** That is expected: the apps are not in the Android and Windows stores, and the Windows
+programs are not signed. Download them only from this page. [All versions and checksums](https://github.com/Johnpunkpreem/asomate/releases/latest). You can also [build them](#building).
 
-| Download | Purpose |
-| --- | --- |
-| [Asomate-Android.apk](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Android.apk) | See your cameras on a phone with Android 8.1 or later |
-| [Asomate-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Windows.zip) | See your cameras on a Windows PC; needs 64-bit VLC |
-| [Asomate-Webcam-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Windows.zip) | Turn a Windows PC and its webcam into a camera |
-| [Asomate-Webcam-Linux.tar.gz](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Linux.tar.gz) | The same on 64-bit Linux or Raspberry Pi; install with `sudo sh instalar.sh` |
+## What else it does
 
-Windows and Android may warn about an unknown source: the apps are not in their stores and the Windows programs are not signed.
-[All versions and checksums](https://github.com/Johnpunkpreem/asomate/releases/latest). You can also [build them](#building).
+- **Several cameras at once.** The picture splits into tiles, one per camera. The phone shows up to 4. Windows shows up to 8 in two windows of 4, and a button makes them full screen.
+- **Closes when you want.** The video ends by itself after the time you choose. To close it sooner, tap it once on the phone or click it on the PC.
+- **Goes where you want.** On the PC, hold the click and drag to move the video; drag its edges to resize it. Its place is remembered.
+- **Stays out of your way.** On Android, [Work mode](#work-mode-on-the-phone) shows the alert in a corner, and [Watch mode](#watch-mode-on-the-phone) keeps the small video in view until you close it.
+- **Tells you if something fails.** It finds the cameras on your network and warns you if one loses its connection. Android also has an alert history.
+- **Protects your passwords.** The Android and Windows apps store the camera password encrypted.
+- **In six languages:** Spanish, English, Portuguese, French, Italian and German. The guides and the Linux version are not in all of them.
 
 ## Adding a camera
 
@@ -50,7 +56,8 @@ The webcam is added with a QR code, with nothing to type. A Tapo or any other ca
 
 ## Tested cameras
 
-Tested with a Tapo C217 camera. Generic ONVIF cameras are also supported (experimental): the app finds the port and asks the
+Tested with a Tapo C217 camera. Asómate listens to the camera's alerts inside the local network (ONVIF) and opens the video (RTSP).
+Generic ONVIF cameras are also supported (experimental): the app finds the port and asks the
 camera for its video address. If the camera cannot tell people apart, turn on "Alert on any movement". It has not been tested
 with a real generic camera yet.
 
@@ -119,11 +126,9 @@ later: a 2015 J7 with its factory system will not work. Also turn off battery sa
 Asómate stays next to the clock. When a camera sends an alert, the video appears on top of whatever you are doing, in the corner
 you choose. With several cameras, each one gets a tile.
 
-<img src="imagenes/pc-video-en.png" width="640" alt="Four cameras at once on the PC: Entrance, Yard, Garage and Shop">
-
 <img src="imagenes/pc-ajustes-en.png" width="640" alt="Asómate settings on Windows: camera, seconds of video, where it appears and monitor">
 
-*Asómate on Windows, with sample cameras and drawn scenes.*
+*Asómate settings on Windows.*
 
 ### Improve the picture with Nítido
 
