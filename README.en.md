@@ -179,6 +179,11 @@ The version with a window stores it encrypted.
 
 The webcam version uses Megvii's YOLOX-nano model (Apache 2.0 license, in `webcam/modelo/`).
 
+## Support the project
+
+Asómate is free and has no ads. If you find it useful, you can [buy me a coffee on Ko-fi](https://ko-fi.com/johnpunkpreem) to help me create more apps.
+Giving [this project](https://github.com/Johnpunkpreem/asomate) a star also helps, and costs nothing.
+
 ## License
 
 [MIT](LICENSE). Third-party components: [LICENCIAS.md](LICENCIAS.md) (in Spanish).

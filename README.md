@@ -213,6 +213,11 @@ Usa el modelo YOLOX-nano de Megvii (licencia Apache 2.0, en `webcam/modelo/`).
 
 Raspberry Pi es una marca de Raspberry Pi Ltd. Este proyecto no tiene relación con esa empresa.
 
+## Apoya el proyecto
+
+Asómate es gratis y no tiene anuncios. Si te sirve, puedes [invitarme un café en Ko-fi](https://ko-fi.com/johnpunkpreem) para ayudarme a crear más apps.
+Dar una estrella a [este proyecto](https://github.com/Johnpunkpreem/asomate) también ayuda, y no cuesta nada.
+
 ## Licencia
 
 [MIT](LICENSE). Componentes de otros autores: [LICENCIAS.md](LICENCIAS.md).
