@@ -74,7 +74,8 @@ fn obey(video: Option<PathBuf>) -> Result<(), String> {
 /// Ademas de los ajustes de siempre, "red": "no" (solo probar), "si" o una direccion de este equipo.
 fn settings(text: &str) -> Result<(Config, Option<Ipv4Addr>), String> {
     let (mut rest, mut address) = (String::new(), None);
-    for line in text.lines() {
+    // .NET antepone la marca de UTF-8 si Windows usa esa codificacion.
+    for line in text.trim_start_matches('\u{feff}').lines() {
         match line.split_once('=').map(|(k, v)| (k.trim(), v.trim())) {
             Some(("red", "no")) => address = None,
             Some(("red", "si")) => address = Some(Ipv4Addr::UNSPECIFIED),
@@ -164,6 +165,7 @@ mod tests {
         assert_eq!(settings(&format!("red = no\n{key}")).unwrap().1, None);
         assert_eq!(settings(&format!("red = si\n{key}")).unwrap().1, Some(Ipv4Addr::UNSPECIFIED));
         assert_eq!(settings(&format!("{key}red = 127.0.0.1")).unwrap().1, Some(Ipv4Addr::LOCALHOST));
+        assert_eq!(settings(&format!("\u{feff}red = si\n{key}")).unwrap().1, Some(Ipv4Addr::UNSPECIFIED));
         assert!(settings(&format!("{key}red = casa")).is_err());
         assert!(settings("red = si\nclave = corta").is_err());
     }
