@@ -11,9 +11,9 @@ aparece solo en tu celular o en tu PC. Y se cierra solo.
 
 Gratis, sin anuncios ni cuentas. Asómate no graba el video ni lo envía a internet: [Privacidad](PRIVACIDAD.md).
 
-<img src="imagenes/pc-video-es.png" width="720" alt="Cuatro cámaras a la vez en la PC: Entrada, Patio, Garaje y Tienda">
+<img src="imagenes/demo-es.gif" width="720" alt="Animación: alguien llega a la puerta con un paquete, la cámara lo detecta y el video se abre solo en la PC y en el celular; después se cierra">
 
-*Asómate en Windows con cuatro cámaras. Las escenas son dibujos de ejemplo.*
+*Animación de ejemplo, no es una grabación real.*
 
 ## Cómo funciona
 
@@ -125,6 +125,10 @@ algunos celulares la cierran.
 
 Asómate queda junto al reloj. Cuando una cámara avisa, el video sale encima de lo que estés haciendo, en la esquina que elijas.
 Con varias cámaras, cada una ocupa un cuadro.
+
+<img src="imagenes/pc-video-es.png" width="640" alt="Cuatro cámaras a la vez en la PC: Entrada, Patio, Garaje y Tienda">
+
+*Asómate en Windows con cuatro cámaras. Las escenas son dibujos de ejemplo.*
 
 <img src="imagenes/pc-ajustes-es.png" width="640" alt="Ajustes de Asómate en Windows: cámara, segundos de video, lugar donde aparece y monitor">
 

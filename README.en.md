@@ -11,9 +11,9 @@ on your phone or PC. Then it closes by itself.
 
 Free, with no ads or accounts. Asómate does not record the video or send it over the internet: [Privacy](PRIVACIDAD.md#english).
 
-<img src="imagenes/pc-video-en.png" width="720" alt="Four cameras at once on the PC: Entrance, Yard, Garage and Shop">
+<img src="imagenes/demo-en.gif" width="720" alt="Animation: someone arrives at the door with a package, the camera detects them and the video opens by itself on the PC and the phone; then it closes">
 
-*Asómate on Windows with four cameras. The scenes are sample drawings.*
+*Sample animation, not a real recording.*
 
 *Asómate* is Spanish for "take a peek".
 
@@ -125,6 +125,10 @@ later: a 2015 J7 with its factory system will not work. Also turn off battery sa
 
 Asómate stays next to the clock. When a camera sends an alert, the video appears on top of whatever you are doing, in the corner
 you choose. With several cameras, each one gets a tile.
+
+<img src="imagenes/pc-video-en.png" width="640" alt="Four cameras at once on the PC: Entrance, Yard, Garage and Shop">
+
+*Asómate on Windows with four cameras. The scenes are sample drawings.*
 
 <img src="imagenes/pc-ajustes-en.png" width="640" alt="Asómate settings on Windows: camera, seconds of video, where it appears and monitor">
 
