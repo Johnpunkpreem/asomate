@@ -23,9 +23,9 @@ Free, with no ads or accounts. Asómate does not record the video or send it ove
 2. **Add your camera** just once. It is tested with a Tapo C217; [see which others it supports](#tested-cameras).
 3. **Done.** When the camera detects a person, the video opens by itself.
 
-[<img src="imagenes/video-en.png" width="640" alt="Watch the Asómate video: the camera video opens by itself on the PC and on an old phone">](https://github.com/Johnpunkpreem/asomate/blob/main/videos/asomate-promo-en.mp4)
+[<img src="imagenes/video-en.png" width="640" alt="Download the Asómate video: the camera video opens by itself on the PC and on an old phone">](https://github.com/Johnpunkpreem/asomate/raw/main/videos/asomate-promo-en.mp4)
 
-*Click the image to watch the video: 33 seconds, with music. It is an illustrated demo.*
+*Click the image to download the video (7 MB): 33 seconds, with music. It is an illustrated demo.*
 
 ## Which one do I need?
 
