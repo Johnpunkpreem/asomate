@@ -63,8 +63,17 @@ La de Linux se probó con un video grabado; todavía no en una Raspberry Pi real
 
 ## Descargas
 
-Todavía no hay instaladores para descargar; se publicarán más adelante. Por ahora hay que compilar cada programa:
-[Android](#compilar-para-android), [Windows](#compilar-para-windows) o [webcam](#compilar-la-versión-para-webcam).
+| Descarga | Para qué |
+| --- | --- |
+| [Asomate-Android.apk](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Android.apk) | Ver tus cámaras en un celular con Android 8.1 o superior |
+| [Asomate-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Windows.zip) | Ver tus cámaras en una PC con Windows; necesita VLC de 64 bits |
+| [Asomate-Webcam-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Windows.zip) | Convertir una PC con Windows y su webcam en cámara |
+| [Asomate-Webcam-Linux.tar.gz](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Linux.tar.gz) | Lo mismo en Linux o Raspberry Pi de 64 bits; se instala con `sudo sh instalar.sh` |
+
+Windows y Android pueden avisar de que el origen es desconocido: las apps no están en sus tiendas y los programas de Windows no
+llevan firma. [Todas las versiones y sumas de comprobación](https://github.com/Johnpunkpreem/asomate/releases/latest).
+
+También puedes compilarlas: [Android](#compilar-para-android), [Windows](#compilar-para-windows) o [webcam](#compilar-la-versión-para-webcam).
 
 ## Sin cámara de vigilancia: Asómate Webcam
 

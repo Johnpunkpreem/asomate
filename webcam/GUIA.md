@@ -18,8 +18,8 @@ La webcam **azul** (Asómate Webcam) va en la PC que hace de cámara; el persona
 - Un celular con Android 8.1 o superior, en el mismo wifi que la PC. Mejor uno viejo que ya no uses:
   [en cuál se ha probado](../README.md#qué-celular-usar).
 
-`AsomateWebcam.exe` y `Asomate.apk` todavía no se pueden descargar. Por ahora hay que compilarlos:
-[instrucciones](../README.md#descargas).
+Descarga [Asomate-Webcam-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Windows.zip) en la PC y [Asomate-Android.apk](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Android.apk) en el celular.
+Del `.zip`, extrae `AsomateWebcam.exe`.
 
 ## Primera vez
 
@@ -27,7 +27,7 @@ La webcam **azul** (Asómate Webcam) va en la PC que hace de cámara; el persona
    Si Windows avisa de que el editor es desconocido, es porque el programa no está firmado.
 2. Elige tu webcam y comprueba la imagen. Camina delante: debe aparecer “Persona detectada”.
 3. Pulsa **Activar vigilancia**. Windows pide permiso de administrador una sola vez, para que el celular pueda conectarse.
-4. **En el celular**, instala `Asomate.apk` y concede “mostrarse sobre otras apps”.
+4. **En el celular**, instala `Asomate-Android.apk` y concede “mostrarse sobre otras apps”.
 5. En la PC pulsa **Conectar un celular o una PC**. En el celular toca **Agregar cámara** → **Webcam de una PC**, apunta al
    código y toca **Conectar**. No hay que escribir usuario ni contraseña.
 
@@ -76,14 +76,14 @@ the live video. No accounts, no fees and no Internet.
 **You need** a 64-bit Windows 10 or 11 PC that stays on, a webcam, and a phone with Android 8.1 or later on the same Wi-Fi.
 An old phone you no longer use is best: [which one it was tested on](../README.en.md#which-phone-to-use).
 
-`AsomateWebcam.exe` and `Asomate.apk` cannot be downloaded yet. For now they have to be built:
-[instructions](../README.en.md#downloads).
+Download [Asomate-Webcam-Windows.zip](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Webcam-Windows.zip) on the PC and [Asomate-Android.apk](https://github.com/Johnpunkpreem/asomate/releases/latest/download/Asomate-Android.apk) on the phone.
+Extract `AsomateWebcam.exe` from the `.zip`.
 
 1. **On the PC**, save `AsomateWebcam.exe` in a permanent folder and open it. Windows may warn about an unknown publisher:
    the program is not signed.
 2. Choose your webcam and check the picture. Walk in front of it: “Person detected” should appear.
 3. Press **Start watching**. Windows asks for administrator permission once, so the phone can connect.
-4. **On the phone**, install `Asomate.apk` and allow “display over other apps”.
+4. **On the phone**, install `Asomate-Android.apk` and allow “display over other apps”.
 5. On the PC press **Connect a phone or a PC**. On the phone tap **Add camera** → **Webcam on a PC**, point it at the code and
    tap **Connect**. There is no username or password to type.
 

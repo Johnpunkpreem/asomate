@@ -1,0 +1,2 @@
+# En Linux los guiones fallan con finales de linea de Windows.
+*.sh text eol=lf

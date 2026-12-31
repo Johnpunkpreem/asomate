@@ -14,7 +14,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "local.camaraj7"
+        // El publicado lleva nombre propio; el de siempre conserva los datos de los telefonos que ya lo usan.
+        applicationId = if (firmaPublica) "io.github.johnpunkpreem.asomate" else "local.camaraj7"
         minSdk = 27
         targetSdk = 30
         versionCode = 31

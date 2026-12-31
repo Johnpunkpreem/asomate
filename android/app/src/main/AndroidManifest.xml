@@ -55,7 +55,7 @@
             android:launchMode="singleTask"
             android:screenOrientation="locked"
             android:showWhenLocked="true"
-            android:taskAffinity="local.camaraj7.video"
+            android:taskAffinity="${applicationId}.video"
             android:theme="@style/Video"
             android:turnScreenOn="true" />
 
