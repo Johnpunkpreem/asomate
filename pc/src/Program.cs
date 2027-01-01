@@ -6,8 +6,8 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Asómate")]
 [assembly: AssemblyProduct("Asómate")]
 [assembly: AssemblyDescription("Muestra la cámara cuando llega alguien")]
-[assembly: AssemblyVersion("1.9.0.0")]
-[assembly: AssemblyFileVersion("1.9.0.0")]
+[assembly: AssemblyVersion("1.9.1.0")]
+[assembly: AssemblyFileVersion("1.9.1.0")]
 
 namespace Asomate
 {

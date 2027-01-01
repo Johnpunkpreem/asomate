@@ -206,6 +206,10 @@ public class DirectService extends Service {
         private boolean seesPeople;
         private boolean generic;
         private long connectedAt;
+        /** Ultima respuesta de la camara; -1 si aun no hubo ninguna. */
+        private long lastContact = -1;
+        /** El corte fue corto: lo que se sabia de la camara sigue valiendo. */
+        private boolean resumed;
         /** Desde cuando no hay conexion; 0 si la hay. */
         private long downSince;
         /** Motivo ya avisado (R.string), o 0 si no se ha avisado. */
@@ -356,10 +360,13 @@ public class DirectService extends Service {
                     connectionBack();
                     retry = 5_000;
                     connectedAt = SystemClock.elapsedRealtime();
+                    resumed = lastContact >= 0 && connectedAt - lastContact < STUCK_MS;
+                    lastContact = connectedAt;
                     long end = connectedAt + RENEW_MS;
                     while (running && SystemClock.elapsedRealtime() < end) {
                         long before = SystemClock.elapsedRealtime();
                         java.util.List<Onvif.Event> events = onvif.pull(PULL_SECONDS);
+                        lastContact = SystemClock.elapsedRealtime();
                         for (Onvif.Event event : events) handle(event);
                         // Algunas camaras contestan al instante aunque no haya nada.
                         if (events.isEmpty() && SystemClock.elapsedRealtime() - before < 300) {
@@ -427,9 +434,10 @@ public class DirectService extends Service {
             boolean appeared = now && (lastTrue == null || time - lastTrue > STUCK_MS);
             if (now) active.put(key, time);
             else active.remove(key);
-            // "Initialized" recien conectado es el estado previo, no una deteccion nueva.
+            // "Initialized" recien conectado puede ser el estado previo. Pero la Tapo marca todo asi:
+            // si el corte fue corto y antes no habia nadie, es alguien que acaba de llegar.
             boolean oldState = "Initialized".equals(event.operation)
-                    && time - connectedAt < 3_000;
+                    && time - connectedAt < 3_000 && (lastTrue != null || !resumed);
             if (!appeared || oldState) return;
             Log.i(TAG, kind == Detection.PERSON ? log + "persona detectada"
                     : log + "movimiento detectado");

@@ -40,6 +40,10 @@ namespace Asomate
         bool seesPeople;
         bool generic;
         long connectedAt;
+        // Ultima respuesta de la camara; -1 si aun no hubo ninguna.
+        long lastContact = -1;
+        // El corte fue corto: lo que se sabia de la camara sigue valiendo.
+        bool resumed;
         /// <summary>Al volver la red se reintenta enseguida, sin esperar al proximo turno.</summary>
         readonly AutoResetEvent wake = new AutoResetEvent(false);
         volatile bool rejected;
@@ -173,11 +177,14 @@ namespace Asomate
                     downSince = -1;
                     lostReason = null;
                     connectedAt = Now;
+                    resumed = lastContact >= 0 && connectedAt - lastContact < StuckMs;
+                    lastContact = connectedAt;
                     long end = connectedAt + RenewMs;
                     while (running && Now < end)
                     {
                         long before = Now;
                         List<OnvifEvent> events = onvif.Pull(PullSeconds);
+                        lastContact = Now;
                         foreach (OnvifEvent e in events) Handle(e);
                         // Algunas camaras contestan al instante aunque no haya nada.
                         if (events.Count == 0 && Now - before < 300) Thread.Sleep(300);
@@ -260,8 +267,10 @@ namespace Asomate
             bool appeared = now && (!wasActive || time - lastTrue > StuckMs);
             if (now) active[key] = time;
             else active.Remove(key);
-            // "Initialized" recien conectado es el estado previo, no una deteccion nueva.
-            bool oldState = e.Operation == "Initialized" && time - connectedAt < 3000;
+            // "Initialized" recien conectado puede ser el estado previo. Pero la Tapo marca todo asi:
+            // si el corte fue corto y antes no habia nadie, es alguien que acaba de llegar.
+            bool oldState = e.Operation == "Initialized" && time - connectedAt < 3000
+                && (wasActive || !resumed);
             if (!appeared || oldState) return;
             Log.Write(log + (kind == Detection.Person ? "persona detectada" : "movimiento detectado"));
             Action handler = PersonDetected;

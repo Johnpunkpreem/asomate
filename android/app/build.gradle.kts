@@ -18,8 +18,8 @@ android {
         applicationId = if (firmaPublica) "io.github.johnpunkpreem.asomate" else "local.camaraj7"
         minSdk = 27
         targetSdk = 30
-        versionCode = 31
-        versionName = "1.24"
+        versionCode = 32
+        versionName = "1.25"
     }
 
     signingConfigs {
